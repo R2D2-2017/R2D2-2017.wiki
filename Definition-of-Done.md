@@ -1,7 +1,14 @@
 The Definition of Done (DoD) for this project is:
 
+
+* Code Builds with no warnings (warnings as errors).
+* Code comments checked.
+* Code reviewed on guidlines.
 * Tests have been specified and written. All tests should have been approved by the board.
 * All tests have passed.
-* Code adheres to the coding guidelines, which is checked by at least one other engineer.
-* Documentation is written.
-* Documentation is verified by at least one other engineer and approved.
+* Git intergration.
+* Test Git intergration.
+* WIKI updated.
+* WIKI reviewed.
+* Build pushed.
+
