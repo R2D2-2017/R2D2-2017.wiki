@@ -44,6 +44,7 @@ http://nvie.com/posts/a-successful-git-branching-model/
 10. Go to 4 until quality is satisfactory\*
 11. Create a pull request on Github, describe feature in PR body
 12. Wait for a lead to merge your feature
+13. `git branch -d feat-BRANCHNAME; git push origin :feat-BRANCHNAME`
 
 \* TBD
 
@@ -52,7 +53,7 @@ http://nvie.com/posts/a-successful-git-branching-model/
 1. `git fetch`
 2. `git checkout origin/feat-BRANCHNAME`
 3. Ensure that `origin/feat-BRANCHNAME` is up to date with `development`
-3. Analyze\* added code: `git diff origin/development..` and tests\*
+4. Analyze\* added code: `git diff origin/development..` and tests\*
 
 \* QA workflow TBD
 
