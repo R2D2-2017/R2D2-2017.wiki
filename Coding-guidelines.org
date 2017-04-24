@@ -6,7 +6,7 @@
 
 *** filenames
 
-Filenames must be written completely in lower case, with a dash (~-~) to seperate words. The file extension for headers is ~.hh~, for source files it is ~.cc~
+Filenames must be written completely in lower case, with a dash (~-~) to separate words. The file extension for headers is ~.hh~, for source files it is ~.cc~
 
 
 *** Types and symbols
@@ -16,4 +16,7 @@ Filenames must be written completely in lower case, with a dash (~-~) to seperat
 | Variables | camelCase
 | Typedefs  | typeName_t
 
+** Include convention
+
+If the file is a source file it should first include the header file, then libraries between angle brackets, then own-written code between apostrophes.
 
