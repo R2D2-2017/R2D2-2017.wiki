@@ -1,0 +1,19 @@
+**NB This page is a draft**
+
+* Styleguide
+
+** Naming Conventions
+
+*** filenames
+
+Filenames must be written completely in lower case, with a dash (~-~) to seperate words. The file extension for headers is ~.hh~, for source files it is ~.cc~
+
+
+*** Types and symbols
+
+| Classes   | PascalCase
+| Functions | camelCase
+| Variables | camelCase
+| Typedefs  | typeName_t
+
+
