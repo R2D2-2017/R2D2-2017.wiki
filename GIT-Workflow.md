@@ -8,8 +8,8 @@ http://nvie.com/posts/a-successful-git-branching-model/
   - `release-X` as A
   - `master` as P
 - All engineers work in the same repo, no forking
-- Feature / topic branches are prefixed with `feat-TEAMNAME-`
-  - `TEAMNAME` is in the format: `stN` where `N` is the scrum team number
+- Feature / topic branches are prefixed with `feat-MODULEID-`
+  - `MODULEID` is the module id from the trello card you are working on
 - In branch names:
   - No uppercase letters
   - No underscores
@@ -17,12 +17,15 @@ http://nvie.com/posts/a-successful-git-branching-model/
   - Hyphens (`-`) as word separators
   - Branches are named after features / modifications, not after their
     authors (i.e.: `feat-st5-buffered-io` good, `feat-piet` bad)
+- Commit messages must follow this standard: `[moduleid]: commitmessage`
+  - `moduleid` is the module id from the trello card you are working on
 - Engineers have push rights to feature branches
 - Only the leads have push rights to `development`
 - No rebasing on already-pushed commits!
   - Preferably no rebasing at all, not even locally, to prevent mistakes
 - No `push -f` in general. Mistakes are reverted with `git revert`
   - Exception for leads if and when "serious" issues arise
+- No `git add -a` `git add .` git add *` or similar only add file you really edited and want pushed
 - All merges to `master` are tagged with a version number (e.g.: `0.1`, `0.1.1`)
 - Follow [semantic versioning](http://semver.org/) for tag names
 
