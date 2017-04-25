@@ -25,7 +25,7 @@ http://nvie.com/posts/a-successful-git-branching-model/
   - Preferably no rebasing at all, not even locally, to prevent mistakes
 - No `push -f` in general. Mistakes are reverted with `git revert`
   - Exception for leads if and when "serious" issues arise
-- No `git add -a` `git add .` git add *` or similar only add file you really edited and want pushed
+- No `git add -a` `git add .`git add *` or similar only add file you really edited and want pushed
 - All merges to `master` are tagged with a version number (e.g.: `0.1`, `0.1.1`)
 - Follow [semantic versioning](http://semver.org/) for tag names
 
