@@ -1,6 +1,8 @@
 **NB This page is a draft**
 
 * Styleguide
+This code styleguide is based on the [[http://llvm.org/docs/CodingStandards.html][llvm guidelines]].
+If there is no re-specification of a rule below follow the llvm rule else follow the rule below.
 
 ** Naming Conventions
 
