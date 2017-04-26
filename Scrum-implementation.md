@@ -19,10 +19,10 @@ If there are any impediments a scrum master is able to resolve he or she will co
 
 
 ## Sprint Planning setup
-One of the important parts of starting a sprint is actually setting up the sprint.
-This task will be done during the sprint planning and includes all the team members to be present.
-During this meeting the team is going to realise what can be done during the sprint.
-And come up with solutions for the backlog tickets if the solutions are well documented the ticket is ready to be sized.
+One of the important parts of starting a sprint is actually setting it up.
+This task will be done during the sprint planning and requires all the team members to be present.
+During this meeting the team is going to realise what can be done during the sprint and come up with solutions for the backlog tickets. 
+If the solutions are well documented the ticket is ready to be sized.
 
 We chose not to do planning poker with elaborate number sequences to avoid confusing and just grade a ticket it's complexity between a number 1 and 10. To speedup the meetings we will not use physical cards or a service to play planning poker. The team will quickly discuss the matter and decide on a number as a team.
 
@@ -30,18 +30,18 @@ If the ticket isn't sizeable between 5 minutes of discussing it will get discard
 
 When all the backlog tickets have received points we can start setting up the sprint. Since we don't know the velocity of our teams yet we will have to do some guesswork on how much the team can handle.
 
-If our sprint is set up and ready we officially start the sprint and the team gets to work.
+If our sprint is set up and ready, we officially start the sprint and the team will start working.
 
 ## Sprint review
 
-The sprint review will happen after our 2 week sprint ends which will be on a monday.
+The sprint review will happen after our 2 week sprint ends, which will be on a monday.
 During the sprint review the teams will present their completed tickets to the board and other teams.
 
 ## Retrospective setup
 
 After the sprint review each team will meetup with their scrum master and have an informal meeting.
 During this meeting the scrum master will send a link to a retrospective form to each team member.
-In this form you will answer some questions like
+In this form you will answer some questions like:
   * What went well in the sprint
   * What didn't go well in the sprint
   * Suggestions for the next sprint
