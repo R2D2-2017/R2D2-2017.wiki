@@ -7,9 +7,9 @@ Our implementation is based on the [scrum guide](http://www.scrumguides.org/docs
 The daily stand up is an important part in using scrum.
 As engineers we will have a small informal meetup that will last a maximum of 15 minutes.
 The standup times can be different for different teams and are a discussion topic during retrospectives. 
-If it isn't possible to join the standup locally but you're available through a voip/call service please notify the scrum masters beforehand so they can quickly setup a connection. If there is no way of joining the standup the engineer should message the answers of the questions in a telegram message to the designated scrum master. 
+If it isn't possible to join the standup locally but you're available through a voice/call service please notify one of the scrum masters or team members beforehand so they can quickly setup a connection. If there is no way of joining the standup the engineer should message the answers of the later described questions in a telegram message to the designated scrum master. 
 
-During the standup each engineer will answer these questions.
+During the standup each engineer will answer these questions:
  * What have I Done
  * What am I going to do
  * Do I have any impediments that stop me from doing my task
