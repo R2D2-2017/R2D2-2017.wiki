@@ -1,4 +1,4 @@
-> > this page is a work in progress
+> this page is a work in progress
 ---
 
 Our implementation is based on the [scrum guide](http://www.scrumguides.org/docs/scrumguide/v2016/2016-Scrum-Guide-US.pdf)
