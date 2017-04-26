@@ -7,7 +7,7 @@ Our implementation is based on the [scrum guide](http://www.scrumguides.org/docs
 The daily stand up is an important part in using scrum.
 As engineers we will have a small informal meetup that will last a maximum of 15 minutes.
 The standup times can be different for different teams and are a discussion topic during retrospectives. 
-If it isn't possible to join the standup locally but you're available through a voip/call service please notify the scrummasters beforehand so they can quickly setup a connection. If there is no way of joining the standup the engineer should message the answers of the questions in a telegram message to the designated scrummaster. 
+If it isn't possible to join the standup locally but you're available through a voip/call service please notify the scrum masters beforehand so they can quickly setup a connection. If there is no way of joining the standup the engineer should message the answers of the questions in a telegram message to the designated scrum master. 
 
 During the standup each engineer will answer these questions.
  * What have I Done
@@ -40,7 +40,7 @@ During the sprint review the teams will present their completed tickets to the b
 ## Retrospective setup
 
 After the sprint review each team will meetup with their scrum master and have an informal meeting.
-During this meeting the scrummaster will send a link to a retrospective form to each team member.
+During this meeting the scrum master will send a link to a retrospective form to each team member.
 In this form you will answer some questions like
   * What went well in the sprint
   * What didn't go well in the sprint
@@ -48,5 +48,5 @@ In this form you will answer some questions like
 
 You also have the opportunity to talk to your team about your thoughts on the current sprint structure.
 
-After the retrospectives the scrummasters will meetup and discuss their sprints with each other and improve or change the current flow.
+After the retrospectives the scrum masters will meetup and discuss their sprints with each other and improve or change the current flow.
 
