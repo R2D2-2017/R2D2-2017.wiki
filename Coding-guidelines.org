@@ -18,11 +18,15 @@ Filenames must be written completely in lower case, with a dash (~-~) to separat
 | Variables | camelCase
 | Typedefs  | typeName_t
 
-*** Indentation
+** Indentation
 Indentation must be done with 4 spaces
 
-*** Newline
+** Newline
 There must be a newline at the end of each file
+
+** Line endings
+All line endings must be unix line endings
+
 
 ** Include convention
 
