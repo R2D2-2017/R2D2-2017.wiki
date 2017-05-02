@@ -13,3 +13,7 @@ These questions will give you insight in what the module should consist of.
 * Are the functionalities of my module clear and identifiable?
 * Are the restrictions and usability of my module easy to read and clear of its purpose?
 * Can my module be implemented into multiple projects?
+
+
+### Template module
+> Add a markdown template of a refined module
