@@ -12,6 +12,7 @@ These questions will give you insight in what the module should consist of.
 * Does my module provide added value to the company and customers?
 * Can my module be sold individually?
 * Are the functionalities of my module clear and identifiable?
+* Are the input and outputs of the system defined?
 * Are the restrictions and usability of my module easy to read and is its purpose clear?
 * Can my module be implemented into multiple projects?
 * Are any necessary materials clearly described? Can they be ordered immediately?
