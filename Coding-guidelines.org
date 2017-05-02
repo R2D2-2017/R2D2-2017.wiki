@@ -18,6 +18,9 @@ Filenames must be written completely in lower case, with a dash (~-~) to separat
 | Variables | camelCase
 | Typedefs  | typeName_t
 
+*** Indentation
+Indentation must be done with 4 spaces
+
 ** Include convention
 
 If the file is a source file it should first include the header file, then libraries between angle brackets, then own-written code between apostrophes.
