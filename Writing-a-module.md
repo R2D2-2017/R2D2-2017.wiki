@@ -17,3 +17,25 @@ These questions will give you insight in what the module should consist of.
 
 ### Template module
 > Add a markdown template of a refined module
+
+```
+# *Module title*
+---
+
+## Description
+-
+
+## Requirements
+
+- list with requirements
+
+## Functionalities
+- list of functionalities 
+
+## Backlog-items
+
+- backlog items linken
+
+*Part of:* project
+
+```
