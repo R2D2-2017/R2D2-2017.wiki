@@ -15,7 +15,7 @@ These questions will give you insight in what the module should consist of.
 * Can my module be implemented into multiple projects?
 
 
-### Template module
+### Module template
 > Add a markdown template of a refined module
 
 ```
