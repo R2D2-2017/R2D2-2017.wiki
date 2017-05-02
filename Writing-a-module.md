@@ -6,7 +6,7 @@
 To start writing your module we have a set of questions to answer first.
 These questions will give you insight in what the module should consist of.
 
-* Is my module self contained?
+* Is my module self contained (is it dependent on a specific module) ?
 * Is my module atomair(not devisable anymore)?
 * Does my module process logic?
 * Does my module add added value to the company and customers?
