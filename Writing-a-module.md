@@ -6,19 +6,19 @@
 To start writing your module we have a set of questions to answer first.
 These questions will give you insight in what the module should consist of.
 
-* Is my module self contained (is it dependent on a specific module) ?
-* Is my module atomair(not devisable anymore)?
+* Is my module self contained (is it dependent on a specific module)?
+* Is my module atomic (not further devisable)?
 * Does my module process logic?
-* Does my module add added value to the company and customers?
+* Does my module provide added value to the company and customers?
 * Can my module be sold individually?
 * Are the functionalities of my module clear and identifiable?
-* Are the restrictions and usability of my module easy to read and clear of its purpose?
+* Are the restrictions and usability of my module easy to read and is its purpose clear?
 * Can my module be implemented into multiple projects?
-* Are necessary materials clearly described? Can they be ordered immediately?
-* Is it clear how the module is reached or how communication can be done with this module?
+* Are any necessary materials clearly described? Can they be ordered immediately?
+* Is it clear how the module is invoked or how this module can be communicated with?
 
 ### Module template
-> Add a markdown template of a refined module
+> Add a markdown template for a refined module
 
 ```
 # *Module title*
