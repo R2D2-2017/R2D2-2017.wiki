@@ -39,6 +39,4 @@ These questions will give you insight in what the module should consist of.
 
 - backlog items linken
 
-*Part of:* project
-
 ```
