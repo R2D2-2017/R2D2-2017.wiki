@@ -13,4 +13,4 @@
 1. [Autonomous Drone Ship](https://github.com/R2D2-2017/R2D2-2017/wiki/Autonomous-Drone-Ship)
 
 *Hardware*
-1. [Arduino ADC](http://www.google.com)
+1. [Arduino ADC](https://github.com/R2D2-2017/R2D2-2017/wiki/Arduino-ADC)
