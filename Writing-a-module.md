@@ -35,6 +35,8 @@ These questions will give you insight in what the module should consist of.
 ## Functionalities
 - list of functionalities 
 
+## Required hardware 
+
 ## Backlog-items
 
 - backlog items linken
