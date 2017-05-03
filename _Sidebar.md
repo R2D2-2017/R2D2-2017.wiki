@@ -14,3 +14,4 @@
 
 *Hardware*
 1. [Arduino ADC](https://github.com/R2D2-2017/R2D2-2017/wiki/Arduino-ADC)
+2. [MQ-3 gas sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/MQ-3-gas-sensor)
