@@ -4,8 +4,6 @@ To use the ADC you need to create a adc object. After this object has been creat
 
 ## Code
 
-auto adc = ..... //Object creation (this part is still unknown) 
+    auto adc = ..... //Object creation (this part is still unknown) 
 
-unsigned int value = adc.get(); //convert and read
-
-unsigned int val;
+    unsigned int value = adc.get(); //convert and read
