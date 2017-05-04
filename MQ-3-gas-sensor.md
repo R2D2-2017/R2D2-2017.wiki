@@ -1,10 +1,10 @@
 For detecting combustable gasses the MQ-3 is a good choice. It is cheap and can detect a lot of combustable gasses. The sensor itself returns a analog voltage that can be converted using an ADC, for more information see [this link](https://github.com/R2D2-2017/R2D2-2017/wiki/Arduino-ADC). The converted value can be used in calculations to get the ppm value of the detected gas. The supply voltage for the sensor is 5 V. If a lower voltage is used, the heathing element inside the sensor will not work correctly and the received values will be incorrect. Other technical specifications can be found [here](https://www.sparkfun.com/datasheets/Sensors/MQ-3.pdf) along with data for conversions from resistance to gas concentrations. An example for a conversion from analog values to ppm values can be found below. This example can be found [here](https://www.reddit.com/r/arduino/comments/4dy330/basic_breathalyzeralcohol_sensor_with_an_mq3_demo/?st=j293by0d&sh=53234944) and **has not been tested**. The conversion is for alcohol only. Other gasses wil need a different conversion formula. The example itself has been programmed in the arduino coding language.
 
-## Calibration
+### Calibration
 
 The sensor has to be calibrated. The datasheet states that the best way to calibrate the sensor is to use 0,4 mg/L alcohol. This should produce readings of about 200 ppm (after conversion). More information about this still needs to be researched.
 
-## Example conversion code
+### Example conversion code
 
     int mq3GasSensor = A1;
     
