@@ -45,7 +45,7 @@ These questions will give you insight in what the module should consist of.
 ```
 # Module trello protocol
 
-The following steps need to be taken to ensure a complete module.
+The following steps need to be taken to ensure a complete and correct module.
 
 1. Create a card in the list "To be refined".
 2. Write a module card according to the template.
