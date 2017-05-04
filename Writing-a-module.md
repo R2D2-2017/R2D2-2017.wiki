@@ -43,3 +43,13 @@ These questions will give you insight in what the module should consist of.
 - link backlog item cards here
 
 ```
+# Module trello protocol
+
+The following steps need to be taken to ensure a complete module.
+
+1. Create a card in the list "To be refined".
+2. Write a module card according to the template.
+3. Once you're done, place the card in the list "modules". Here it is ready for other people to review.
+4. Once feedback, questions or sugestions are given on the card using a comment, the one who gave the comment will place your card back to "To be refined".
+5. Reply to the comment and improve your if necessary the module.
+6. Move the card back to "Modules" where it can be given feedback again.
