@@ -18,3 +18,4 @@
 
 *Software*
 1. [Api's in cpp](https://github.com/R2D2-2017/R2D2-2017/wiki/Api's-in-cpp)
+2. [Text speech conversion](https://github.com/R2D2-2017/R2D2-2017/wiki/Text-speech-conversions)
