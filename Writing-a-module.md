@@ -32,7 +32,7 @@ These questions will give you insight in what the module should consist of.
 - list with requirements
 
 ## Functionalities
-### User-facing functionalities
+### Exposed functionalities
 - list of functionalities visible to the user or module interfacing with this module
 ### Internal functionalities
 - list of internal functionalities (implementation choices)
