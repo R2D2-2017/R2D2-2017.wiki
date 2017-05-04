@@ -29,16 +29,17 @@ These questions will give you insight in what the module should consist of.
 -
 
 ## Requirements
-
 - list with requirements
 
 ## Functionalities
-- list of functionalities 
+### User-facing functionalities
+- list of functionalities visible to the user or module interfacing with this module
+### Internal functionalities
+- list of internal functionalities (implementation choices)
 
 ## Required hardware 
 
 ## Backlog-items
-
-- backlog items linken
+- link backlog item cards here
 
 ```
