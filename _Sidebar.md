@@ -18,5 +18,5 @@
 3. [NEMA17 stepper motor and DRV8825](https://github.com/R2D2-2017/R2D2-2017/wiki/NEMA17-stepper-motor-and-DRV8825)
 
 *Software*
-1. [Api's in cpp](https://github.com/R2D2-2017/R2D2-2017/wiki/Api's-in-cpp)
+1. [Restfull api's in cpp](https://github.com/R2D2-2017/R2D2-2017/wiki/restfull-Api's-in-cpp)
 2. [Text speech conversion](https://github.com/R2D2-2017/R2D2-2017/wiki/Text-speech-conversions)
