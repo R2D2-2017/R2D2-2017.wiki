@@ -10,7 +10,7 @@ The next section wil explain how to install both libraries on Windows, Mac and L
 
 ### Windows
 
-Installation instructions still unknown.
+Installation instructions still unknown. However there are installation instructions for portaudio in the documentation of the library. For microsoft visual studio you should follow [these](http://portaudio.com/docs/v19-doxydocs/compile_windows.html) instructions or alternatively you could use the [second set](http://portaudio.com/docs/v19-doxydocs/compile_windows_asio_msvc.html) of instructions. those are for ASIO support. The [third set](http://portaudio.com/docs/v19-doxydocs/compile_windows_mingw.html) of instructions is for using mingw to compile the libraries.
 
 ### Mac
 
