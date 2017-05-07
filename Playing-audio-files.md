@@ -28,8 +28,9 @@ After downloading the files, open terminal, navigate to the folder you downloade
 To use the libraries in a project with an IDE of your choosing. You wil have to add the libraries to the linker settings. This can be done by going into the project settings after creating the project. Finding the linker options. There should be a libraries option where you can add the following two libraries: libportaudio.a and libsndfile.a. After doing this you can get yourself a sound file you want to play and test the example code. 
 
 You might need to edit some environment variables if it still dus not work. This can be done by typing another line in the terminal window.
-   export PATH = $PATH:/usr/local/lib
-   export LD_LIBRARY_PATH=$HOME/local/lib
+
+    export PATH = $PATH:/usr/local/lib
+    export LD_LIBRARY_PATH=$HOME/local/lib
 
 ### Linux
 
