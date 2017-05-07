@@ -32,16 +32,109 @@ You might need to edit some environment variables if it still dus not work. This
     export PATH = $PATH:/usr/local/lib
     export LD_LIBRARY_PATH=$HOME/local/lib
 
+The installation instructions for libsndfile where found [here](http://stackoverflow.com/questions/13924318/how-to-compile-libsndfile-into-a-project).
+
 ### Linux
 
 Installation instructions still unknown.
 
 ## Example code
 
-The following example loads a sound file named sound.wav using sndfile and then plays it using the port audio library. 
+The following example loads a sound file named sound.wav using sndfile and then plays it using the port audio library. The code was found [here](http://stackoverflow.com/questions/379353/what-is-a-lightweight-cross-platform-wav-playing-library).
+
+    #include <iostream>
+
+    #include "sndfile.h"
+    #include "portaudio.h"
+
+    SF_INFO fileInfo;
+
+    static int outputCallBack( const void *inputBuffer, void *outputBuffer,
+                               unsigned long framesPerBuffer,
+                               const PaStreamCallbackTimeInfo* timeInfo,
+                               PaStreamCallbackFlags statusFlags,
+                               void *userData )
+    {
+        SNDFILE * file = (SNDFILE *)userData;
+    
+        sf_read_short(file, (short *)outputBuffer, framesPerBuffer*fileInfo.channels);
+        return paContinue;
+    }
+
+    void error_check(PaError & err){
+        if (err != paNoError){
+            std::cerr << "The following error occured: " << Pa_GetErrorText(err) << '\n';
+            exit(0);
+        }
+    }
+
+    void endCallBack(void * data){
+        std::cout << "Finished playing\n";
+    }
+
+    int main(int argc, char **argv){
+        SNDFILE * file;
+    
+        if (!(file = sf_open("sound.wav", SFM_READ, &fileInfo))){
+            std::cerr << "Failed to open file\n";
+            exit(0);
+        }
+    
+        PaStream *stream;
+        PaStreamParameters outputParameters;
+        PaError err = Pa_Initialize();
+        error_check(err);
+    
+    
+        outputParameters.device = Pa_GetDefaultOutputDevice();
+        if (outputParameters.device == paNoDevice){
+            std::cerr << "No output device\n";
+            exit(0);
+        }
+    
+        outputParameters.channelCount = fileInfo.channels;
+        outputParameters.sampleFormat = paInt16;
+        outputParameters.suggestedLatency = Pa_GetDeviceInfo(outputParameters.device)->defaultLowOutputLatency;
+        outputParameters.hostApiSpecificStreamInfo = NULL;
+    
+        /* Open an audio I/O stream. */
+        err = Pa_OpenStream(
+                            &stream,
+                            NULL,
+                            &outputParameters,
+                            fileInfo.samplerate,
+                            paFramesPerBufferUnspecified,
+                            paClipOff,
+                            outputCallBack,
+                            file
+                            );
+        error_check(err);
+    
+        err = Pa_SetStreamFinishedCallback(stream, &endCallBack);
+        error_check(err);
+    
+        err = Pa_StartStream( stream );
+        error_check(err);
+    
+        /* Sleep for several seconds. */
+        Pa_Sleep(60*1000);
+    
+        err = Pa_StopStream( stream );
+        error_check(err);
+    
+        err = Pa_CloseStream( stream );
+    
+        sf_close(file);
+    
+        err = Pa_Terminate();
+        error_check(err);
+    
+    	return 0;
+    }
+
 
 
 
 ## Supported formats
 
-So far mp3 and wav have been tried using the example code. The mp3 format did not work but the wav format did. A more detailed list of supported formats can be found [here](http://www.mega-nerd.com/libsndfile/)
+So far .wav has been tested using the example code. A more detailed list of supported formats can be found [here](http://www.mega-nerd.com/libsndfile/).
