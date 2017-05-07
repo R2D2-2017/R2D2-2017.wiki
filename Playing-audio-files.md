@@ -38,3 +38,10 @@ Installation instructions still unknown.
 
 ## Example code
 
+The following example loads a sound file named sound.wav using sndfile and then plays it using the port audio library. 
+
+
+
+## Supported formats
+
+So far mp3 and wav have been tried using the example code. The mp3 format did not work but the wav format did. A more detailed list of supported formats can be found [here](http://www.mega-nerd.com/libsndfile/)
