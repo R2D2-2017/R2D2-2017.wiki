@@ -30,13 +30,35 @@ To use the libraries in a project with an IDE of your choosing. You wil have to 
 You might need to edit some environment variables if it still dus not work. This can be done by typing another line in the terminal window.
 
     export PATH = $PATH:/usr/local/lib
-    export LD_LIBRARY_PATH=$HOME/local/lib
+    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/local/lib
 
 The installation instructions for libsndfile where found [here](http://stackoverflow.com/questions/13924318/how-to-compile-libsndfile-into-a-project).
 
 ### Linux
 
-Installation instructions still unknown.
+For linux the installation procedure can be found [here](http://portaudio.com/docs/v19-doxydocs/compile_linux.html). This installation has not been tested. However it is very similar to the Mac osx installation procedure with a few minor differences. 
+
+First download the files. After this has been done a few commands have to be typed into a terminal window again. These commands also sometimes require your password. According to the installation instructions it is advised to run the first command to install a audio controller with better support. However this is not required.
+
+   sudo apt-get install libasound-dev
+   
+After this is done you should use cd <path-to-folder> to navigate to the folder you downloaded the files of portaudio and libsndfile to. After this you can run the following commands to install the two libraries. You will have to change the filenames to the names of the files you downloaded.
+
+    tar xopf pa_stable_v190600_20161030.tar
+    cd portaudio
+    ./configure && make && sudo make install
+    cd ..
+    tar xopf libsndfile-1.0.28.tar
+    cd libsndfile-1.0.28
+    ./configure --prefix=$HOME/local
+    make && sudo make install
+
+After this you should try the example code. If you use the command line to compile the c++ code, you should link the library's as well. An example of this can be found [here](http://stackoverflow.com/questions/13924318/how-to-compile-libsndfile-into-a-project). The stack overflow page only lists the code for linking libsndfile with the package, but adding -lportaudio to the line of code just after -lsndfile should compile both. This however has not been tested.
+
+If the code still dus not compile, you might need to change the environment variables. This can be done as follows.
+
+    export PATH = $PATH:/usr/local/lib
+    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HOME/local/lib
 
 ## Example code
 
@@ -132,7 +154,25 @@ The following example loads a sound file named sound.wav using sndfile and then 
     	return 0;
     }
 
+### Callback functions
 
+In this code there is a outputcallback function. This function is used to put information into the buffer so portaudio can play it. In our example we grab a certain amount of information from the audio file and put it in the buffer. This proces can be reversed where you use the input from a microphone and put it in a file. This can be done in the outputcallback function. Most likely you will have to use the sf_write_short() function to write something from the input parameter of the function into a file opened with sndfile. The parameters of the outputcallback function are predetermined and can be found [here](http://portaudio.com/docs/v19-doxydocs/writing_a_callback.html). There is also a endcallback function. This gets executed after audio playback is finished and could be used to execute something after the file has stopped playing.
+
+### Error checking
+
+In the example a lot of error checking has already been done through the error_check function. This function checks the received error code against a paNoError constant. If there is an error, the program gets shut down and a error message will be displayed that corresponds to the error you got.
+
+### Delays
+
+The sound you are trying to play, will not play unless you ad a delay with the length of the sound file. In the example the sound should play for about a minute (60 seconds *1000 milliseconds = 60 000 milliseconds). This should be changed to the length of the audio file you want to play.
+
+### closing streams and files
+
+Whenever you work with files, you should never forget to close them. In the example this is done by calling the sf_close() function with the object name as a parameter. The audio stream itself should also be closed. This is done using the following three lines:
+
+    err = Pa_StopStream( stream );
+    err = Pa_CloseStream( stream );
+    err = Pa_Terminate();
 
 
 ## Supported formats
