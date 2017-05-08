@@ -16,7 +16,7 @@
 1. [Arduino ADC](https://github.com/R2D2-2017/R2D2-2017/wiki/Arduino-ADC)
 2. [MQ-3 gas sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/MQ-3-gas-sensor)
 3. [NEMA17 stepper motor and DRV8825](https://github.com/R2D2-2017/R2D2-2017/wiki/NEMA17-stepper-motor-and-DRV8825)
-4. [Playing audio files](https://github.com/R2D2-2017/R2D2-2017/wiki/Playing-audio-files)
+4. [Playing audio files (os based systems only)](https://github.com/R2D2-2017/R2D2-2017/wiki/Playing-audio-files)
 
 *Software*
 1. [Restfull api's in cpp](https://github.com/R2D2-2017/R2D2-2017/wiki/restfull-Api's-in-cpp)
