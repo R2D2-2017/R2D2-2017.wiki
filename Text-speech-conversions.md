@@ -5,3 +5,7 @@ To get text-speech conversion to work you can use the google speech api. To be a
 ### Other conversion api's
 
 Google speech api is just one way of getting text converted to speech. Other options are ispeech.org and nexmo.com. There are even more options out there.
+
+### Possible problems
+
+The google speech api seems to return "Daily limit exeeded" every time you make a request to their api. [This](http://stackoverflow.com/questions/20048735/google-translate-api-always-returning-daily-limit-exceeded) post claims this is due to google needing billing information. 
