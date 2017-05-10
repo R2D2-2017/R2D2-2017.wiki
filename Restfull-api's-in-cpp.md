@@ -18,7 +18,7 @@ The following section will describe how to use curl. There are two parts to the 
 
 ### Curl setup and cleanup
 
-To start using curl you will need to do a few things. First you need a url for the api you want to get information from. An example of such a url is: http://api.openweathermap.org/data/2.5/weather?q=Utrecht,Netherlands&appid=<Api-key>. In this url you would have to replace the <Api-key> with the api key you can get from the service.
+To start using curl you will need to do a few things. First you need a url for the api you want to get information from. An example of such a url is: http://api.openweathermap.org/data/2.5/weather?q=Utrecht,Netherlands&appid=Api-key. In this url you would have to replace the "Api-key" with the api key you can get from the service.
 
 After you have the correct url for the api you want to use and put that in a std::string, you should initialize curl. This can be done by typing the following line.
 
