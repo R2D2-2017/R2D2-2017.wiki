@@ -44,15 +44,67 @@ Curl always needs to be correctly closed, just like a file, at the end of a prog
 
     curl_easy_cleanup(curl);
 
+All of this can be combined to the following code. The code below will call one of the two functions mentioned in the next two sections.
+
+int main(int argc, char **argv){
+        std::string url = "api url";
+        CURL * curl = curl_easy_init();
+        if (!curl) {
+            std::cerr << "Something went wrong!";
+        }
+        
+        curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
+        
+        // Functions to either get files or the text from a api
+        //getFile(curl, "outputFile.txt");
+        //std::cout << getString(curl);
+        
+        // always cleanup
+        curl_easy_cleanup(curl);
+        
+        return 0;
+    }
+
+
+
 ### Retreive text as string
 
-The following code can be used to get text data from a api and put it in a string. 
+The following code can be used to get text data from a api and put it in a string.
 
-
+    size_t writeString(void *ptr, size_t size, size_t nmemb, void *stream) {
+        std::string data((const char*) ptr, (size_t) size * nmemb);
+        *((std::stringstream*) stream) << data << std::endl;
+        return size * nmemb;
+    }
+    
+    std::string getString(CURL * curl){
+        std::stringstream out;
+    
+        curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, writeString);
+        curl_easy_setopt(curl, CURLOPT_WRITEDATA, &out);
+        curl_easy_perform(curl);
+        
+        return out.str();
+    }
 
 ### Retreive a file
 
 The previous example can be used for getting Json output and putting it in a string. There is also the option to download files. The example code to this can be found below. It can download multiple types of files (sound, video). It can also put the text from a api into a file. This way you are able to save the json output you get from an api if you want to. So far it has been tested by downloading a .wav sound file and putting json into a .txt file.
 
-
+    size_t writeFile(void *ptr, size_t size, size_t nmemb, std::ofstream * stream) {
+        stream->write((const char *)ptr, size*nmemb);
+        return size*nmemb;
+    }
+    
+    void getFile(CURL * curl, std::string fileName){
+        std::ofstream fp;
+        fp.open(fileName.c_str(), std::ofstream::binary);
+        
+        curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, writeFile);
+        curl_easy_setopt(curl, CURLOPT_WRITEDATA, &fp);
+        curl_easy_perform(curl);
+    
+        // always close the file
+        fp.close();
+    }
 
