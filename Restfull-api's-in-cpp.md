@@ -44,7 +44,7 @@ Curl always needs to be correctly closed, just like a file, at the end of a prog
 
     curl_easy_cleanup(curl);
 
-All of this can be combined to the following code. The code below will call one of the two functions mentioned in the next two sections.
+All of this can be combined to the following code. This code below will call one of the two functions mentioned in the next two sections.
 
     int main(int argc, char **argv){
         std::string url = "api url";
