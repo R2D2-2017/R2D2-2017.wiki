@@ -44,7 +44,7 @@ Curl always needs to be correctly closed, just like a file, at the end of a prog
 
     curl_easy_cleanup(curl);
 
-All of this can be combined to the following code. This code below will call one of the two functions mentioned in the next two sections.
+All of this can be combined to the following code. This code below will call one of the two functions mentioned in the next two sections. Remove the commenting symbol on the function you want to use.
 
     int main(int argc, char **argv){
         std::string url = "api url";
@@ -56,7 +56,7 @@ All of this can be combined to the following code. This code below will call one
         curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
         
         // Functions to either get files or the text from a api
-        //getFile(curl, "outputFile.txt");
+        //getFile(curl, "output file.some extension");
         //std::cout << getString(curl);
         
         // always cleanup
