@@ -8,4 +8,6 @@ Google speech api is just one way of getting text converted to speech. Other opt
 
 ### Possible problems
 
-The google speech api seems to return "Daily limit exeeded" every time you make a request to their api. [This](http://stackoverflow.com/questions/20048735/google-translate-api-always-returning-daily-limit-exceeded) post claims this is due to google needing billing information. 
+The google speech api seems to return "Daily limit exeeded" every time you make a request to their api. [This](http://stackoverflow.com/questions/20048735/google-translate-api-always-returning-daily-limit-exceeded) post claims this is due to google needing billing information.
+
+A good alternative is [voicerss](http://www.voicerss.org/). That api dus not need any billing information and is free to use (Up to 350 requests a day). It also has been tested and works with the code on the Restfull apis in c++ wiki page. You will still need to use [portaudio and sndfile](https://github.com/R2D2-2017/R2D2-2017/wiki/Playing-audio-files) to play the sound files.
