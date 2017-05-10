@@ -31,12 +31,17 @@ To check if curl has been correctly initialized you could use an if statement.
     }
 
 Curl has one function call that can be used to change the settings of the connection to the api. That function looks like this.
+
     curl_easy_setopt(curl, <setting you need to change>, <what to change it to>);
+
 This can be used to set the url curl must connect to.
+
     curl_easy_setopt( curl, CURLOPT_URL, url.c_str() );
+
 A detailed list of the options that can be changed can be found on the [curl man page](https://curl.haxx.se/libcurl/c/curl_easy_setopt.html).
 
 Curl always needs to be correctly closed, just like a file, at the end of a program. This can be done with te following line.
+
     curl_easy_cleanup(curl);
 
 ### Retreive text as string
