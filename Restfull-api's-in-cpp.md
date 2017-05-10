@@ -108,3 +108,19 @@ The previous example can be used for getting Json output and putting it in a str
         fp.close();
     }
 
+Do not forget to include the following libraries depending on the function you use.
+
+    //Both functions
+    #include <string>
+
+    //Only for putting output into string
+    #include <iostream> //printing output
+    #include <sstream>
+
+    //Only for downloading a file
+    #include <fstream>
+
+    //Curl
+    #include <curl/curl.h>
+    #include <curl/easy.h>
+    #include <curl/curlbuild.h>
