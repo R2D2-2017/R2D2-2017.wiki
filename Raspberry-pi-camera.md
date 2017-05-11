@@ -3,7 +3,7 @@ The following sections wil explain how to install and use a Raspberry Pi camera.
 ## Installation
 ### OpenCV
 
-This installation step is not required, but could is recommended because it makes sure you can use multi-core processing. OpenCV can be downloade [here](http://opencv.org/releases.html). 
+This installation step is not required, but could is recommended because it makes sure you can use multi-core processing. OpenCV can be downloaded [here](http://opencv.org/releases.html). 
 
 ### RaspiCam
 The download page for the libary can be found [here](https://sourceforge.net/projects/raspicam/files/?). After this library has been downloade to the Raspberry Pi, you can open a terminal window and type the following commands. 
