@@ -50,7 +50,7 @@ After all everything is installed, it is time to test it. Preferable we do this 
 
 ### C source files
 
-The first thing we have to do is create a new folder in a directory of your chosing. Then we open a terminal window and use cd /path/to/project/folder to navigate to the folder. After this you can use the command nano main.cpp to create a c source file. In this source file you can put one of the two codes found below. Once this is done you can hold down ctrl and press o and then x to save and close the editor.
+The first thing we have to do is create a new folder in a directory of your chosing. Then we open a terminal window and use cd /path/to/project/folder to navigate to the folder. After this you can use the command nano main.cpp to create a c source file. In this source file you can put one of the two codes found below. Once this is done type ctrl+o then enter and ctrl+x and then enter to save and close the editor.
 
 Without opencv
 
@@ -151,8 +151,8 @@ To build the example type the following commands in the terminal window.
 
     mkdir build
     cd build
-    cmake ..
+    cmake -D raspicam_DIR= /home/*user*/Downloads/raspicam-x.x.x/build ..
     make
     ./main
 
-The build directory only has to be created once, after that you can make changes to the code, go back in to the build directory and build again.
+The build directory only has to be created once, after that you can make changes to the code, go back in to the build directory and build again. You will have to change the path in the cmake command to the correct path of the build folder from your installation.
