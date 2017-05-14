@@ -1,11 +1,24 @@
-The following sections wil explain how to install and use a Raspberry Pi camera. For this we are going to use the [RaspiCam](https://www.uco.es/investiga/grupos/ava/node/40) library. It can be used on a Raspberry Pi to view the video feed from a Raspberry Pi compatible camera. Everything in the following sections has not been tested yes.
+The following sections wil explain how to install and use a Raspberry Pi camera. For this we are going to use the [RaspiCam](https://www.uco.es/investiga/grupos/ava/node/40) library. It can be used on a Raspberry Pi to view the video feed from a Raspberry Pi compatible camera. The pieces of code in the following sections have not been tested, the installations have been.
 
 ## Installation
+
 ### OpenCV
 
-This installation step is not required, but could is recommended because it makes sure you can use multi-core processing. OpenCV can be downloaded [here](http://opencv.org/releases.html). 
+This installation step is not required, but is recommended because it makes sure you can use multi-core processing with raspicam. The following installations instructions where found [here](http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html). 
+
+First we will have to [download](http://sourceforge.net/projects/opencvlibrary) the latest version of opencv. After this you can open a terminal command and type the following commands. Do not forget the .. at the end of the last command otherwise you will receive errors.
+
+    cd path/to/opencv/dir
+    mkdir release
+    cd release
+    cmake -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local ..
+    make
+    sudo make install
+
+The make command will take very long and you password will be needed for the last command. After this opencv should be installed.
 
 ### RaspiCam
+
 The download page for the libary can be found [here](https://sourceforge.net/projects/raspicam/files/?). After this library has been downloade to the Raspberry Pi, you can open a terminal window and type the following commands. 
 
     cd /path/to/.tgz file
