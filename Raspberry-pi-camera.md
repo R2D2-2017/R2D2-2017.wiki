@@ -2,6 +2,8 @@ The following sections wil explain how to install and use a Raspberry Pi camera.
 
 ## Installation
 
+The following two sections will explain the installations procedure of opencv (optional) and raspicam. The commands mentioned for the installation assume you download all the files to the Downloads folder.
+
 ### OpenCV
 
 This installation step is not required, but is recommended because it makes sure you can use multi-core processing with raspicam. The following installations instructions where found [here](http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html). 
@@ -41,3 +43,9 @@ The download page for the libary can be found [here](https://sourceforge.net/pro
     sudo ldconfig
 
 You will need to enter your password with the last two commands. The installation instructions for raspicam can be found on the website linked in the first section of this wiki page.
+
+## Example codes
+
+After all everything is installed, it is time to test it. Preferable we do this with cmake as well since using more traditional g++ compilation lines seem to give errors.
+
+The first thing we have to do is create a new folder in a directory of your chosing. Then we open a terminal window and use    cd /path/to/project/folder to navigate to the folder. 
