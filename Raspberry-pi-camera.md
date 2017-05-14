@@ -58,6 +58,7 @@ Without opencv
     #include <fstream>
     #include <iostream>
     #include <raspicam/raspicam.h>
+    #include <unistd.h>
     using namespace std;
      
     int main ( int argc,char **argv ) {
@@ -67,7 +68,7 @@ Without opencv
         if ( !Camera.open()) {cerr<<"Error opening camera"<<endl;return -1;}
         //wait a while until camera stabilizes
         cout<<"Sleeping for 3 secs"<<endl;
-        sleep(3);
+        usleep(3000000);//in microseconds = 3 seconds
         //capture
         Camera.grab();
         //allocate memory
