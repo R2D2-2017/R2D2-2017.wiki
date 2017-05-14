@@ -6,9 +6,18 @@ The following sections wil explain how to install and use a Raspberry Pi camera.
 
 This installation step is not required, but is recommended because it makes sure you can use multi-core processing with raspicam. The following installations instructions where found [here](http://docs.opencv.org/2.4/doc/tutorials/introduction/linux_install/linux_install.html). 
 
-First we will have to [download](http://sourceforge.net/projects/opencvlibrary) the latest version of opencv. After this you can open a terminal command and type the following commands. Do not forget the .. at the end of the last command otherwise you will receive errors.
+First we have to download some packages. To do this, open a terminal window and type the following commands. The first two are not required but are recommended to make sure everything is up to date.
 
-    cd path/to/opencv/dir
+    sudo apt-get update
+    sudo apt-get upgrade
+    sudo apt-get install build-essential
+    sudo apt-get install cmake git libgtk2.0-dev pkg-config libavcodec-dev libavformat-dev libswscale-dev
+
+Next we will have to [download](http://sourceforge.net/projects/opencvlibrary) the latest version of opencv. After this you can open a terminal command and type the following commands. Do not forget the .. at the end of the last command otherwise you will receive errors.
+
+    cd Downloads
+    unzip opencv-x.x.x.zip
+    cd opencv-x.x.x.zip
     mkdir release
     cd release
     cmake -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local ..
@@ -19,7 +28,7 @@ The make command will take very long and you password will be needed for the las
 
 ### RaspiCam
 
-The download page for the libary can be found [here](https://sourceforge.net/projects/raspicam/files/?). After this library has been downloade to the Raspberry Pi, you can open a terminal window and type the following commands. 
+The download page for the libary can be found [here](https://sourceforge.net/projects/raspicam/files/?). After this library has been downloaded to the Raspberry Pi, you can open a terminal window and type the following commands. 
 
     cd /path/to/.tgz file
     tar xvzf raspicamxx.tgz
