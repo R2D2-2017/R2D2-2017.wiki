@@ -24,7 +24,7 @@ Next we will have to [download](http://sourceforge.net/projects/opencvlibrary) t
     make
     sudo make install
 
-The make command will take very long and you password will be needed for the last command. After this opencv should be installed.
+The make command will take very long and you password will be needed for the last command. After this opencv should be installed. You will also have to replace the xxx in the first few commands with the version number from your opencv version.
 
 ### RaspiCam
 
