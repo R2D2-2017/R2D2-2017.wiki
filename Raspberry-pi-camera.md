@@ -30,9 +30,9 @@ The make command will take very long and you password will be needed for the las
 
 The download page for the libary can be found [here](https://sourceforge.net/projects/raspicam/files/?). After this library has been downloaded to the Raspberry Pi, you can open a terminal window and type the following commands. 
 
-    cd /path/to/.tgz file
-    tar xvzf raspicamxx.tgz
-    cd raspicamxx
+    cd Downloads
+    unzip raspicam-x.x.x.zip
+    cd raspicam.x.x.x
     mkdir build
     cd build
     cmake ..
@@ -40,4 +40,4 @@ The download page for the libary can be found [here](https://sourceforge.net/pro
     sudo make install
     sudo ldconfig
 
-You will need to enter your password with the last two commands. 
+You will need to enter your password with the last two commands. The installation instructions for raspicam can be found on the website linked in the first section of this wiki page.
