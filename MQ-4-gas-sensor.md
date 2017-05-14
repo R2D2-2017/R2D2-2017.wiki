@@ -36,7 +36,7 @@ For calibration with a known concentration you can use the following code.
       delay(1000);
     }
 
-The following code can be used to calculate ppm values.
+The following code can be used to calculate ppm values. The R0 value found by the previous code should be put into the R0 variable in this code.
 
     int gas_sensor = A0; //Sensor pin
     float R0 = 11.820; //Sensor Resistance in fresh air from previous code
