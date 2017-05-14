@@ -39,8 +39,6 @@ For calibration with a known concentration you can use the following code.
 The following code can be used to calculate ppm values.
 
     int gas_sensor = A0; //Sensor pin
-    float m = -0.318; //Slope
-    float b = 1.133; //Y-Intercept
     float R0 = 11.820; //Sensor Resistance in fresh air from previous code
 
     void setup() {
