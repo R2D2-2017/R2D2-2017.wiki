@@ -13,7 +13,7 @@ The Definition of Done (DoD) for this project is:
 * Pull request submitted.
 * Trello card updated with Work-in-Progress information (who has work on what) and references to the work (Git commit, Wiki page)
 
-**Please note **that unit-tests are assumed to be part of the standard development work. The tests (e2e) mentioned in the DoD are the tests for the functionality of the module as a whole.
+**Please note** that unit-tests are assumed to be part of the standard development work. The tests (e2e) mentioned in the DoD are the tests for the functionality of the module as a whole.
 
 [1] https://en.wikipedia.org/wiki/Mock_object
 
