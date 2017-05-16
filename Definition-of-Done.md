@@ -8,9 +8,10 @@ The Definition of Done (DoD) for this project is:
 * All tests have passed.
 * Git intergration (merge from develop to feature).
 * Test Git intergration.
-* WIKI updated.
-* WIKI reviewed.
+* WIKI updated (documentation including design decisions and research results).
+* WIKI reviewed by an engineer not involved in the development work.
 * Pull request submitted.
+* Trello card updated with Work-in-Progress information (who has work on what) and references to the work (Git commit, Wiki page)
 
 
 [1] https://en.wikipedia.org/wiki/Mock_object
