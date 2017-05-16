@@ -9,6 +9,7 @@
 6. [Code Guidelines](https://github.com/R2D2-2017/R2D2-2017/wiki/Coding-guidelines)
 7. [Scrum Guidelines](https://github.com/R2D2-2017/R2D2-2017/wiki/Scrum-implementation)
 8. [Writing a module](https://github.com/R2D2-2017/R2D2-2017/wiki/Writing-a-module)
+9. [Scrum Teams](https://github.com/R2D2-2017/R2D2-2017/wiki/Scrum-team)
 
 *Modules*
 1. [Autonomous Drone Ship](https://github.com/R2D2-2017/R2D2-2017/wiki/Autonomous-Drone-Ship)
