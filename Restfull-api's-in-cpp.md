@@ -6,7 +6,7 @@ If you need to use a api, you wil most likely need an authorization key. For the
 
 ## Http requests
 
-To be able to do the http requests to an api you wil need to use a 3rd party library. One of the options mentioned on the previous link is [curl](https://curl.haxx.se/libcurl/). To get the correct package they have a [download wizard]( https://curl.haxx.se/dlwiz/). Here you can download many packages where some have ssl and ssh support and some do not. It is recommended that you download packages that have support for these two protocals. Some apis might need ssl encryption to work. If you do download the version with ssl encription and get two errors involving dll files (windows) you should download [openssl](https://slproweb.com/products/Win32OpenSSL.html) as well. Make sure you download the Win32 OpenSSL vx.x.xe version or otherwise the dll problem might persist. A example code for using curl can be found below. 
+To be able to do the http requests to an api you wil need to use a 3rd party library. One of the options mentioned on the previous link is [curl](https://curl.haxx.se/libcurl/). To get the correct package they have a [download wizard]( https://curl.haxx.se/dlwiz/). Here you can download many packages where some have ssl and ssh support and some do not. It is recommended that you download packages that have support for these two protocols. Some apis might need ssl encryption to work. If you do download the version with ssl encription and get two errors involving dll files (windows) you should download [openssl](https://slproweb.com/products/Win32OpenSSL.html) as well. Make sure you download the Win32 OpenSSL vx.x.xe version or otherwise the dll problem might persist. A example code for using curl can be found below.
 
 ## Capturing output
 
@@ -52,16 +52,16 @@ All of this can be combined to the following code. This code below will call one
         if (!curl) {
             std::cerr << "Something went wrong!";
         }
-        
+
         curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
-        
+
         // Functions to either get files or the text from a api
         //getFile(curl, "output file.some extension");
         //std::cout << getString(curl);
-        
+
         // always cleanup
         curl_easy_cleanup(curl);
-        
+
         return 0;
     }
 
@@ -76,14 +76,14 @@ The following code can be used to get text data from a api and put it in a strin
         *((std::stringstream*) stream) << data << std::endl;
         return size * nmemb;
     }
-    
+
     std::string getString(CURL * curl){
         std::stringstream out;
-    
+
         curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, writeString);
         curl_easy_setopt(curl, CURLOPT_WRITEDATA, &out);
         curl_easy_perform(curl);
-        
+
         return out.str();
     }
 
@@ -95,15 +95,15 @@ The previous example can be used for getting Json output and putting it in a str
         stream->write((const char *)ptr, size*nmemb);
         return size*nmemb;
     }
-    
+
     void getFile(CURL * curl, std::string fileName){
         std::ofstream fp;
         fp.open(fileName.c_str(), std::ofstream::binary);
-        
+
         curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, writeFile);
         curl_easy_setopt(curl, CURLOPT_WRITEDATA, &fp);
         curl_easy_perform(curl);
-    
+
         // always close the file
         fp.close();
     }
