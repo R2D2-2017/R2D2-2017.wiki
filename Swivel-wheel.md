@@ -21,5 +21,6 @@ A Swivel wheel made of steel rim with black rubber tire. It's mounted with 4 scr
 - [Swivel](https://www.zwenkwielen.net/Zwenkwiel-160-mm)
 
 ## Part of: Indoor driving platform
-- [Indoor driving platform](https://trello.com/c/LgQmqt7q/203-indrpltf-indoor-driving-platform)
+- [Trello](https://trello.com/c/LgQmqt7q/203-indrpltf-indoor-driving-platform)
+- [GitHub](https://github.com/R2D2-2017/R2D2-2017/wiki/Indoor-driving-platform)
 
