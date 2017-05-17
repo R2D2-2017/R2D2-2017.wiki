@@ -49,7 +49,7 @@ After doing that you should be able to use the library. To get the path right in
 
 ## Example code
 
-The following example code has been tested in visual studio and worked with a local database (same network but different computer). The example originally came from the [MySQL connector](https://dev.mysql.com/doc/connector-cpp/en/connector-cpp-examples-complete-example-1.html) website.
+The following example code has been tested in visual studio and worked with a local database (same network but different computer). The example originally came from the [MySQL connector](https://dev.mysql.com/doc/connector-cpp/en/connector-cpp-examples-complete-example-1.html) website. Do not forget to delete the #include "stdafx.h" line. This is a visual studio only include.
 
     //c++ includes
     #include <stdlib.h>
