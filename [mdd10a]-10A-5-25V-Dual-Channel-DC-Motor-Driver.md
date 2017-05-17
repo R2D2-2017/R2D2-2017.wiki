@@ -12,12 +12,29 @@ board for controlling power and rotation direction for a maximum of 2 channel DC
 ![](http://robotshop.com/letsmakerobots/files/field_primary_image/image021.png)
 
 # Code example
+**This code is written by author of this page and is not tested..**
 `void setup() {`
-    
+    `// Power motor A`
+    `pinMode(10, OUTPUT);`
+    `// direction motor A`
+    `pinMode(11, OUTPUT);`
+   
+    `// Power motor B`
+    `pinMode(20, OUTPUT);`
+    `// direction motor B`
+    `pinMode(21, OUTPUT);`
+
+    `// Turn motor A on`
+    `digitalWrite(10, HIGH);`
+    `// Turn motor B on`
+    `digitalWrite(20, HIGH);`
 `}`
 
 `void loop() {`
-
+   `delay(3000);`
+   `// Change direction of each motor after 3 seconds`
+   `digitalWrite(11, HIGH);
+   `digitalWrite(21, HIGH);
 `} `
 
 # Sources
