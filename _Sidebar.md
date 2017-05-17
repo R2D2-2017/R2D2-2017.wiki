@@ -25,6 +25,7 @@
 7. [Raspberry pi camera](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-pi-camera)
 8. [ET-SGM51-B Motor](https://github.com/R2D2-2017/R2D2-2017/wiki/ET-SGM51-B-Gear--Motor)
 9. [MDD10A motor driver](https://github.com/R2D2-2017/R2D2-2017/wiki/%5Bmdd10a%5D-10A-5-25V-Dual-Channel-DC-Motor-Driver)
+10. [KY-003 Hall Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/KY-003-Hall-sensor)
 
 *Software*
 1. [Restfull api's in cpp](https://github.com/R2D2-2017/R2D2-2017/wiki/restfull-Api's-in-cpp)
