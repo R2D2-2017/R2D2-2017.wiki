@@ -23,6 +23,7 @@
 5. [NEMA17 stepper motor and DRV8825](https://github.com/R2D2-2017/R2D2-2017/wiki/NEMA17-stepper-motor-and-DRV8825)
 6. [Playing audio files (os based systems only)](https://github.com/R2D2-2017/R2D2-2017/wiki/Playing-audio-files)
 7. [Raspberry pi camera](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-pi-camera)
+8. [ET-SGM51-B Motor](https://github.com/R2D2-2017/R2D2-2017/wiki/ET-SGM51-B--DC-Gear--Motor)
 
 *Software*
 1. [Restfull api's in cpp](https://github.com/R2D2-2017/R2D2-2017/wiki/restfull-Api's-in-cpp)
