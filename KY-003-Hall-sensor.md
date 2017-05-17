@@ -31,12 +31,10 @@ Power 5V
     void loop(){
       // read hall effect sensor:
       hallState = digitalRead(hallPin);
-      if (hallState == LOW) {    
-        // LED on:   
-        digitalWrite(ledPin, HIGH); 
+      if (hallState == LOW) {      
+        digitalWrite(ledPin, HIGH);  // LED on: 
       } 
       else {
-        // LED off:
-        digitalWrite(ledPin, LOW);
+        digitalWrite(ledPin, LOW);  // LED off: 
       }
     }
