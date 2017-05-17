@@ -32,11 +32,11 @@ board for controlling power and rotation direction for a maximum of 2 channel DC
 `}`
 
     `void loop() {`
-   `delay(3000);`
-   `// Change direction of each motor after 3 seconds`
-   `digitalWrite(11, HIGH);`
-   `digitalWrite(21, HIGH);`
-`} `
+      `delay(3000);`
+      `// Change direction of each motor after 3 seconds`
+      `digitalWrite(11, HIGH);`
+      `digitalWrite(21, HIGH);`
+    `} `
 
 # Sources
 * -https://www.youtube.com/watch?v=IjEfjlvMEic
