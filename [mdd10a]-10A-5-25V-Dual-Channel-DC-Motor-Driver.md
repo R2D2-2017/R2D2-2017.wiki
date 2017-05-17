@@ -17,12 +17,12 @@ board for controlling power and rotation direction for a maximum of 2 channel DC
 `void setup() {`
     `// Power motor A`
     `pinMode(10, OUTPUT);`
-    `// direction motor A`
+    `// Direction motor A`
     `pinMode(11, OUTPUT);`
    
     `// Power motor B`
     `pinMode(20, OUTPUT);`
-    `// direction motor B`
+    `// Direction motor B`
     `pinMode(21, OUTPUT);`
 
     `// Turn motor A on`
