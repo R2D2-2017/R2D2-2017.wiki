@@ -1,5 +1,6 @@
 # ET-SGM51-B
 This is a very powerfull electric motor for heavy loads up to 500 KG per motor. This property makes it very suitable for moving products in a warehouse. Because of it's gears the motor (almost) never slips. 
+
 [[img/DCMotor.png]]
 
 ## Specifications
