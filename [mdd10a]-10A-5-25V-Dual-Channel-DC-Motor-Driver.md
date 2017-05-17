@@ -1,5 +1,5 @@
 # 10A 5-25V Dual Channel DC Motor Driver
-board for controlling a maximum of 2 DC motors. Each dc motor channel can be used by pressing the buttons attached on the board or by digital signals from the input pins located on the board.
+board for controlling power and rotation direction for a maximum of 2 channel DC motors. Each channel can be controlled by buttons or external input pins.
 
 #  Specifications
 * Maximum continuous motor current: 10A
