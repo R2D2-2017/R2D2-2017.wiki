@@ -1,5 +1,6 @@
 # Swivel wheel 160 MM
 A Swivel wheel made of steel rim with black rubber tire. It's mounted with 4 screws. Carrying capacity of the wheel is 135kg.
+
 [[img/SwivelWheel.png]]
 
 ## Specifications 
