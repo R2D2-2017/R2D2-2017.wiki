@@ -5,7 +5,7 @@ By using this template you can identify what needs to be done quickly.
 # template
 
 ```
-Part of: https://trello.com/c/i2BJzYbE/205-u-recog-user-recognition 
+Part of: * add link to corresponding module card*
 
 #Description:
 
