@@ -30,6 +30,13 @@ A platform that can drive forward, backward and rotate.
 * [Trello v-slice 1](https://trello.com/c/Qh55tYFM/242-indrpltf01-a-platform-that-can-drive-for-and-backwards-can-turn-on-its-axis-and-can-stop-when-an-object-is-detected)
 * [Trello v-slice 2](https://trello.com/c/DM0sjyRW/172-indrpltf02-platform-can-drive-straight-make-90-degree-turns-commands-can-be-received-via-wifi-and-travel-is-resumed-when-the-son )
 
+## Wikis
+* [Swivel wheel]()
+* [12v dc motor]()
+* [Motor driver/encoder]()
+* [Hall Sensors]()
+
+
 ## Future Possibilities/Aspirations
 If the current hardware proves to be resilient enough, the platform might also be used outdoors.
 Hardware upgrades could improve the speed and carrying capacity of the platform.
