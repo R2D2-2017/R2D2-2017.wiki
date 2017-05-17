@@ -16,11 +16,11 @@ Description of the backlog item
 What are the requirements of a backlog item?
 
 
-##Software to be constructed:
+##Software to be build:
 
 What kind of software solutions need to be made?
 
-##Hardware to be constructed or setup:
+##Hardware to be aquired:
 What hardware should me made or configured
 
 ##Test Description
