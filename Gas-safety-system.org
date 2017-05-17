@@ -19,3 +19,9 @@ List of e2e tests needed to complete the GAS safety system.
 - Changes with the MQ-5 should be notable when releaseing butane next to the sensor.
 - The written data on the SD card is the same as the debug output sent through the serial port.
 - Visual warning when the butane threshold is reached.
+
+
+
+
+
+* Backlog Item 2
