@@ -1,5 +1,6 @@
 #IDP (Indoor Driving Platform)
 _codename: INDRPLTF_
+[Trello Link](https://trello.com/c/LgQmqt7q/203-indrpltf-indoor-driving-platform)
 
 ## Description
 A platform that can drive forward, backward and rotate.
@@ -26,5 +27,10 @@ A platform that can drive forward, backward and rotate.
 * [Magnets](https://www.amazon.co.uk/d/6en/Adhesive-Magnetic-Magnets-12-5mm-Sticky-FRIDGE-MAGNET/B00Q54JJNY/ref=sr_1_1/259-1037664-5141433?s=kitchen&ie=UTF8&qid=1494242174&sr=1-1)
 
 ## Backlog items
-* https://trello.com/c/Qh55tYFM/242-indrpltf01-a-platform-that-can-drive-for-and-backwards-can-turn-on-its-axis-and-can-stop-when-an-object-is-detected -
-* https://trello.com/c/DM0sjyRW/172-indrpltf02-platform-can-drive-straight-make-90-degree-turns-commands-can-be-received-via-wifi-and-travel-is-resumed-when-the-son 
+* [Trello v-slice 1](https://trello.com/c/Qh55tYFM/242-indrpltf01-a-platform-that-can-drive-for-and-backwards-can-turn-on-its-axis-and-can-stop-when-an-object-is-detected -)
+* [Trello v-slice 2](https://trello.com/c/DM0sjyRW/172-indrpltf02-platform-can-drive-straight-make-90-degree-turns-commands-can-be-received-via-wifi-and-travel-is-resumed-when-the-son )
+
+## Future Possibilities/Aspirations
+If the current hardware proves to be resilient enough, the platform might also be used outdoors.
+Hardware upgrades could improve the speed and carrying capacity of the platform.
+Suspension could add to the robot's ability to overcome small obstacles like dorpels.
