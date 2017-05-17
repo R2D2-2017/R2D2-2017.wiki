@@ -16,9 +16,9 @@ board for controlling power and rotation direction for a maximum of 2 channel DC
 
     void setup() {
       // Power motor A
-      pinMode(10, OUTPUT);
+      pinMode(18, OUTPUT);
       // Direction motor A
-      pinMode(11, OUTPUT);
+      pinMode(23, OUTPUT);
    
       // Power motor B
       pinMode(20, OUTPUT);
