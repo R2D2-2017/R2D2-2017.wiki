@@ -17,6 +17,7 @@
 2. [Gas Safety System](https://github.com/R2D2-2017/R2D2-2017/wiki/Gas-safety-system)
 3. [Indoor Driving Platform](https://github.com/R2D2-2017/R2D2-2017/wiki/Indoor-driving-platform)
 4. [Object trajectory prediction](https://github.com/R2D2-2017/R2D2-2017/wiki/Object-trajectory-prediction)
+5. [[FINGSCAN] Identification with a fingerprint scanner](https://github.com/R2D2-2017/R2D2-2017/wiki/%5BFINGSCAN%5D-Identification-with-a-fingerprint-scanner)
 
 *Hardware*
 1. [Arduino ADC](https://github.com/R2D2-2017/R2D2-2017/wiki/Arduino-ADC)
