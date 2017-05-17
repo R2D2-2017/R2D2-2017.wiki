@@ -25,10 +25,10 @@ This is a very powerfull electric motor for heavy loads up to 500 KG per motor. 
 - Long lifetime: warranty
 
 ## Motor Dimension
-....
+[[img/MotorDimension.png]]
 
 ## Gear ratio stage
-....
+[[img/GearRatio.png]]
 
 ## Motor datasheet
-....
+[[img/MotorDatasheet.png]]
