@@ -52,6 +52,6 @@ List of e2e tests needed to complete the GAS safety system.
 
 * Backlog Item 2
 ** Implementation details
-Expands upon the module, adding the mq4 and mq7 gass sensor, and implements data processing to a filesystem on the SD-card. The filesystem will contain a confirugation file where settings as threshold,sample rate and log size can be defined. 
+Expands upon the module, adding the mq4 and mq7 gass sensor, and implements data processing to a filesystem on the SD-card. The filesystem will contain a configuration file where settings as threshold, sample rate and log size can be defined. 
 
 ** Tests
