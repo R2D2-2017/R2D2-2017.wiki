@@ -31,10 +31,10 @@ A platform that can drive forward, backward and rotate.
 * [Trello v-slice 2](https://trello.com/c/DM0sjyRW/172-indrpltf02-platform-can-drive-straight-make-90-degree-turns-commands-can-be-received-via-wifi-and-travel-is-resumed-when-the-son )
 
 ## Wikis
-- [ET-SGM51-B Motor](https://github.com/R2D2-2017/R2D2-2017/wiki/ET-SGM51-B-Gear--Motor)
-- [MDD10A motor driver](https://github.com/R2D2-2017/R2D2-2017/wiki/%5Bmdd10a%5D-10A-5-25V-Dual-Channel-DC-Motor-Driver)
-- [KY-003 Hall Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/KY-003-Hall-sensor)
-- [Swivel wheel 135kg](https://github.com/R2D2-2017/R2D2-2017/wiki/Swivel-wheel)
+- [12v DC Motor](https://github.com/R2D2-2017/R2D2-2017/wiki/ET-SGM51-B-Gear--Motor)
+- [Motor Driver/Encoder](https://github.com/R2D2-2017/R2D2-2017/wiki/%5Bmdd10a%5D-10A-5-25V-Dual-Channel-DC-Motor-Driver)
+- [Hall Sensors](https://github.com/R2D2-2017/R2D2-2017/wiki/KY-003-Hall-sensor)
+- [Swivel Wheel](https://github.com/R2D2-2017/R2D2-2017/wiki/Swivel-wheel)
 
 
 ## Future Possibilities/Aspirations
