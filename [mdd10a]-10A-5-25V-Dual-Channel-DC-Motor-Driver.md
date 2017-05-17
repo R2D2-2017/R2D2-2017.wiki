@@ -29,7 +29,7 @@ board for controlling power and rotation direction for a maximum of 2 channel DC
       `digitalWrite(10, HIGH);`
       `// Turn motor B on`
       `digitalWrite(20, HIGH);`
-`}`
+    `}`
 
     `void loop() {`
       `delay(3000);`
