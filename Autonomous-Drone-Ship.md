@@ -1,16 +1,16 @@
 # ADS (Autonomous drone ship) 
-_codename: badkuip_
+_codename: badkuyp_
 
 ## Discription
-To make a functional floating platform the platform needs to be able to maintain it's position, this is made possible by four rotating propellers at each corner of the square platform, the platform will have a gps sensor allowing it to know it's current position, a depth/sonar sensor allowing it to avoid beaching it'sself and a gyroscope to know it's current heading(and pitch). The platform will have a size of 30 by 30 centimeters and will be able to support a one kilogram payload.
+To make a functional floating platform the platform needs to be able to maintain its position, this is made possible by four rotating propellers at each corner of the square platform, the platform will have a gps sensor allowing it to know its current position, a depth/sonar sensor allowing it to avoid beaching itsself and a gyroscope to know its current heading(and pitch). The platform will have a size of 50 by 50 centimeters and will be able to support a one kilogram payload.
 
 ## Specifications
 
 * 360 degrees rotatable
 * Omni directional movement
 * Serves as a platform for other modules
-* Can support at least 1 kilogram of weight
-* 30 by 30 centimenters surface area
+* Can support at least 4 kilograms of weight
+* 40 by 40 centimenters surface area available for other modules
 * Can maintain a given geografical position
 * Can move in a straight line
 * Can maintain a consistent speed
