@@ -3,11 +3,12 @@ Trello link: https://trello.com/c/etqKmerH/93-detection-of-combustable-gasses
 * Backlog item 1
 **WIP**
 ** Implementation details
+Creates a the module with minimum functionalities, writing the sensors value directly to the sd card with a response when a certain boundary is reached.
+
 - Keep an internal 64-bit counter holding the amount of sensor readings.
 - Every 5 seconds, do the following:
   - Read the analog output value from each connected gas sensor
-  - Write each sensor value as a `float` to byte offset
-    `sizeof(uint64_t) + (counter * 3 + i) * sizeof(float)`, using the
-    sensor number (0..^3) as the value for `i`
+  - Write each sensor value as a `float` to byte offset `sizeof(uint64_t) + (counter * 3 + i) * sizeof(float)`, using the sensor number (0..^3) as the value for `i`
   - Increment `counter`
   - Save the new counter value as a `uint64_t` at byte offset 0
+- When a fixed value is reached the system will give a visual response with a LED
