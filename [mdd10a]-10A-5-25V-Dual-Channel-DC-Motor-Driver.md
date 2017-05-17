@@ -13,6 +13,7 @@ board for controlling power and rotation direction for a maximum of 2 channel DC
 
 # Code example
 **This code is written by author of this page and is not tested..**
+
 `void setup() {`
     `// Power motor A`
     `pinMode(10, OUTPUT);`
