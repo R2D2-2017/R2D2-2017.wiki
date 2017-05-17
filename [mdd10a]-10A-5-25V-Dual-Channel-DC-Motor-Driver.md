@@ -26,16 +26,16 @@ board for controlling power and rotation direction for a maximum of 2 channel DC
       pinMode(22, OUTPUT);
 
       // Turn motor A on
-      digitalWrite(10, HIGH);
+      digitalWrite(18, HIGH);
       // Turn motor B on
-      digitalWrite(20, HIGH);
+      digitalWrite(17, HIGH);
     }
 
     void loop() {
       delay(3000);
       // Change direction of each motor after 3 seconds
-      digitalWrite(11, HIGH);
-      digitalWrite(21, HIGH);
+      digitalWrite(22, HIGH);
+      digitalWrite(23, HIGH);
     } 
 
 # Sources
