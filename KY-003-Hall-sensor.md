@@ -68,3 +68,7 @@ This force causes the electrons to deviates from the straight line. This causes 
 ## Sources
 - [Put name here](http://www.ic-on-line.cn/download.php?id=1037584&pdfid=8ED34B6DB441742E2A5251B24A115C0F&file=0038%5Ca3144eua_285941.pdf)
 - [Marto Parts](https://www.martoparts.nl/hall-sensor)
+
+## Part of: Indoor driving platform
+- [Trello](https://trello.com/c/LgQmqt7q/203-indrpltf-indoor-driving-platform)
+- [GitHub](https://github.com/R2D2-2017/R2D2-2017/wiki/Indoor-driving-platform)
