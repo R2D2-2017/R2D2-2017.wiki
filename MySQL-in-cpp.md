@@ -16,7 +16,7 @@ After this the choice can be made for a static or dynamic build. We are going to
 
 The microsoft visual studio settings where found [here](https://dev.mysql.com/doc/connector-cpp/en/connector-cpp-apps-windows-visual-studio.html).
 
-Now we still need to install the boost library. First we download the zip file. Unzip it. Afther this you have a folder with a lot of files. To install boost we need to start by running the bootstrap.bat file. Once this has finished you will find a new b2.exe file in the folder. This can be used to create a folder with an include and lib folder inside it. To do this we open a command prompt (hit start, type cmd and hit enter). After this type the following commands and fill in the first path yourself.
+Now we still need to install the boost library. First we download the zip file. Unzip it. After this you have a folder with a lot of files. To install boost we need to start by running the bootstrap.bat file. Once this has finished you will find a new b2.exe file in the folder. This can be used to create a folder with an include and lib folder inside it. To do this we open a command prompt (hit start, type cmd and hit enter). After this type the following commands and fill in the first path yourself.
 
     cd /path/to/boost/folder/with/b2.exe
     b2.exe install --prefix=C:\Boost toolset=msvc
@@ -27,7 +27,23 @@ The boost installation instructions where found [here](https://andres.jaimes.net
 
 ### Mac osx
 
+On mac osx the installation of MySQL connector is very easy. We start by downloading the library. This can be done at the link found [here](https://dev.mysql.com/downloads/connector/cpp/). Once it is downloaded, just unzip it. You should have a folder with a few files and two folders, the lib and include folders. The next thing to do is to open a terminal window and type the following commands.
 
+    cd /usr/local
+    open lib
+    open include
+
+This should open two finder windows. Now just copy the content from the lib folder (zip file) to the lib folder on the system. Do the same for the include folder and now only setting up your IDE remains. 
+
+For the IDE the only thing you have to do is add "libmysqlcppconn-static.a" to the linker setting as a library that needs to be linked. Now we still need the boost library. 
+
+First we download the zip file from the [website](http://www.boost.org/). After the download finished, unzip the file, open a terminal window and type the following commands.
+
+    cd /path/to/unzipped/folder
+    ./bootstrap.sh
+    ./b2 install toolset=darwin
+
+After doing that you should be able to use the library. To get the path right in the first command the most easy thing to do is to drag the folder into the terminal window after typing cd . This should put the correct path in for you. 
 
 ### Linux
 
