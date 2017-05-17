@@ -11,6 +11,15 @@ board for controlling power and rotation direction for a maximum of 2 channel DC
 # Hardware overview
 ![](http://robotshop.com/letsmakerobots/files/field_primary_image/image021.png)
 
+# Code example
+`void setup() {`
+    
+`}`
+
+`void loop() {`
+
+`} `
+
 # Sources
 * -https://www.youtube.com/watch?v=IjEfjlvMEic
 * -http://www.robotshop.com/media/files/pdf/user-manual-mdd10a.pdf
