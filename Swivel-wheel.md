@@ -5,17 +5,17 @@ A Swivel wheel made of steel rim with black rubber tire. It's mounted with 4 scr
 
 ## Specifications 
 
-Width wheel: 40 mm
-Material tire: Rubber
-Material Rim: Galvanized steel
-Carrying capacity per wheel: 135 kg
-Total hight: 198 mm
-Bearing type: Rollager
-Axel: Geschroefd
-Mountingplate: 135 mm x 105 mm
-Mounting-bolthole: 11 mm
-Mountingholes: 4 stuks
-Blothole spread: 105 mm x 80 mm
+- Width wheel: 40 mm
+- Material tire: Rubber
+- Material Rim: Galvanized steel
+- Carrying capacity per wheel: 135 kg
+- Total hight: 198 mm
+- Bearing type: Rollager
+- Axel: Geschroefd
+- Mountingplate: 135 mm x 105 mm
+- Mounting-bolthole: 11 mm
+- Mountingholes: 4 stuks
+- Blothole spread: 105 mm x 80 mm
 
 ## Sources
 - [Swivel](https://www.zwenkwielen.net/Zwenkwiel-160-mm)
