@@ -20,7 +20,7 @@ What are the requirements of a backlog item?
 
 What kind of software solutions need to be made?
 
-##Hardware to be constructed:
+##Hardware to be constructed or setup:
 What hardware should me made or configured
 
 ##Test Description
