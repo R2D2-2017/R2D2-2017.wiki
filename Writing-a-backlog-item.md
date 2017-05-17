@@ -5,7 +5,7 @@ By using this template you can identify what needs to be done quickly.
 # template
 
 ```
-Part of: * add link to corresponding module card*
+Part of: add a link to corresponding module card
 
 #Description:
 
