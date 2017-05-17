@@ -1,7 +1,30 @@
 Trello link: https://trello.com/c/etqKmerH/93-detection-of-combustable-gasses
+*Module
 
 * Backlog item 1
-**WIP**
+**Description
+Detection of certain gasses. The system has to turn the analog values, received from a number of gas sensors, into a ppm values. These ppm values will be saved in a logfile. Any logfile information that is older than 2 days gets deleted. If the detected concentrations are to high, an alarm will sound. The gasses detected will be: Methane, LPG (or propane and butane), CO.
+
+**Requirements
+A maximum of 5 seconds between measurements
+The alarm has to be hearable within 15 meters unobstructed
+For every 3 m3 there has to be a gas sensor
+
+**Functionalities
+Can calculate the ppm value from an analog signal for each seperate sensor
+Can log the calculated information on a SD card
+Deletes log information older than 2 days
+Detects: Methane, LPG (propane and butane) and CO
+Gives an alarm when any of the gasses reach a value that is to high
+Required hardware
+Arduino due (microcontroller)
+MQ-4 (Methane)
+MQ-5 (LPG or propane and butane)
+MQ-7 (CO)
+SD card module (for saving the log file)
+Sd card
+Piezo speaker
+
 ** Implementation details
 Creates a the module with minimum functionalities, writing the sensors value directly to the sd card with a response when a certain boundary is reached.
 
@@ -25,3 +48,7 @@ List of e2e tests needed to complete the GAS safety system.
 
 
 * Backlog Item 2
+** Implementation details
+Expands upon the module, adding the mq4 and mq7 gass sensor, and implements data processing to a filesystem on the SD-card. The filesystem will contain a confirugation file where settings as threshold,sample rate and log size can be defined. 
+
+** Tests
