@@ -16,7 +16,7 @@ Power 5V
 
  
 ## Example code
-### uses IC -   3144EUA-S 
+### Uses IC - 3144EUA-S 
     const int hallPin = 12;     // Hall sensor pin
     const int ledPin =  13;     // Led pin
     int hallState = 0;          // status pin
