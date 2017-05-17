@@ -20,12 +20,14 @@ Power 5V
     const int hallPin = 12;     // Hall sensor pin
     const int ledPin =  13;     // Led pin
     int hallState = 0;          // status pin
+    
     void setup() {
       // set's pin as output:
        pinMode(ledPin, OUTPUT);     
       // set's hall effect sensor pin as input:
       pinMode(hallPin, INPUT);    
     }
+    
     void loop(){
       // read hall effect sensor:
       hallState = digitalRead(hallPin);
