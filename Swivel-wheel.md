@@ -1,4 +1,4 @@
-# Swivel wheel 160 MM
+# Swivel wheel 160 mm
 A Swivel wheel made of steel rim with black rubber tire. It's mounted with 4 screws. Carrying capacity of the wheel is 135kg.
 
 [[img/SwivelWheel.png]]
@@ -10,11 +10,11 @@ A Swivel wheel made of steel rim with black rubber tire. It's mounted with 4 scr
 - Material Rim: Galvanized steel
 - Carrying capacity per wheel: 135 kg
 - Total hight: 198 mm
-- Bearing type: Rollager
-- Axel: Geschroefd
+- Bearing type: Ball bearing
+- Axel: Screwed
 - Mountingplate: 135 mm x 105 mm
 - Mounting-bolthole: 11 mm
-- Mountingholes: 4 stuks
+- Mountingholes: 4 
 - Blothole spread: 105 mm x 80 mm
 
 ## Sources
