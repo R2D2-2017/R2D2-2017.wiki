@@ -12,3 +12,10 @@ Creates a the module with minimum functionalities, writing the sensors value dir
   - Increment `counter`
   - Save the new counter value as a `uint64_t` at byte offset 0
 - When a fixed value is reached the system will give a visual response with a LED
+
+** Tests
+List of e2e tests needed to complete the GAS safety system.
+
+- Changes with the MQ-5 should be notable when releaseing butane next to the sensor.
+- The written data on the SD card is the same as the debug output sent through the serial port.
+- Visual warning when the butane threshold is reached.
