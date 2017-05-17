@@ -35,6 +35,10 @@ This is a very powerfull electric motor for heavy loads up to 500 KG per motor. 
 ## Motor datasheet
 [[img/MotorDatasheet.png]]
 
-### Sources
+## Sources
 - [Alibaba](https://etonm.en.alibaba.com/product/60608462874-803642344/12v_dc_motor_heavy_load_51mm.html#)
+
+## Part of: Indoor driving platform
+- [Trello](https://trello.com/c/LgQmqt7q/203-indrpltf-indoor-driving-platform)
+- [GitHub](https://github.com/R2D2-2017/R2D2-2017/wiki/Indoor-driving-platform)
 
