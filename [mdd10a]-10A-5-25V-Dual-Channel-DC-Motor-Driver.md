@@ -12,6 +12,6 @@ board for controlling a maximum of 2 DC motors. Each dc motor channel can be use
 ![](http://robotshop.com/letsmakerobots/files/field_primary_image/image021.png)
 
 # Sources
--https://www.youtube.com/watch?v=IjEfjlvMEic
--http://www.robotshop.com/media/files/pdf/user-manual-mdd10a.pdf
--http://www.robotshop.com/en/10a-5-30v-dual-channel-dc-motor-driver.html
+* -https://www.youtube.com/watch?v=IjEfjlvMEic
+* -http://www.robotshop.com/media/files/pdf/user-manual-mdd10a.pdf
+* -http://www.robotshop.com/en/10a-5-30v-dual-channel-dc-motor-driver.html
