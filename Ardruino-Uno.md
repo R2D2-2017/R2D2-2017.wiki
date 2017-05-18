@@ -4,23 +4,23 @@
 [[img/AdruinoUno.png]]
 
 ## Specifications
-- Microcontroller		ATmega328P
-- Operating Voltage		5V
-- Input Voltage 		7-12V
-- Input Voltage (limit)		6-20V
-- Digital I/O Pins		14 (of which 6 provide PWM output)
-- PWM Digital I/O Pins		6
-- Analog Input Pins		6
-- DC Current per I/O Pin	20 mA
-- DC Current for 3.3V Pin	50 mA
-- Flash Memory			32 KB (ATmega328P) 
-- SRAM				2 KB (ATmega328P)
-- EEPROM			1 KB (ATmega328P)
-- Clock Speed			16 MHz
-- LED_BUILTIN			13
-- Length			68.6 mm
-- Width				53.4 mm
-- Weight			25 g
+    - Microcontroller		ATmega328P
+    - Operating Voltage		5V
+    - Input Voltage 		7-12V
+    - Input Voltage (limit)		6-20V
+    - Digital I/O Pins		14 (of which 6 provide PWM output)
+    - PWM Digital I/O Pins		6
+    - Analog Input Pins		6
+    - DC Current per I/O Pin	20 mA
+    - DC Current for 3.3V Pin	50 mA
+    - Flash Memory			32 KB (ATmega328P) 
+    - SRAM				2 KB (ATmega328P)
+    - EEPROM			1 KB (ATmega328P)
+    - Clock Speed			16 MHz
+    - LED_BUILTIN			13
+    - Length			68.6 mm
+    - Width				53.4 mm
+    - Weight			25 g
 
 ## Differences with other boards
 The Uno differs from all preceding boards in that it does not use the FTDI USB-to-serial driver chip. Instead, it features the Atmega16U2 (Atmega8U2 up to version R2) programmed as a USB-to-serial converter.
