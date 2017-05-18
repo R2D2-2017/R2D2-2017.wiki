@@ -1,11 +1,83 @@
-* TODO Cloning the repository
-*WIP*
+* Prerequisites
+
+We support the following development environment configurations:
+
+| *Host OS*            | *IDE / Editor*         | *Module target platform* |
+|----------------------+------------------------+--------------------------|
+| Linux                | /any/ Makefile-based^1 | arduino, pc              |
+| Mac OS               | /any/ Makefile-based^1 | arduino, pc              |
+| MS Windows           | /any/ Makefile-based^1 | arduino, pc              |
+| MS Windows           | Visual Studio          | pc                       |
+| Linux (Raspberry Pi) | /any/ Makefile-based^1 | raspberry pi             |
+
+.^1: That is, any text editor like NP++, Vim, Emacs, Sublime, or IDEs
+such as CodeLite.
+
+You must have the following software installed to work on this
+project:
+
+- [[https://cmake.org/][cmake]] (build tools)
+- [[https://git-scm.com/][Git]] (version control)
+- [[https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads][arm-none-eabi development tools]] (arduino toolchain)
+- [[https://github.com/shumatech/BOSSA/releases][Bossa]] (flash tool for arduino due)
+- (Windows-only) [[https://sourceforge.net/projects/mingw/files/Installer/mingw-get-setup.exe/download][MinGW]] (for =make=, required for Arduino development)
+- (Windows-only) MinGW MSYS - installed as a MinGW component via the
+  MinGW utility
+  
+The last two items in the list above can be skipped for non-Windows
+platforms. Also, note that some or all of the above programs are
+available as packages in most Linux distributions, and should be
+installed via your package manager if possible.
+
+Before continuing, make sure that the following programs are in your
+=$PATH= or =%PATH%=:
+
+- =cmake=
+- =make=
+- =arm-none-eabi-gcc=
+- =bossac=
+  
+You can check this by attempting to run them in a Terminal or command
+prompt. If any of them cannot be found, find the installation
+directory containing the program binary and add the directory to your path.
+
+See [[https://www.java.com/en/download/help/path.xml][this handy java page]] for instructions on adding directories to
+the PATH environment variable.
+
+(note that you may need to relog or reboot for changes to take effect,
+especially if you're on Windows)
+ 
+* Cloning the repository
+
+To get started with the project, open a terminal and clone the
+repository as follows:
+
+#+BEGIN_SRC sh
+git clone --recursive git@github.com:R2D2-2017/R2D2-2017.git
+cd R2D2-2017
+python3 bmptk++.py generate
+#+END_SRC
+
+- Note the =--recursive= flag, this is required for initializing the
+repo's submodules.
+- If you don't have an SSH key on Github, replace the clone URL with
+https://github.com/R2D2-2017/R2D2-2017.git
+
+
+/Technical note/
+#+BEGIN_QUOTE
+The =bmptk++.py= command generates build directories for existing
+modules. Using cmake, it automatically generates Makefiles for
+Arduino, Pi and (if you're on Linux) PC targets, and it generates
+Visual Studio solutions for PC targets if you're running Windows.
+#+END_QUOTE
 
 * Creating a module
-To start development of a new module, create the module directory as
+
+To start development on a new module, create the module directory as
 follows:
 
-- Move to the root of the R2D2 repository, either in a Terminal/Cmd
+- Browse to the root of the R2D2 repository, either in a Terminal/Cmd
   prompt or using your file manager.
 
 - Run the BMPTK++ script to create the module directory.
@@ -24,7 +96,9 @@ The script will ask for a module name and a platform.
 *WIP*
 
 * TODO Collaborating on a module
+
 *WIP*
 
 * TODO Building a module
+
 *WIP*
