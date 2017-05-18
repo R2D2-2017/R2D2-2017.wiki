@@ -3,6 +3,7 @@
 *Information*
 1. [Main page](https://github.com/R2D2-2017/Wiki/wiki)
 2. [Project Workflow](https://github.com/R2D2-2017/Wiki/wiki/Project-workflow)
+3. [Development Workflow](https://github.com/R2D2-2017/R2D2-2017/wiki/Development-Workflow) (getting started)
 3. [Git Workflow](https://github.com/R2D2-2017/R2D2-2017/wiki/GIT-Workflow)
 4. [Definition of Ready](https://github.com/R2D2-2017/R2D2-2017/wiki/Definition-of-Ready)
 5. [Definition of Done](https://github.com/R2D2-2017/R2D2-2017/wiki/Definition-of-Done)
