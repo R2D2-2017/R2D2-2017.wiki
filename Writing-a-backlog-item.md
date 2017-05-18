@@ -9,7 +9,7 @@ A backlog item should be conform the rules of https://github.com/R2D2-2017/R2D2-
 ```
 Part of: add a link to corresponding module card
 
-#Description:
+#Description
 
 Description of the backlog item
 
@@ -18,12 +18,12 @@ Description of the backlog item
 What are the requirements of a backlog item?
 
 
-##Software to be build:
+##Software to be build
 
 What kind of software solutions need to be made?
 
-##Hardware to be acquired:
-What hardware should me made or configured
+##Hardware to be acquired
+What hardware should me made or configured?
 
 ##Test Scenarios
 What kinds of test can you do to show that your solution works?
