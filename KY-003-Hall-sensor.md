@@ -5,9 +5,8 @@ A Hall Sensor is a sensor that measures magnetic fields. This can be very useful
 
 ## What is the hall effect
 
-When a electrical current goes through matter it moves electrons in a almost straight line (shown as blue dots).
-If you place matter in a magnetic field than the electrons will move towards that magnetic field (the Lorentz force).
-This force causes the electrons to deviate from the straight line. This causes there will be more electrons on the left than the right for example. The difference in current is measurable.
+When a electrical current goes through a semiconductor it moves electrons in a straight line (shown as blue dots).
+When the semiconductor comes into contact with a magnetic field, the electrons move to either side of the semiconductor, causing a potential between the sides of the semiconductor. This potential is what's measured in the hall sensor.
 
 [[img/hall-effect-animation.gif]]
 ## Example code
