@@ -1,6 +1,6 @@
-Trello link: https://trello.com/c/etqKmerH/93-detection-of-combustable-gasses
-*Module
+Trello link: [[https://trello.com/c/etqKmerH/93-detection-of-combustable-gasses]]
 
+*Module
 
 ** Description
 Detection of certain gasses. The system has to turn the analog values, received from a number of gas sensors, into a ppm values. These ppm values will be saved in a logfile. Any logfile information that is older than 2 days gets deleted. If the detected concentrations are to high, an alarm will sound. The gasses detected will be: Methane, LPG (or propane and butane), CO.
