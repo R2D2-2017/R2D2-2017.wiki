@@ -6,7 +6,10 @@ A Hall Sensor is a sensor that measures magnetic fields. This can be very useful
 ## What is the hall effect
 
 When a electrical current goes through a semiconductor it moves electrons in a straight line (shown as blue dots).
-When the semiconductor comes into contact with a magnetic field, the electrons move to either side of the semiconductor, causing a potential between the sides of the semiconductor. This potential is what's measured in the hall sensor. 
+When the semiconductor comes into contact with a magnetic field, the electrons move to either side of the semiconductor, causing a potential between the sides of the semiconductor. This potential is what's measured in the hall sensor.
+
+Hall sensors come in digital and analog versions. Most digital Hall sensors -like the ky-003- are equiped with a so called Schmitt-trigger. This is a logical compoment that adds a double threshold to a digital sensor. This stabilizes the output signal by holding the output high or low until the corresponding threshold is passed.
+
 
 [[img/hall-effect-animation.gif]]
 ## Example code
