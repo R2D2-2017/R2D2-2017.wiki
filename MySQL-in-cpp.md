@@ -47,6 +47,12 @@ After doing that you should be able to use the library. To get the path right in
 
 ### Linux
 
+The installation on linux is very easy. Just open a terminal window and type the following command.
+
+    sudo apt-get install libmysqlcppconn-dev
+
+You might have to type your password. Once that is done you should be able to compile the example code using g++ by adding -lmysqlcppconn.
+
 ## Example code
 
 The following example code has been tested in visual studio and worked with a local database (same network but different computer). The example originally came from the [MySQL connector](https://dev.mysql.com/doc/connector-cpp/en/connector-cpp-examples-complete-example-1.html) website. Do not forget to delete the #include "stdafx.h" line. This is a visual studio only include.
