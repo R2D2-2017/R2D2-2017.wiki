@@ -4,22 +4,22 @@
 [[img/ArduinoDue.png]]
 
 ## Specifications
-- Microcontroller		AT91SAM3X8E
-- perating Voltage		3.3V
-- Input Voltage (recommended)	7-12V
-- Input Voltage (limits)	6-16V
-- Digital I/O Pins		54
-- Analog Input Pins		12
-- Analog Output Pins		2 (DAC)
-- Total DC Output Current 	130 mA
-- DC Current for 3.3V Pin	800 mA
-- DC Current for 5V Pin		800 mA
-- Flash Memory			512 KB 
-- SRAM				96 KB 
-- Clock Speed			84 MHz
-- Length			101.52 mm
-- Width				53.3 mm
-- Weight			36 g
+    - Microcontroller		AT91SAM3X8E
+    - perating Voltage		3.3V
+    - Input Voltage (recommended)	7-12V
+    - Input Voltage (limits)	6-16V
+    - Digital I/O Pins		54
+    - Analog Input Pins		12
+    - Analog Output Pins		2 (DAC)
+    - Total DC Output Current 	130 mA
+    - DC Current for 3.3V Pin	800 mA
+    - DC Current for 5V Pin		800 mA
+    - Flash Memory			512 KB 
+    - SRAM				96 KB 
+    - Clock Speed			84 MHz
+    - Length			101.52 mm
+    - Width				53.3 mm
+    - Weight			36 g
 
 ## ARM Core Benefits
 - A 32-bit core, that allows operations on 4 bytes wide data within a single CPU clock. (for more information go to int type page).
