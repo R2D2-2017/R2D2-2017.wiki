@@ -53,7 +53,6 @@ The following code can be used to calculate ppm values. The R0 value found by th
         float sensor_volt = 0;
 
 
-        /*--- Get a average data by testing 100 times ---*/
         //Heather 5v 60 s
         analogWrite(A1, 1023);
         delay(60000);
