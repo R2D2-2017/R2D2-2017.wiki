@@ -27,6 +27,7 @@ What hardware should me made or configured
 
 ##Test Scenarios
 What kinds of test can you do to show that your solution works?
+This should be explicit enough and so easy to follow, it should be outsourceable to first year students.
 ```
 
 ## Checklists
