@@ -21,7 +21,7 @@ A platform that can drive forward, backward and rotate.
 * [Platform that can carry up to 500 kg](http://www.directindustry.com/prod/zallys-srl/product-39519-1814678.html)
 * [Swivel wheel](https://www.zwenkwielen.net/Zwenkwiel-160-mm)
 * [Arduino Uno](https://www.kiwi-electronics.nl/arduino-uno-rev3-atmega328)
-* [2 x 12v dc motor heavy load 51mm](https://github.com/R2D2-2017/R2D2-2017/wiki/ET-SGM51-B-Gear--Motor)
+* [2 x 12v dc motor heavy load 51mm](https://etonm.en.alibaba.com/product/60608462874-803642344/12v_dc_motor_heavy_load_51mm.html#)
 * [Motor driver/encoder](http://www.robotshop.com/en/10a-5-30v-dual-channel-dc-motor-driver.html)
 * [2 hallsensors](https://www.martoparts.nl/hall-sensor)
 * [Magnets](https://www.amazon.co.uk/d/6en/Adhesive-Magnetic-Magnets-12-5mm-Sticky-FRIDGE-MAGNET/B00Q54JJNY/ref=sr_1_1/259-1037664-5141433?s=kitchen&ie=UTF8&qid=1494242174&sr=1-1)
