@@ -59,9 +59,9 @@ python3 bmptk++.py generate
 #+END_SRC
 
 - Note the =--recursive= flag, this is required for initializing the
-repo's submodules.
+  repo's submodules.
 - If you don't have an SSH key on Github, replace the clone URL with
-https://github.com/R2D2-2017/R2D2-2017.git
+  https://github.com/R2D2-2017/R2D2-2017.git
 
 
 /Technical note/
