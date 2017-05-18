@@ -23,6 +23,6 @@ What kind of software solutions need to be made?
 ##Hardware to be acquired:
 What hardware should me made or configured
 
-##Test Description
+##Test Scenarios
 What kinds of test can you do to show that your solution works?
 ```
