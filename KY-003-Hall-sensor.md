@@ -1,5 +1,5 @@
 # KY 003 Hall sensor
-A Hall Sensor is a sensor that measures magnetic fields. This can be very usefully for testing wheel rotation. You can put a magnet on a wheel and than measure how many times it has passed you in a minute. With the data you get from that you can calculate the number of rotations the wheel made.
+A Hall Sensor is a sensor that measures magnetic fields. This can be very useful for various applications such as wheel speed measurement, but also the replacement of pot-meters. You can put a magnet on a wheel and than measure how many times it has passed you in a minute. With the data you get from that you can calculate the number of rotations the wheel made.
 
 [[img/233434153.jpg]]
 
