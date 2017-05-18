@@ -2,6 +2,8 @@
 # Description
 On this page you can find a quick template you can use in your backlog items.
 By using this template you can identify what needs to be done quickly.
+
+A backlog item should be conform the rules of https://github.com/R2D2-2017/R2D2-2017/wiki/Definition-of-Ready
 # template
 
 ```
@@ -26,3 +28,8 @@ What hardware should me made or configured
 ##Test Scenarios
 What kinds of test can you do to show that your solution works?
 ```
+
+## Checklists
+- DoD there are multiple DoD checklists available on the current backlog items I would suggest using the one from https://trello.com/c/GVOxwZY5/247-u-recog01-face-detection
+- Task checklist that shows the tasks that need to be done and written in an [imperative](http://www.english-grammar-revolution.com/imperative-sentence.html) way
+- Test scenario checklist
