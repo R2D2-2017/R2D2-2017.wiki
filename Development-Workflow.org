@@ -29,6 +29,7 @@ project:
 - (Windows-only) [[https://sourceforge.net/projects/mingw/files/Installer/mingw-get-setup.exe/download][MinGW]] (for =make=, required for Arduino development)
 - (Windows-only) MinGW MSYS - installed as a MinGW component via the
   MinGW utility
+- [[https://www.python.org/][Python 3]]
   
 The last two items in the list above can be skipped for non-Windows
 platforms. Also, note that some or all of the above programs are
