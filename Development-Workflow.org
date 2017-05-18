@@ -1,4 +1,30 @@
-* TODO Creating a module
-* TODO Building a module
+* TODO Cloning the repository
+*WIP*
 
+* Creating a module
+To start development of a new module, create the module directory as
+follows:
+
+- Move to the root of the R2D2 repository, either in a Terminal/Cmd
+  prompt or using your file manager.
+
+- Run the BMPTK++ script to create the module directory.
+
+Either double-click the script or run it in your console as follows:
+
+#+BEGIN_SRC sh
+python3 bmptk++.py create
+#+END_SRC
+
+The script will ask for a module name and a platform.
+
+- Fill in the module shortname (e.g. =ROBOARM=) and platform (one of
+  =pc=, =arduino=, or =pi=).
+
+*WIP*
+
+* TODO Collaborating on a module
+*WIP*
+
+* TODO Building a module
 *WIP*
