@@ -5,9 +5,9 @@ A Hall Sensor is a sensor that measures magnetic fields. This can be very useful
 
 ## What is the hall effect
 
-When a electrical current go's thru matter it moves electrons in a almost straight line (shown as blue dots).
-If you place matter in a magnetic field than the electrons will move towards that magnetic flied (the Lorentz force).
-This force causes the electrons to deviates from the straight line. This causes there will be more electrons on the left than the right for example. The difference in current is measurable.
+When a electrical current goes through matter it moves electrons in a almost straight line (shown as blue dots).
+If you place matter in a magnetic field than the electrons will move towards that magnetic field (the Lorentz force).
+This force causes the electrons to deviate from the straight line. This causes there will be more electrons on the left than the right for example. The difference in current is measurable.
 
 [[img/hall-effect-animation.gif]]
 ## Example code
