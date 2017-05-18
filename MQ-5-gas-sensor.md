@@ -47,7 +47,9 @@ The following code can be used to calculate ppm values. The R0 value found by th
         /*-Replace the name "R0" with the value of R0 in the demo of First Test -*/
         ratio = RS_gas/R0;  // ratio = RS/R0
         /*-----------------------------------------------------------------------*/
-    
+     
+        //Conversion still missing
+
         Serial.print("sensor_volt = ");
         Serial.println(sensor_volt);
         Serial.print("RS_ratio = ");
