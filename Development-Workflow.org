@@ -106,10 +106,6 @@ The script will ask for a module name and a platform.
 Don't forget to use the correct branching standards detailed in [[https://github.com/R2D2-2017/R2D2-2017/wiki/GIT-Workflow][the git workflow]]
 #+END_QUOTE
 
-* TODO Collaborating on a module
-
-*WIP*
-
 * Building a module
 - Go to the module subfolder in =modules=
 - Open the =build= folder ^1
