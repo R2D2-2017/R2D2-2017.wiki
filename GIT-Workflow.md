@@ -17,8 +17,8 @@ http://nvie.com/posts/a-successful-git-branching-model/
   - Hyphens (`-`) as word separators
   - Branches are named after features / modifications, not after their
     authors (i.e.: `feat-st5-buffered-io` good, `feat-piet` bad)
-- Commit messages must follow this standard: `[moduleid]: commitmessage`
-  - `moduleid` is the module id from the trello card you are working on
+- Commit messages must follow this standard: `[backlogid]: commitmessage`
+  - `backlogid` is the backlog id from the trello card you are working on
 - Engineers have push rights to feature branches
 - Only the leads have push rights to `development`
 - No rebasing on already-pushed commits!
