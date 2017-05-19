@@ -5,7 +5,7 @@
 
 ## Description
 System that has a database containing locations. Using a touchscreen device it allows a user to select destinations that they want to visit.
-Using a pathfinding algorithm, this module calculates the optimal route from node to node and displays it on the touchscreen. The system itself does not move in fact it itself is a node on the graph.
+Using a pathfinding algorithm, this module calculates the optimal route from node to node and displays it on the touchscreen. The system itself does not move in fact it itself is a node on the graph. A* is the algorithm of choice for this module.
 The route is calculated based on node's connections and distances to other nodes.
 The graph database containing node information is stored on an SD card in the Raspberry Pi.
 
