@@ -106,13 +106,24 @@ The script will ask for a module name and a platform.
 Don't forget to use the correct branching standards detailed in [[https://github.com/R2D2-2017/R2D2-2017/wiki/GIT-Workflow][the git workflow]]
 #+END_QUOTE
 
-
-*WIP*
-
 * TODO Collaborating on a module
 
 *WIP*
 
-* TODO Building a module
+* Building a module
+- Go to the module subfolder in =modules=
+- Open the =build= folder
+- On windows:
+  - For non arduino projects:
+    - Open the solution file in the build map
+    - Press the =run on local machine= button to build and run the project or press =build= under the build menu to build the project
+  - For arduino projects
+    - Open a terminal in the build folder
+    - Run =make= to build the project
+    - Run =make flash= to flash te project to the arduino
+- On linux/osx:
+  - For all projects:
+    - Open a terminal in the build folder
+    - Run =make= to build the project
+    - Run the executable or run =make flash= to upload to the arduino
 
-*WIP*
