@@ -31,4 +31,4 @@ The graph database containing node information is stored on an SD card in the Ra
 
 ## Backlog-items
 - https://trello.com/c/SAQKFB9a
-- https://trello.com/c/Txmw31te/217-system-that-can-draw-a-path-between-3-nodes-that-are-read-from-a-database 
+- https://trello.com/c/Txmw31te
