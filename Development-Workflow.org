@@ -43,6 +43,7 @@ Before continuing, make sure that the following programs are in your
 - =make=
 - =arm-none-eabi-gcc=
 - =bossac=
+- =python3=
   
 You can check this by attempting to run them in a Terminal or command
 prompt. If any of them cannot be found, find the installation
