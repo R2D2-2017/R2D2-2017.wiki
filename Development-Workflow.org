@@ -112,7 +112,7 @@ Don't forget to use the correct branching standards detailed in [[https://github
 
 * Building a module
 - Go to the module subfolder in =modules=
-- Open the =build= folder
+- Open the =build= folder [fn:empty_build]
 - On windows:
   - For non arduino projects:
     - Open the solution file in the build map
@@ -126,4 +126,4 @@ Don't forget to use the correct branching standards detailed in [[https://github
     - Open a terminal in the build folder
     - Run =make= to build the project
     - Run the executable or run =make flash= to upload to the arduino
-
+[fn:empty_build] if the build folder does not exist or it's empty run =python3 bmptk++.py generate= to generate all the necessary files
