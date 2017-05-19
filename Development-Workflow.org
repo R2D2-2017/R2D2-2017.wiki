@@ -1,9 +1,3 @@
-* NB
-
-This page is a work in progress.
-
-Instructions on this page *will not work* until [[https://github.com/R2D2-2017/R2D2-2017/pull/1/][PR1]] is merged.
-
 * Prerequisites
 
 We support the following development environment configurations:
