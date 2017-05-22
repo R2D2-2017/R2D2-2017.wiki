@@ -11,10 +11,21 @@ A* is based on the following simple calculation:
 
 ` f(n) = g(n) + h(n) `
 
-n is the node the algorithm is currently looking at, g(n) is the total path distance to that node and h(n) is the heuristic distance from node n to the final node. The algorithm places each node for which it did this calculation - each neighbour of each visited node so far - in a queue, sorted from lowest f(n) to highest. At first, the queue will only contain the starting node of which the f(n) value is purely hueristic as the path from start to start costs 0. It will then remove the node from the queue and look at its neighbours that have not been evaluated yet, calculating their g(n) from the current node. The parent node with the the lowest g(n) value will be defined at node n as the previous node as a way of defining the path. Once all neighbours have been evaluated and added to the queue, the next node in the queue with the lowest f(n) value is removed and it goes through the same process.
+n is the node the algorithm is currently looking at, g(n) is the total path distance to that node and h(n) is the heuristic distance from node n to the final node. The algorithm places each node for which it did this calculation - each neighbour of each visited node so far - in a queue, sorted from lowest f(n) to highest. At first, the queue will only contain the starting node of which the f(n) value is purely hueristic as the path from start to start costs 0. It will then remove the node from the queue and look at its neighbours that have not been evaluated yet, calculating their g(n) from the current node. The parent node with the the lowest g(n) value will be defined at node n as the previous node as a way of defining the path. Once all neighbours have been evaluated and added to the queue, the next node in the queue with the lowest f(n) value is removed and it goes through the same process. Once the goal node has been found, the algorithm stops and instead reconstructs the path based on the parent node from the goal.
 
-Let's take a simple graph to explain how A* works:
+Let's take a simple graph to see the algorithm in action:
 
 ![](https://i.stack.imgur.com/J3C64.png)
 
-In this graph, each node has an x and y value and the distance between each nodes neighbours is 1. For this example, we'll use the node at (0,0) as the starting node and (3,4) as the goal node. f(n) = g(n) + h(n) = 0 + sqrt((
+In this graph, each node has an x and y value and the distance between each nodes neighbours is 1. For this example, we'll use the node at (0,0) as the starting node and (3,4) as the goal node. f(n) = g(n) + h(n) = 0 + sqrt((|goal.x - n.x|)^2 + (|goal.y - n.y|)^2) = sqrrt(9+16) = 15. The next two nodes will look like this:
+
+`n = (0,1)`
+
+`f(n) = 1 + sqrt(9 + 9)`
+
+`n = (1,0)`
+
+`f(n) = 1 + sqrt(4 + 16)`
+
+
+f(n) for n is node (0,1) has the lower value, so it will set its parent node as (0,0) and look further evaluating its neighbours.
