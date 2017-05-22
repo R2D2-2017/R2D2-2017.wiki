@@ -5,7 +5,7 @@
 
 ## Description
 System that has a database containing locations. Using a touchscreen device it allows a user to select destinations that they want to visit.
-Using a pathfinding algorithm, this module calculates the optimal route from node to node and displays it on the touchscreen. The system itself does not move in fact it itself is a node on the graph. A* is the algorithm of choice for this module. More about the A* algorithm here **A\* wiki page to come**.
+Using a pathfinding algorithm, this module calculates the optimal route from node to node and displays it on the touchscreen. The system itself does not move in fact it itself is a node on the graph. [A* is the algorithm](https://github.com/R2D2-2017/R2D2-2017/wiki/A*-algorithm) of choice for this module.
 The route is calculated based on node's connections and distances to other nodes.
 The graph database containing node information is stored on an SD card in the Raspberry Pi.
 
@@ -15,7 +15,7 @@ The graph database containing node information is stored on an SD card in the Ra
 - Minimum screen diagonal: 5"
 
 ## Functionalities
-### Exposed functionalities
+### External functionalities
 - Plans a route between nodes
 - Take user input from a touchscreen (a list of nodes to visit)
 - Displaying calculated route based on user input
@@ -30,5 +30,5 @@ The graph database containing node information is stored on an SD card in the Ra
 - [MicroSD card](https://tweakers.net/pricewatch/450789/samsung-evo-plus-32gb-microsdhc-card-+-sd-adapter.html)
 
 ## Backlog-items
-- https://trello.com/c/SAQKFB9a
-- https://trello.com/c/Txmw31te
+- [NAVSYS-01](https://trello.com/c/SAQKFB9a)
+- [NAVSYS-02](https://trello.com/c/Txmw31te)
