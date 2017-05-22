@@ -46,8 +46,9 @@ http://nvie.com/posts/a-successful-git-branching-model/
 9. Run *tests*\*
 10. Go to 4 until quality is satisfactory\*
 11. Create a pull request on Github, describe feature in PR body
-12. Wait for a lead to merge your feature
-13. `git branch -d feat-BRANCHNAME; git push origin :feat-BRANCHNAME`
+12. Assign a lead and a engineer that didn't work on the project to review the PR
+13. Wait for a lead to merge your feature (only leads may push the green merge button, don't do it yourself)
+14. `git branch -d feat-BRANCHNAME; git push origin :feat-BRANCHNAME`
 
 \* TBD
 
