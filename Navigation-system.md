@@ -9,6 +9,9 @@ Using a pathfinding algorithm, this module calculates the optimal route from nod
 The route is calculated based on node's connections and distances to other nodes.
 The graph database containing node information is stored on an SD card in the Raspberry Pi.
 
+## Current State
+IN PROGRESS
+
 ## Requirements
 - Maximum route calculation time: 2s
 - Minimum screen resolution: 320x240
