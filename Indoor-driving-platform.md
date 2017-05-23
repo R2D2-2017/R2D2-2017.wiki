@@ -26,9 +26,9 @@ A platform that can drive forward, backward and rotate.
 * [2 hallsensors](https://www.martoparts.nl/hall-sensor)
 * [Magnets](https://www.amazon.co.uk/d/6en/Adhesive-Magnetic-Magnets-12-5mm-Sticky-FRIDGE-MAGNET/B00Q54JJNY/ref=sr_1_1/259-1037664-5141433?s=kitchen&ie=UTF8&qid=1494242174&sr=1-1)
 
-## Backlog items
-* [Trello v-slice 1](https://trello.com/c/Qh55tYFM/242-indrpltf01-a-platform-that-can-drive-for-and-backwards-can-turn-on-its-axis-and-can-stop-when-an-object-is-detected)
-* [Trello v-slice 2](https://trello.com/c/DM0sjyRW/172-indrpltf02-platform-can-drive-straight-make-90-degree-turns-commands-can-be-received-via-wifi-and-travel-is-resumed-when-the-son )
+## Current state
+- Platform is designed and constructed.
+- e2e test written and exported in pdf. 
 
 ## Wikis
 - [12v DC Motor](https://github.com/R2D2-2017/R2D2-2017/wiki/ET-SGM51-B-Gear--Motor)
