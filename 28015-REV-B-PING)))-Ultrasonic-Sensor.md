@@ -4,11 +4,11 @@ Interfacing the PING))) to a microcontroller is easy. A single I/O pin is used t
 [[img/PingUltraSonic.png]]
 
 ## Key Features
-    - Provides precise, non-contact distance measurements within a 2 cm to 3 m range
-    - Ultrasonic measurements work in any lighting condition, making this a good choice to supplement infrared object detectors
-    - Simple pulse in/pulse out communication requires just one I/O pin
-    - Burst indicator LED shows measurement in progress
-    - 3-pin header makes it easy to connect to a development board, directly or with an extension cable, no soldering required
+   - Provides precise, non-contact distance measurements within a 2 cm to 3 m range
+   - Ultrasonic measurements work in any lighting condition, making this a good choice to supplement infrared object detectors
+   - Simple pulse in/pulse out communication requires just one I/O pin
+   - Burst indicator LED shows measurement in progress
+   - 3-pin header makes it easy to connect to a development board, directly or with an extension cable, no soldering required
 
 ## Specifications/Details
    - Narrow acceptance angle
@@ -26,9 +26,9 @@ Interfacing the PING))) to a microcontroller is easy. A single I/O pin is used t
    - Operating temperature range: 0 to 70 °C
 
 ## Pin Definitions
-GND      Ground (Vss).
-5V       5 VDC (Vdd).
-SIG      Signal (I/O pin).
+    - GND      Ground (Vss)
+    - 5V       5 VDC (Vdd)
+    - SIG      Signal (I/O pin)
 
 [[img/PingUltraSonicPins.png]]
 
