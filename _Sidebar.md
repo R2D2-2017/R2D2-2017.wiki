@@ -20,6 +20,7 @@
 4. [Object trajectory prediction](https://github.com/R2D2-2017/R2D2-2017/wiki/Object-trajectory-prediction)
 5. [[FINGSCAN] Identification with a fingerprint scanner](https://github.com/R2D2-2017/R2D2-2017/wiki/%5BFINGSCAN%5D-Identification-with-a-fingerprint-scanner)
 6. [[NAVSYS] Navigation system](https://github.com/R2D2-2017/R2D2-2017/wiki/Navigation-system)
+7. [[RFID] RFID validating system](https://github.com/R2D2-2017/R2D2-2017/wiki/%5BRFID%5D-RFID-validating-system)
 
 *Hardware*
 1. [Arduino ADC](https://github.com/R2D2-2017/R2D2-2017/wiki/Arduino-ADC)
