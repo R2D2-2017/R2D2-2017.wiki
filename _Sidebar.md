@@ -36,6 +36,8 @@
 12. [Arduino Uno](https://github.com/R2D2-2017/R2D2-2017/wiki/Ardruino-Uno)
 13. [Arduino Due](https://github.com/R2D2-2017/R2D2-2017/wiki/Arduino-Due)
 14. [Ultrasonic Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/28015-REV-B-Ultrasonic-Sensor)
+15. [MFRC522 RFID Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor)
+16. [raspberry pi](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-Pi)
 
 *Software*
 1. [Restfull api's in cpp](https://github.com/R2D2-2017/R2D2-2017/wiki/restfull-Api's-in-cpp)

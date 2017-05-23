@@ -29,6 +29,9 @@ A platform that can drive forward, backward and rotate.
 ## Current state
 - Platform is designed and constructed.
 - e2e test written and exported in pdf. 
+- Further development of the prototype is halted as we need the engines and swivel wheels to arrive.
+
+
 
 ## Wikis
 - [12v DC Motor](https://github.com/R2D2-2017/R2D2-2017/wiki/ET-SGM51-B-Gear--Motor)

@@ -1,0 +1,73 @@
+# MFRC522 RFID Sensor
+## Table of Contents  
+* [General](#general)  
+* [Features](#features)  
+* [Connecting](#connecting)  
+* [Code](#code) 
+* [References](#references)  
+
+
+## General
+The MFRC522 RFID sensor is a low-budget RFID sensor that is perfect for this project. It has all the needed functionalities. In this wiki page we will go over the basics of this sensor. How to connect it and how to control it.
+![Picture MFRC522](http://projectshopbd.com/wp-content/uploads/2014/12/RFID-RC5221.jpg)
+
+The MCRF522 supports the following protocols: ISO/IEC 14443 A/MIFARE and NTAG. It supports MF1xxS20, MF1xxS70 and MF1xxS50 products. The MFRC522 supports contactless communication and uses MIFARE higher transfer speeds up to
+848 kBd in both directions.
+
+Host interfaces that are provided are:
+* SPI
+* UART
+* I2C
+
+## Features
+The MFRC522 contains the following features:
+* Highly integrated analog circuitry to demodulate and decode responses
+* Buffered output drivers for connecting an antenna with the minimum number of external components
+* Supports ISO/IEC 14443 A/MIFARE and NTAG
+* Typical operating distance in Read/Write mode up to 50 mm depending on the antenna size and tuning
+* Supports MF1xxS20, MF1xxS70 and MF1xxS50 encryption in Read/Write mode
+* Supports ISO/IEC 14443 A higher transfer speed communication up to 848 kBd
+* Supports MFIN/MFOUT
+* Additional internal power supply to the smart card IC connected via MFIN/MFOUT
+* Supported host interfaces
+   * SPI up to 10 Mbit/s
+   * I2C-bus interface up to 400 kBd in Fast mode, up to 3400 kBd in High-speed mode
+   * RS232 Serial UART up to 1228.8 kBd, with voltage levels dependant on pin voltage supply
+* FIFO buffer handles 64 byte send and receive
+* Flexible interrupt modes
+* Hard reset with low power function
+* Power-down by software mode
+* Programmable timer
+* Internal oscillator for connection to 27.12 MHz quartz crystal
+* 2.5 V to 3.3 V power supply
+* CRC coprocessor
+* Programmable I/O pins
+ Internal self-test
+
+## Connecting
+In this paragraph we will go over how to connect the MFRC522 RFID sensor with a Raspberry Pi.
+The picture will give an example but we will also present to you a table with an overview.
+![Wiring the MFRC522 to Raspberry Pi 2](https://i.stack.imgur.com/pXzYv.png)
+
+The following table will give an overview of how to connect the different pins. On the left are the pins of the MFRC522 and on the right the corresponding Raspberry Pi 2 pin where it needs to connect to.
+
+| MFRC522       | Raspberry Pi 2   |  
+| :-----------: | :--------------: |  
+| SS            | GPIO 08 (Pin 24) |  
+| Clock         | GPIO 11 (Pin 23) |  
+| MOSI          | GPIO 10 (Pin 19) |  
+| MISO          | GPIO 09 (Pin 21) |  
+| GND           | Ground           |  
+| Reset         | GPIO 25 (Pin 22) |  
+| 3.3V          | 3.3V DC Power    |  
+
+## Code
+An example piece of code will be presented. This is the implementation how it is done right now. (Work in Progress)
+```c++
+int main(void) {
+    return 1;
+}
+```
+
+### References
+[Datasheet](https://www.nxp.com/documents/data_sheet/MFRC522.pdf)
