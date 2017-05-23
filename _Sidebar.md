@@ -35,6 +35,7 @@
 11. [Swivel wheel 135kg](https://github.com/R2D2-2017/R2D2-2017/wiki/Swivel-wheel)
 12. [Arduino Uno](https://github.com/R2D2-2017/R2D2-2017/wiki/Ardruino-Uno)
 13. [Arduino Due](https://github.com/R2D2-2017/R2D2-2017/wiki/Arduino-Due)
+14. [Ultrasonic Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/28015-REV-B-Ultrasonic-Sensor)
 
 *Software*
 1. [Restfull api's in cpp](https://github.com/R2D2-2017/R2D2-2017/wiki/restfull-Api's-in-cpp)
