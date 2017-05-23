@@ -7,3 +7,15 @@ Interfacing the PING))) to a microcontroller is easy. A single I/O pin is used t
     - Simple pulse in/pulse out communication requires just one I/O pin
     - Burst indicator LED shows measurement in progress
     - 3-pin header makes it easy to connect to a development board, directly or with an extension cable, no soldering required
+
+## Specifications
+   - Narrow acceptance angle
+   - Range: approximately 2 cm to 3 m
+   - 3-pin male header with 0.1" spacing
+   - Power requirements: +5 VDC; 35 mA active
+   - Communication: positive TTL pulse
+   - Dimensions: 22 x 46 x 16 mm
+   - Operating temperature range: 0 to 70 °C
+
+## Sources
+   -[Parallax.com](https://www.parallax.com/product/28015)
