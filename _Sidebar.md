@@ -43,4 +43,4 @@
 1. [Restfull api's in cpp](https://github.com/R2D2-2017/R2D2-2017/wiki/restfull-Api's-in-cpp)
 2. [Text speech conversion](https://github.com/R2D2-2017/R2D2-2017/wiki/Text-speech-conversions)
 3. [MySQL in cpp](https://github.com/R2D2-2017/R2D2-2017/wiki/MySQL-in-cpp)
-4. [A* algorithm](https://github.com/R2D2-2017/R2D2-2017/wiki/A*-algorithm)
+4. [A* algorithm](https://github.com/R2D2-2017/R2D2-2017/wiki/A-star algorithm)
