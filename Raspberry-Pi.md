@@ -49,7 +49,7 @@ The seven overclock presets are:
 - high; 950 MHz ARM, 250 MHz core, 450 MHz SDRAM, 6 overvolt,
 - turbo; 1000 MHz ARM, 500 MHz core, 600 MHz SDRAM, 6 overvolt,
 - Pi 2; 1000 MHz ARM, 500 MHz core, 500 MHz SDRAM, 2 overvolt,
-- Pi 3; 1100 MHz ARM, 550 MHz core, 500 MHz SDRAM, 6 overvolt. In system information CPU speed will appear as 1200 MHz. When in idle speed lowers to 600 MHz.
+- Pi 3; 1100 MHz ARM, 550 MHz core, 500 MHz SDRAM, 6 overvolt. 
 
 In the highest (turbo) preset the SDRAM clock was originally 500 MHz, but this was later changed to 600 MHz because 500 MHz sometimes causes SD card corruption. Simultaneously in high mode the core clock speed was lowered from 450 to 250 MHz, and in medium mode from 333 to 250 MHz. The Raspberry Pi Zero runs at 1 GHz.
 
