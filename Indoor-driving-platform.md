@@ -29,7 +29,7 @@ A platform that can drive forward, backward and rotate.
 ## Current state
 - Platform is designed and constructed.
 - e2e test written and exported in pdf. 
-- Further progress is halted as we're waiting for engines and swivel wheels to arrive.
+- Further development of the prototype is halted as we need the engines and swivel wheels to arrive.
 
 
 
