@@ -26,9 +26,9 @@ Interfacing the PING))) to a microcontroller is easy. A single I/O pin is used t
    - Operating temperature range: 0 to 70 °C
 
 ## Pin Definitions
-GND      Ground (Vss)
-5V       5 VDC (Vdd)
-SIG      Signal (I/O pin)
+GND      Ground (Vss) 
+5V       5 VDC (Vdd) 
+SIG      Signal (I/O pin) 
 
 [[img/PingUltraSonicPins.png]]
 
