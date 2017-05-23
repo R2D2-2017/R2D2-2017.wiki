@@ -81,3 +81,5 @@ The Raspberry Pis can also generate 576i and 480i composite video signals, as us
 None of the current Raspberry Pi models have a built-in real-time clock, so they are unable to keep track of the time of day independently. As a workaround, a program running on the Pi can retrieve the time from a network time server or from user input at boot time, thus knowing the time while powered on. To provide consistency of time for the file system, the Pi does automatically save the time it has on shutdown, and re-installs that time at boot.
 
 A real-time hardware clock with battery backup, such as the DS1307, which is fully binary coded, may be added (often via the I²C interface).
+## Sources
+- [wikipedia](https://en.wikipedia.org/wiki/Raspberry_Pi)
