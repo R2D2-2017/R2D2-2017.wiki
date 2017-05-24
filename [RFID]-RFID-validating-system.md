@@ -1,5 +1,9 @@
 ## Mysql Database
 
+The following sections explain how to install and use the database that has been set up for this module.
+
+### Installation of the database
+
 The database stores all the information about authorized rfid cards. A shell script has been made to install mysql and phpmyadmin for easy database management. The following instructions will help you install the mysql database for this project and add the already existing tables. The following pieces of script are meant to be ran on a raspberry pi, not a windows pc or Mac. It might also work on other Linux machines.
 
 First we start by running a shell [script](https://github.com/R2D2-2017/R2D2-2017/archive/feat-rfid-database.zip). The script can be found in the "R2D2-2017/modules/RFID/Set up database" folder and is called mysql-install.sh. To run it, open a terminal window and type the following commands.
@@ -23,4 +27,29 @@ The answers are as follows:
 
 These settings should make the database a little more secure. 
 
-Once the installation has finished, we have a few more things to do.
+Once the installation has finished, we have a few more things to do. We need to tell apache2 where the phpmyadmin configuration file is by typing the following commands in the terminal window.
+
+    sudo -i
+    echo '#phpmyadmin configuration file' >> /etc/apache2/apache2.conf
+    echo 'Include /etc/phpmyadmin/apache.conf' >> /etc/apache2/apache2.conf
+    exit
+
+### Adding a new user
+
+Due to the fact we dissabled remote root acesses to the database we will have to create a user to use in the c++ code. Do this by typing the following commands in the terminal window.
+
+    mysql -u root -p
+    CREATE USER 'R2D2'@'%' IDENTIFIED BY 'BB8';
+    GRANT ALL PRIVILEGES ON *.* To 'R2D2'@'%';
+    FLUSH PRIVILEGES;
+    EXIT
+
+At this point you should be able to login in to phpmyadmin and change tables and databases. You should also be able to communicate with the database using the c++ code that has been created.
+
+### Importing a table
+
+After setting up mysql and phpmyadmin, you should add the table for this project. The first thing to do is to go to "ip-of-raspberrypi/phpmyadmin", in my case this was "192.168.2.20/phpmyadmin", and log in using the *R2D2 username and password*. On the left you should be able to create a new database. Call it "R2D2". The next thing to do is to import the "R2D2.sql" file. This file can be found in the same folder as the "mysql-install.sh" script. To import a table, just got to import and then select the "R2D2.sql" file. After this just hit *start* and the table should be imported. You should now be able to run the code.
+
+### Exporting a table
+
+Work in progress.
