@@ -90,8 +90,7 @@ With OpenCV everything is just a little bit easier. When you use OpenCV the use 
     #include <iostream>
     #include <opencv2/opencv.hpp>
      
-    int main ( int argc,char **argv ) {
-        time_t timer_begin,timer_end;
+    int main(void) {
         cv::VideoCapture camera(0); // open the video camera no. 0
         cv::Mat image;
         bool bSuccess = camera.read(frame); // read a new frame from video
