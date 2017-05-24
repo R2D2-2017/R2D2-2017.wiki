@@ -9,7 +9,8 @@ The robot arm uses 3 servo motors to rotate on the x,y,z axis.
 It will be controlled by reading in instructions from text/json file from an sd card.
 
 ## Current State
-We are currently in a research state about the stepper motors. We have also started on the command parser.
+We are currently in a research state about the stepper motors. Almost all the required parts for the robot arm have been printed. Some still need to be refined or tweaked but the assembly of the robot arm should start soon.
+ We have also started on the command parser.
 currently there is only a test version of the parser.
 
 ## Requirements
@@ -27,6 +28,6 @@ currently there is only a test version of the parser.
 ## Required hardware
 - [3 Stepper motors](https://www.hobbyelectronica.nl/product/nema-17-stappen-motor-wt42byghw811/?gclid=CjwKEAjw3pTJBRChgZ3e7s_YhAkSJAASG9VrX_Rxfr1OJ5I6H160vzOV55bamqj2N2P8ucvUACA-thoCdRDw_wcB)
 - [MicroSD card](https://tweakers.net/pricewatch/450789/samsung-evo-plus-32gb-microsdhc-card-+-sd-adapter.html)
-
+- 3D printed parts based on the [ustepper](https://www.thingiverse.com/thing:1774473)
 ## Backlog-items
 - [ROBOARM-01](https://trello.com/c/xN5thA7W)
