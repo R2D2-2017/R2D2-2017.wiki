@@ -28,7 +28,7 @@ In this graph, each node has an x and y value and the distance between each node
 `f(n) = 1 + sqrt(4 + 16)`
 
 
-f(n) for n is node (0,1) has the lower value, so it will set its parent node as (0,0) and look further evaluating its neighbours.
+f(n) for n is node (0,1) has the lower value, so it will set its parent node as (0,0) and ignore (1,0) for the time being.
 
 ## Pseudocode
 
