@@ -63,7 +63,9 @@ The following table will give an overview of how to connect the different pins. 
 | 3.3V          | 3.3V DC Power    |  
 
 ## Code
-Example code for reading a register on the MFRC522
+
+### Reading a register.
+Example code for reading a register on the MFRC522.
 
 The size of the answer array is 2 because of the way the MRFC522 returns messages via SPI.
 
@@ -78,6 +80,20 @@ uint8_t readRegister(uint8_t registerAddress) {
     spi.write_and_read(sda, 2, &register_, answer);
     return answer[1];
 }
+```
+
+###Writing to a register
+Example code for writing to a register on the MFRC522.
+
+Two bytes of data are sent to comply with the write protocol of the MFRC522
+the first byte being the address of the register that is being written to, the second the value of bits you want to configure the register as. 
+
+```c++
+void writeRegister(uint8_t registerAddress, uint8_t value) {
+    byte send[] = {registerAddress & 0x7F, value}; //ensure the first bit is 0 so the MRFC522 knows we want to write.
+    spi.write_and_read(sda, 2, send, nullptr); //last variable is nullptr because we expect no data to be returned
+}
+
 ```
 
 ### References
