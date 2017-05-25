@@ -65,12 +65,12 @@ The following table will give an overview of how to connect the different pins. 
 ## Code
 Example code for reading a register on the MFRC522
 ```c++
-byte readRegister( byte registerAddress ) override {
-		byte awnser[2];
+byte readRegister( byte registerAddress ) {
+		byte answer[2]; 
 		byte Register = ( registerAddress | 0x80);
-		spi.write_and_read(sda, 2, &Register, awnser);
-		return awnser[1];
-	}
+		spi.write_and_read(sda, 2, &Register, answer);
+		return answer[1];
+}
 ```
 
 ### References
