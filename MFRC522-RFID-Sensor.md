@@ -72,11 +72,11 @@ The size of the answer array is 2 because of the way the MRFC522 returns message
 When the request to read is sent the SPI function returns an empty result and only on the second SPI
 clock does it give its answer. Resulting in the data read from the register being stored in the second slot of answer.
 ```c++
-uint8_t readRegister( uint8_t registerAddress ) {
-	uint8_t answer[2]; 
-	uint8_t Register = ( registerAddress | 0x80); //first bit set to 1 so the MRFC522 knows we want to read.
-	spi.write_and_read(sda, 2, &Register, answer);
-	return answer[1];
+uint8_t readRegister(uint8_t registerAddress) {
+    uint8_t answer[2]; 
+    uint8_t register = ( registerAddress | 0x80); //first bit set to 1 so the MRFC522 knows we want to read.
+    spi.write_and_read(sda, 2, &Register, answer);
+    return answer[1];
 }
 ```
 
