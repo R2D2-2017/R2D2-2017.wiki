@@ -69,6 +69,7 @@ void myfunction();
 If more clarification is needed than \brief can provide the lines beneath it can be used to further describe the item.
 There needs to be one empty line between the brief and further description.
 
+
 Example:
 ```c++
 /**
