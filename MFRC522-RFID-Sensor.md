@@ -64,10 +64,14 @@ The following table will give an overview of how to connect the different pins. 
 
 ## Code
 Example code for reading a register on the MFRC522
+
+The size of the answer array is 2 because of the way the MRFC522 returns messages via SPI.
+When the request to read is sent the SPI function returns an empty result and only on the second SPI
+clock does it give its answer. Resulting in the data read from the register being stored in the second slot of answer.
 ```c++
 byte readRegister( byte registerAddress ) {
 		byte answer[2]; 
-		byte Register = ( registerAddress | 0x80);
+		byte Register = ( registerAddress | 0x80); //first bit set to 1 so the MRFC522 knows we want to read.
 		spi.write_and_read(sda, 2, &Register, answer);
 		return answer[1];
 }
