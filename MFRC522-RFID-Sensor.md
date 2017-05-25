@@ -89,15 +89,35 @@ Two bytes of data are sent to comply with the write protocol of the MFRC522.
 
 Table 7 of section 8.1.2.2 on the [datasheet](https://www.nxp.com/documents/data_sheet/MFRC522.pdf))
 
-The first byte being the address of the register that is being written to, the second the value of bits you want to configure the register as. 
+The first byte being the address of the register that is being written to, the second the value of bits you want to configure the register as. Keep in mind this overwrites all bits in the register.
 
 ```c++
 void writeRegister(uint8_t registerAddress, uint8_t value) {
     uint8_t send[] = {registerAddress & 0x7F, value}; //ensure the first bit is 0 so the MRFC522 knows we want to write.
     spi.write_and_read(sda, 2, send, nullptr); //last variable is nullptr because we expect no data to be returned
 }
-
 ```
+
+### setting and clearing register masks.
+Example code for setting and resetting single (or more) bits in a register without overwriting the other bits.
+
+Some registers in the MFRC522 serve more than one purpose. To prevent overwriting all the bits and potentially breaking previous configurations this these functions allow you to set or reset specific bits in a register.
+
+```c++
+//for setting bits
+void setRegisterMask(uint8_t registerAddress, uint8_t value) {
+    uint8_t current = readRegister(registerAddress); 
+    writeRegister(registerAddress, current | value);
+}
+
+//for resetting bits
+void clearRegisterMask(uint8_t registerAddress, uint8_t value) {
+    uint8_t current = readRegister(registerAddress);
+    writeRegister(registerAddress, current & (~value));
+}
+```
+
+
 
 ### References
 [Datasheet](https://www.nxp.com/documents/data_sheet/MFRC522.pdf)
