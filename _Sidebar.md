@@ -35,11 +35,10 @@
 9. [MDD10A motor driver](https://github.com/R2D2-2017/R2D2-2017/wiki/%5Bmdd10a%5D-10A-5-25V-Dual-Channel-DC-Motor-Driver)
 10. [KY-003 Hall Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/KY-003-Hall-sensor)
 11. [Swivel wheel 135kg](https://github.com/R2D2-2017/R2D2-2017/wiki/Swivel-wheel)
-12. [Arduino Uno](https://github.com/R2D2-2017/R2D2-2017/wiki/Ardruino-Uno)
-13. [Arduino Due](https://github.com/R2D2-2017/R2D2-2017/wiki/Arduino-Due)
-14. [Ultrasonic Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/28015-REV-B-PING-Ultrasonic-Sensor)
-15. [MFRC522 RFID Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor)
-16. [raspberry pi](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-Pi)
+12. [Arduino Due](https://github.com/R2D2-2017/R2D2-2017/wiki/Arduino-Due)
+13. [Ultrasonic Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/28015-REV-B-PING-Ultrasonic-Sensor)
+14. [MFRC522 RFID Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor)
+15. [raspberry pi](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-Pi)
 
 *Software*
 1. [Restfull api's in cpp](https://github.com/R2D2-2017/R2D2-2017/wiki/restfull-Api's-in-cpp)
