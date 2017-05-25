@@ -90,7 +90,7 @@ the first byte being the address of the register that is being written to, the s
 
 ```c++
 void writeRegister(uint8_t registerAddress, uint8_t value) {
-    byte send[] = {registerAddress & 0x7F, value}; //ensure the first bit is 0 so the MRFC522 knows we want to write.
+    uint8_t send[] = {registerAddress & 0x7F, value}; //ensure the first bit is 0 so the MRFC522 knows we want to write.
     spi.write_and_read(sda, 2, send, nullptr); //last variable is nullptr because we expect no data to be returned
 }
 
