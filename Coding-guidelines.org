@@ -1,4 +1,3 @@
-**NB This page is a draft**
 
 * Styleguide
 This code styleguide is based on the [[http://llvm.org/docs/CodingStandards.html][llvm guidelines]].
