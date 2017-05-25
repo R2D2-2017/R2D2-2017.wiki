@@ -9,6 +9,7 @@
 
 ## General
 The MFRC522 RFID sensor is a low-budget RFID sensor that is perfect for this project. It has all the needed functionalities. In this wiki page we will go over the basics of this sensor. How to connect it and how to control it.
+
 ![Picture MFRC522](http://projectshopbd.com/wp-content/uploads/2014/12/RFID-RC5221.jpg)
 
 The MCRF522 supports the following protocols: ISO/IEC 14443 A/MIFARE and NTAG. It supports MF1xxS20, MF1xxS70 and MF1xxS50 products. The MFRC522 supports contactless communication and uses MIFARE higher transfer speeds up to
