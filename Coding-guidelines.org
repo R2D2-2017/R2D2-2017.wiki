@@ -69,6 +69,7 @@ void myfunction();
 If more clarification is needed than \brief can provide the lines beneath it can be used to further describe the item.
 There needs to be one empty line between the brief and further description.
 
+Example:
 ```c++
 /**
 *\brief description of myfunction
@@ -82,6 +83,7 @@ All parameters of a function, constructor, etc are to be described using \param 
 
 If there is an output parameter it is required to specify if a parameter is input, output or both.
 
+Example:
 ```c++
 /**
 *\brief description of myfunction
@@ -95,6 +97,7 @@ void myfunction(int a, char * b, int * c);
 **** \return
 When a function's name does not provide enough context to understand what its return value means it is required to clarify the return parameter with \return.
 
+Example:
 ```c++
 /**
 *\brief description of myfunction
