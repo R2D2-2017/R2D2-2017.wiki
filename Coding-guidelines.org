@@ -36,6 +36,7 @@ If the file is a source file it should first include the header file, then libra
 ** Documentation convention
 All code related documentation should be generated using doxygen.
 
+*** File header
 Each file should contain make use of the following header:
 
 ```C++
@@ -47,4 +48,59 @@ Each file should contain make use of the following header:
  * \license   See LICENSE
  */
 ```
+With the exception that you can remove the \brief from the .cc file if the .cc file is a pure implementation of the .hh file.
 
+*** What to document
+It is required to document all functions, variables, classes, etc that are within the .hh file that are not private.
+Although it is recommended to document private or implementation code from the .cc that requires clarification in order to understand it.
+
+*** Documentation guidelines
+
+**** \brief
+ It is required to document an item with a \brief. This is a short explanation of what the item does often described in one line.
+
+Example:
+```c++
+/**
+*\brief description of myfunction
+*/
+void myfunction();
+```
+If more clarification is needed than \brief can provide the lines beneath it can be used to further describe the item.
+
+```c++
+/**
+*\brief description of myfunction
+*
+* more clarification of myfunction
+*/
+void myfunction();
+```
+**** \param
+All parameters of a function, constructor, etc are to be described using \param with a short description of what the parameter is for.
+
+If there is an output parameter it is required to specify if a parameter is input, output or both.
+
+```c++
+/**
+*\brief description of myfunction
+*
+*\param[in]     a    amount of data that needs to be modified
+*\param[in,out] b    data to be modified
+*\param[out]    c    amount of modifications done
+*/
+void myfunction(int a, char * b, int * c);
+```
+**** \return
+When a function's name does not provide enough context to understand what its return value means it is required to clarify the return parameter with \return.
+
+```c++
+/**
+*\brief description of myfunction
+*
+*\return description of return value.
+*/
+void mycomplicatedfunction(int a, char * b, int * c);
+```
+
+Comments to clarify blocks of code inside a function, class, constructor
