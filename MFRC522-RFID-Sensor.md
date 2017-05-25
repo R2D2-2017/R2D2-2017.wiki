@@ -98,7 +98,7 @@ void writeRegister(uint8_t registerAddress, uint8_t value) {
 }
 ```
 
-### setting and clearing register masks.
+### Setting and clearing register masks.
 Example code for setting and resetting single (or more) bits in a register without overwriting the other bits.
 
 Some registers in the MFRC522 serve more than one purpose. To prevent overwriting all the bits and potentially breaking previous configurations this these functions allow you to set or reset specific bits in a register.
@@ -116,8 +116,6 @@ void clearRegisterMask(uint8_t registerAddress, uint8_t value) {
     writeRegister(registerAddress, current & (~value));
 }
 ```
-
-
 
 ### References
 [Datasheet](https://www.nxp.com/documents/data_sheet/MFRC522.pdf)
