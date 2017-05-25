@@ -82,7 +82,7 @@ uint8_t readRegister(uint8_t registerAddress) {
 }
 ```
 
-###Writing to a register
+### Writing to a register
 Example code for writing to a register on the MFRC522.
 
 Two bytes of data are sent to comply with the write protocol of the MFRC522
