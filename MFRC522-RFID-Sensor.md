@@ -66,7 +66,9 @@ The following table will give an overview of how to connect the different pins. 
 Example code for reading a register on the MFRC522
 
 The size of the answer array is 2 because of the way the MRFC522 returns messages via SPI.
-(Table 6 of section 8.1.2.1 on the datasheet)
+
+(Table 6 of section 8.1.2.1 on the [datasheet](https://www.nxp.com/documents/data_sheet/MFRC522.pdf))
+
 When the request to read is sent the SPI function returns an empty result and only on the second SPI
 clock does it give its answer. Resulting in the data read from the register being stored in the second slot of answer.
 ```c++
