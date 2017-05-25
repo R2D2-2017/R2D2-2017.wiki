@@ -85,8 +85,11 @@ uint8_t readRegister(uint8_t registerAddress) {
 ### Writing to a register
 Example code for writing to a register on the MFRC522.
 
-Two bytes of data are sent to comply with the write protocol of the MFRC522
-the first byte being the address of the register that is being written to, the second the value of bits you want to configure the register as. 
+Two bytes of data are sent to comply with the write protocol of the MFRC522.
+
+Table 7 of section 8.1.2.2 on the [datasheet](https://www.nxp.com/documents/data_sheet/MFRC522.pdf))
+
+The first byte being the address of the register that is being written to, the second the value of bits you want to configure the register as. 
 
 ```c++
 void writeRegister(uint8_t registerAddress, uint8_t value) {
