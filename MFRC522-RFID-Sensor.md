@@ -63,11 +63,14 @@ The following table will give an overview of how to connect the different pins. 
 | 3.3V          | 3.3V DC Power    |  
 
 ## Code
-An example piece of code will be presented. This is the implementation how it is done right now. (Work in Progress)
+Example code for reading a register on the MFRC522
 ```c++
-int main(void) {
-    return 1;
-}
+byte readRegister( byte registerAddress ) override {
+		byte awnser[2];
+		byte Register = ( registerAddress | 0x80);
+		spi.write_and_read(sda, 2, &Register, awnser);
+		return awnser[1];
+	}
 ```
 
 ### References
