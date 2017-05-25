@@ -74,8 +74,8 @@ clock does it give its answer. Resulting in the data read from the register bein
 ```c++
 uint8_t readRegister(uint8_t registerAddress) {
     uint8_t answer[2]; 
-    uint8_t register = ( registerAddress | 0x80); //first bit set to 1 so the MRFC522 knows we want to read.
-    spi.write_and_read(sda, 2, &Register, answer);
+    uint8_t register_ = (registerAddress | 0x80); //first bit set to 1 so the MRFC522 knows we want to read.
+    spi.write_and_read(sda, 2, &register_, answer);
     return answer[1];
 }
 ```
