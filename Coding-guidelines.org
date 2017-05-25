@@ -105,5 +105,5 @@ Example:
 *
 *\return description of return value.
 */
-void mycomplicatedfunction(int a, char * b, int * c);
+char * mycomplicatedfunction(int a);
 ```
