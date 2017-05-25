@@ -37,7 +37,7 @@ If the file is a source file it should first include the header file, then libra
 All code related documentation should be generated using doxygen.
 
 *** File header
-Each file should contain make use of the following header:
+Each file should contain of the following header:
 
 ```C++
 /**
@@ -62,8 +62,8 @@ Although it is recommended to document private or implementation code from the .
 Example:
 ```c++
 /**
-*\brief description of myfunction
-*/
+ * \brief description of myfunction
+ */
 void myfunction();
 ```
 If more clarification is needed than \brief can provide the lines beneath it can be used to further describe the item.
@@ -73,10 +73,10 @@ There needs to be one empty line between the brief and further description.
 Example:
 ```c++
 /**
-*\brief description of myfunction
-*
-* more clarification of myfunction
-*/
+ * \brief Description of myfunction
+ *
+ * More clarification of myfunction.
+ */
 void myfunction();
 ```
 **** \param
@@ -87,12 +87,12 @@ If there is an output parameter it is required to specify if a parameter is inpu
 Example:
 ```c++
 /**
-*\brief description of myfunction
-*
-*\param[in]     a    amount of data that needs to be modified
-*\param[in,out] b    data to be modified
-*\param[out]    c    amount of modifications done
-*/
+ * \brief description of myfunction
+ *
+ * \param[in]     a    amount of data that needs to be modified
+ * \param[in,out] b    data to be modified
+ * \param[out]    c    amount of modifications done
+ */
 void myfunction(int a, char * b, int * c);
 ```
 **** \return
@@ -101,9 +101,9 @@ When a function's name does not provide enough context to understand what its re
 Example:
 ```c++
 /**
-*\brief description of myfunction
-*
-*\return description of return value.
-*/
-char * mycomplicatedfunction(int a);
+ * \brief Description of myfunction
+ *
+ * \return Description of return value
+ */
+char *myComplicatedFunction(int a);
 ```
