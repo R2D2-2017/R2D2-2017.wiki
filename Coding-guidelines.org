@@ -67,6 +67,7 @@ Example:
 void myfunction();
 ```
 If more clarification is needed than \brief can provide the lines beneath it can be used to further describe the item.
+There needs to be one empty line between the brief and further description.
 
 ```c++
 /**
@@ -102,5 +103,3 @@ When a function's name does not provide enough context to understand what its re
 */
 void mycomplicatedfunction(int a, char * b, int * c);
 ```
-
-Comments to clarify blocks of code inside a function, class, constructor
