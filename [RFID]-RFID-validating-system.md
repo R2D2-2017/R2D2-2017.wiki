@@ -52,4 +52,8 @@ After setting up mysql and phpmyadmin, you should add the table for this project
 
 ### Exporting a table
 
-If any changes are made to the table, you should export it. Especially at the end of a sprint. This should be done because someone else can set up their database using these instructions and have the newest version of the table. The process is very similar to importing a table. Fist select the database, then hit export. Just leave the settings as they are and hit **start**. Make sure that the RFID table is selected for exporting before you hit start though. Upload the "R2D2.sql" file you downloaded to GitHub and then you are done. 
+If any changes are made to the table, you should export it. Especially at the end of a sprint. This should be done because someone else can set up their database using these instructions and have the newest version of the table. The process is very similar to importing a table. Fist select the database, then hit export. Just leave the settings as they are and hit **start**. Make sure that the RFID table is selected for exporting before you hit start though. Upload the "R2D2.sql" file you downloaded to GitHub and then you are done.
+
+### Code
+
+So far the code can connect to the database and ask for data from the database. This data can be displayed as a sting. Another thing it can do is insert data into the database. The class created to do this has error checking, but also allows the user to change the programs behavior accordingly when a error has occurred. The information received from the database can be asked for row by row or all at once. When doing it row by row, you can only ask for a certain column. 
