@@ -16,7 +16,7 @@ After that the following things should happen. The system should start installin
 
 The next thing the installation should ask for is the common or custom configuration. Use the arrow keys to move to yes to get the common installation. This is all we need for now. It should ask for a password again. The most easy thing to do is to use the same password throughout the whole installation procedure. Type the password from before in and hit **enter**. It should ask you for another password. Do the same again.
 
-The installation will now ask you for a root password. Type in the password we have been using the whole time and hit **enter**. It should now ask you a few questions. Type in the answers to those question and hit **enter** overtime.
+The installation will now ask you for a root password. Type in the password we have been using the whole time and hit **enter**. It should now ask you a few questions. Type in the answers to those question and hit **enter** every time.
 
 The answers are as follows:
 - Change root password = n
