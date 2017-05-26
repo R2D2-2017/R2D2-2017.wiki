@@ -48,8 +48,8 @@ At this point you should be able to login in to phpmyadmin and change tables and
 
 ### Importing a table
 
-After setting up mysql and phpmyadmin, you should add the table for this project. The first thing to do is to go to "ip-of-raspberrypi/phpmyadmin", in my case this was "192.168.2.20/phpmyadmin", and log in using the *R2D2 username and password*. On the left you should be able to create a new database. Call it "R2D2". The next thing to do is to import the "R2D2.sql" file. This file can be found in the same folder as the "mysql-install.sh" script. To import a table, just got to import and then select the "R2D2.sql" file. After this just hit *start* and the table should be imported. You should now be able to run the code.
+After setting up mysql and phpmyadmin, you should add the table for this project. The first thing to do is to go to "ip-of-raspberrypi/phpmyadmin", in my case this was "192.168.2.20/phpmyadmin", and log in using the *R2D2 username and password*. On the left you should be able to create a new database. Call it "R2D2". The next thing to do is to import the "R2D2.sql" file. This file can be found in the same folder as the "mysql-install.sh" script. To import a table, just got to import and then select the "R2D2.sql" file. Make sure you have selected the new "R2D2" database. If you do not, you might end up adding the table to the wrong database. After this just hit *start* and the table should be imported. You should now be able to run the code and the code should be able to connect to the database.
 
 ### Exporting a table
 
-Work in progress.
+If any changes are made to the table, you should export it. Especially at the end of a sprint. This should be done because someone else can set up their database using these instructions and have the newest version of the table. The *proces* is very similar to importing a table. Fist select the database, then hit export. Just leave the settings as they are and hit *start*. Make sure that the RFID table is selected for exporting before you hit start though. Upload the "R2D2.sql" file you downloaded to GitHub and then you are done. 
