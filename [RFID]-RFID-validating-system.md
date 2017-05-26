@@ -4,7 +4,7 @@ The following sections explain how to install and use the database that has been
 
 ### Installation of the database
 
-The database stores all the information about authorized rfid cards. A shell script has been made to install mysql and phpmyadmin for easy database management. The following instructions will help you install the mysql database for this project and add the already existing tables. The following pieces of script are meant to be ran on a raspberry pi, not a windows pc or Mac. It might also work on other Linux machines.
+The database stores all the information about authorized rfid cards. A shell script has been created to install mysql and phpmyadmin for easy database management. The following instructions will help you install the mysql database for this project and add the already existing tables. The following pieces of script are meant to be ran on a raspberry pi, not a windows pc or Mac. It might also work on other Linux machines.
 
 First we start by running a shell [script](https://github.com/R2D2-2017/R2D2-2017/archive/feat-rfid-database.zip). The script can be found in the "R2D2-2017/modules/RFID/Set up database" folder and is called mysql-install.sh. To run it, open a terminal window and type the following commands.
 
