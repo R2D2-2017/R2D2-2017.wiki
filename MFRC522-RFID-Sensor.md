@@ -43,7 +43,7 @@ The MFRC522 contains the following features:
 * 2.5 V to 3.3 V power supply
 * CRC coprocessor
 * Programmable I/O pins
- Internal self-test
+* Internal self-test
 
 ## Connecting
 In this paragraph we will go over how to connect the MFRC522 RFID sensor with a Raspberry Pi.
