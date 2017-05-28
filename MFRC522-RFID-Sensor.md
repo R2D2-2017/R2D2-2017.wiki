@@ -31,9 +31,9 @@ The MFRC522 contains the following features:
 * Supports MFIN/MFOUT
 * Additional internal power supply to the smart card IC connected via MFIN/MFOUT
 * Supported host interfaces
-   * SPI up to 10 Mbit/s
-   * I2C-bus interface up to 400 kBd in Fast mode, up to 3400 kBd in High-speed mode
-   * RS232 Serial UART up to 1228.8 kBd, with voltage levels dependant on pin voltage supply
+   * SPI up to 10 Mbit/s
+   * I2C-bus interface up to 400 kBd in Fast mode, up to 3400 kBd in High-speed mode
+   * RS232 Serial UART up to 1228.8 kBd, with voltage levels dependant on pin voltage supply
 * FIFO buffer handles 64 byte send and receive
 * Flexible interrupt modes
 * Hard reset with low power function
