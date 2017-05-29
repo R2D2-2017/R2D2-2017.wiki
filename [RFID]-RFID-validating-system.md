@@ -1,3 +1,7 @@
+## Current state
+---
+The current state of the development of this module.
+
 ## Mysql Database
 
 The following sections explain how to install and use the database that has been set up for this module.
