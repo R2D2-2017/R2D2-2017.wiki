@@ -64,9 +64,9 @@ The following table will give an overview of how to connect the different pins. 
 
 ## Code
 
-### Reading a register.
-Example code for reading a register on the MFRC522.
+All the code that is presented comes from our self-made MRFC522 library. We would like to refer to the doxygen documentation for more information on this library. The most basic functions are presented here.
 
+### Reading a register
 The size of the answer array is 2 because of the way the MRFC522 returns messages via SPI.
 
 (Table 6 of section 8.1.2.1 on the [datasheet](https://www.nxp.com/documents/data_sheet/MFRC522.pdf))
@@ -83,7 +83,6 @@ unsigned char Mfrc522::readRegister(unsigned char address){
 ```
 
 ### Writing to a register
-Example code for writing to a register on the MFRC522.
 
 Two bytes of data are sent to comply with the write protocol of the MFRC522.
 
@@ -106,8 +105,6 @@ void Mfrc522::writeRegister(unsigned char address, unsigned char * value, unsign
 ```
 
 ### Setting and clearing register masks.
-Example code for setting and resetting single (or more) bits in a register without overwriting the other bits.
-
 ```c++
 //for setting bits
 void Mfrc522::setRegisterBitMask(unsigned char address, unsigned char mask){
@@ -121,12 +118,76 @@ void Mfrc522::clearRegisterBitMask(unsigned char address, unsigned char mask){
     buffer &= (~mask);
     writeRegister(address, buffer);
 }
+```
 
-///soft reset
-void Mfrc522::softReset(){
-    writeRegister(0x01, 0x0F); //Send softReset command.
-    delay(50); //wait while resetting.
-    while(readRegister(0x01)&(1<<4)); //wait for bit 4(powerDown bit) to clear if not reset yet.
+### Communication with the tag
+Communication with the tag is done using this function. If you just want to read data you can call this function using the following code.
+```c++
+communicateWithTag(command, NULL, 0, data, 1)
+```
+For only sending data you can use the following code.
+```c++
+communicateWithTag(command, data, 1, NULL, 0)
+```
+So for the one you don't want to use you set the data to NULL and the length of that data to 0.
+```c++
+unsigned char Mfrc522::communicateWithTag(unsigned char command,
+                            unsigned char * sendData, 
+                            unsigned int sendDataLen,
+                            unsigned char * receiveData,
+                            unsigned int receiveDataLen){
+    
+    writeRegister(commandReg, idle);		// Stop any active command.
+    writeRegister(comIrqReg, 0x7F);			// Clear all seven interrupt request bits
+    setRegisterBitMask(FIFOLevelReg, 0x80);     // flush the buffer
+    writeRegister(FIFODataReg, mifareReqIdle);	// Write sendData to the FIFO
+    writeRegister(commandReg, command); 
+    
+    if(command == transceive){
+        setRegisterBitMask(bitFramingReg, 0x80);
+    }
+    int i = 100000;
+    while (1) {
+        unsigned char n = readRegister(comIrqReg);	
+        if (n & 0x30) {
+            break; // Tag found
+        }
+        else if (n & 0x01) {	
+            return statusTimeout; // no Tag found
+        }
+        if (--i == 0) {	
+            return statusError; // something went wrong. Is the mfrc522 connected properly?
+        }
+    }
+    if(receiveData){ // if receiveData is not NULL
+        unsigned int recievedLen = readRegister(FIFOLevelReg);
+        if(receiveDataLen >= recievedLen){ // does the data fit in the given container?
+            for(unsigned int i = 0;i < recievedLen;i++){
+                receiveData[i] = readRegister(FIFODataReg); // copy data
+            }
+        }
+    }
+    return statusOk;
+    
+}
+```
+
+### Tag detection
+This function checks whether a tag is present based on a idle call. This gets send using the 'communicateWithTag' function and based on the return that this function gets from the 'communicateWithTag' function a 1 or a 0 is returned. With 1 meaning that a tag is present, and 0 meaning that there is no idle tag.
+
+```c++
+bool Mfrc522::isTagPresent(){
+    writeRegister(bitFramingReg, 0x07);
+    
+    unsigned char data[1];
+    data[0] = mifareReqIdle; // first element is the command to send to the tag. Here we request every tag that is in idle
+    
+    unsigned char status = communicateWithTag(transceive, data, 1, NULL, 0); // NULL beacause we do not need ro read data from the tag.
+
+    if(status == statusOk){
+        return 1;
+    }
+    return 0;
 }
 ```
 ### Example code
