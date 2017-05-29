@@ -1,6 +1,8 @@
 The Keyes Hall Sensor provides an easy way to measure magnetism. Whenever a magnet moves past this sensor, it can detect it. When the switch detects a magnet, it will pull it's output pin low.
 The Hall Effect sensor works on the principle of the Hall Effect, which states that whenever a magnetic field is applied in a direction perpendicular to the flow of electric current in a conductor, a potential difference is induced. This voltage can be used to detect whether the sensor is in the proximity of a magnet or not. A controller like Arduino can detect this voltage change through its interrupt pin and determine whether the magnet is near the sensor or not.
 
+![](http://www.invisible-works.com/wp01/wp-content/uploads/2016/09/IMG_4510a.jpg)
+
 ## Specifications
    - Model : KY-003
    - Operating Voltage : 5 VDC
@@ -28,6 +30,8 @@ The Hall Effect sensor works on the principle of the Hall Effect, which states t
     - s      Analog Output
     - Mid    Supply ( 5V )
     - -      Ground
+
+![](https://301o583r8shhildde3s0vcnh-wpengine.netdna-ssl.com/wp-content/uploads/2014/11/sensor.png)
 
 ## Example Code
 
