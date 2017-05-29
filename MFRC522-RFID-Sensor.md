@@ -74,11 +74,11 @@ The size of the answer array is 2 because of the way the MRFC522 returns message
 When the request to read is sent the SPI function returns an empty result and only on the second SPI
 clock does it give its answer. Resulting in the data read from the register being stored in the second slot of answer.
 ```c++
-uint8_t readRegister(uint8_t registerAddress) {
-    uint8_t answer[2]; 
-    uint8_t register_ = (registerAddress | 0x80); //first bit set to 1 so the MRFC522 knows we want to read.
-    spi.write_and_read(sda, 2, &register_, answer);
-    return answer[1];
+unsigned char Mfrc522::readRegister(unsigned char address){
+    unsigned char data[2];
+    data[0] = 0x80 | (address<<1); //Setting address byte for reading
+    wiringPiSPIDataRW(0, data, 2);
+    return data[1];
 }
 ```
 
@@ -92,9 +92,10 @@ Two bytes of data are sent to comply with the write protocol of the MFRC522.
 The first byte being the address of the register that is being written to, the second the value of bits you want to configure the register as. Keep in mind this overwrites all bits currently in the register.
 
 ```c++
-void writeRegister(uint8_t registerAddress, uint8_t value) {
-    uint8_t send[] = {registerAddress & 0x7F, value}; //ensure the first bit is 0 so the MRFC522 knows we want to write.
-    spi.write_and_read(sda, 2, send, nullptr); //last variable is nullptr because we expect no data to be returned
+void Mfrc522::writeRegister(unsigned char address, unsigned char * value, unsigned int len){
+    for(unsigned int i = 0;i<len; i++){
+      writeRegister(address, value[i]);
+    }
 }
 ```
 
@@ -105,16 +106,48 @@ Some registers in the MFRC522 serve more than one purpose. To prevent overwritin
 
 ```c++
 //for setting bits
-void setRegisterMask(uint8_t registerAddress, uint8_t value) {
-    uint8_t current = readRegister(registerAddress); 
-    writeRegister(registerAddress, current | value);
+void Mfrc522::setRegisterBitMask(unsigned char address, unsigned char mask){
+    unsigned char buffer = readRegister(address);
+    writeRegister(address, buffer|mask);
 }
 
 //for resetting bits
-void clearRegisterMask(uint8_t registerAddress, uint8_t value) {
-    uint8_t current = readRegister(registerAddress);
-    writeRegister(registerAddress, current & (~value));
+void Mfrc522::clearRegisterBitMask(unsigned char address, unsigned char mask){
+    unsigned char buffer = readRegister(address);
+    buffer &= (~mask);
+    writeRegister(address, buffer);
 }
+
+///soft reset
+void Mfrc522::softReset(){
+    writeRegister(0x01, 0x0F); //Send softReset command.
+    delay(50); //wait while resetting.
+    while(readRegister(0x01)&(1<<4)); //wait for bit 4(powerDown bit) to clear if not reset yet.
+}
+```
+### Example code
+As of right now (29-05-2017) the main program is pretty bare. It can successfully notice when a tag is present using our own made library. This is how the main is setup:
+```c++
+#include <iostream>
+
+#include <wiringPi.h>
+#include <wiringPiSPI.h>
+
+#include "mfrc522.hh"
+
+int main(int argc, char **argv) {
+    wiringPiSetup();
+    wiringPiSPISetup(0, 10000000);//max speed for mfrc522 is 10Mhz
+    Mfrc522 rfid;
+    rfid.init();
+    while(true){
+        if(rfid.isTagPresent()){
+	    std::cout<<"hello tag"<<std::endl;
+	}
+    }
+  return 0;
+}
+
 ```
 
 ### References
