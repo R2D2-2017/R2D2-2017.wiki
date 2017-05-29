@@ -121,15 +121,20 @@ void Mfrc522::clearRegisterBitMask(unsigned char address, unsigned char mask){
 ```
 
 ### Communication with the tag
-Communication with the tag is done using the function that is presented further down this paragraph. If you just want to read data you can call this function using the following code.
-```c++
-communicateWithTag(command, NULL, 0, data, 1)
-```
+Communication with the tag is done using the function that is presented further down this paragraph. This function can read and write data to the tag, however reading data from the tag is not always needed. To just write to the tag NULL can be passed as the receiveData parameter.
 For only sending data you can use the following code.
 ```c++
-communicateWithTag(command, data, 1, NULL, 0)
+communicateWithTag(command, sendData, lenOfSendData, NULL, 0)
 ```
-So for the one you don't want to use you set the data to NULL and the length of that data to 0.
+If one wishes to read and write to the tag:
+```c++
+communicateWithTag(command, sendData, lenOfSendData, receiveData, lenOfReceiveData);
+```
+The first element of sendData should be the command that will be executed by the rfid tag.
+A list of all commands for mifare classic tags can be found at page 16 in [this](www.nxp.com/documents/user_manual/066330.pdf) document.
+
+
+
 ```c++
 unsigned char Mfrc522::communicateWithTag(unsigned char command,
                             unsigned char * sendData, 
