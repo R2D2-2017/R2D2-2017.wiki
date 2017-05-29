@@ -140,22 +140,22 @@ unsigned char Mfrc522::communicateWithTag(unsigned char command,
     writeRegister(commandReg, idle);		// Stop any active command.
     writeRegister(comIrqReg, 0x7F);			// Clear all seven interrupt request bits
     setRegisterBitMask(FIFOLevelReg, 0x80);     // flush the buffer
-    writeRegister(FIFODataReg, mifareReqIdle);	// Write sendData to the FIFO
+    writeRegister(FIFODataReg, sendData, sendDataLen);	// Write sendData to the FIFO
     writeRegister(commandReg, command); 
     
     if(command == transceive){
         setRegisterBitMask(bitFramingReg, 0x80);
     }
     int i = 100000;
-    while (1) {
+    while(1){
         unsigned char n = readRegister(comIrqReg);	
-        if (n & 0x30) {
+        if(n & 0x30){
             break; // Tag found
         }
-        else if (n & 0x01) {	
+        else if(n & 0x01){	
             return statusTimeout; // no Tag found
         }
-        if (--i == 0) {	
+        if(--i == 0){	
             return statusError; // something went wrong. Is the mfrc522 connected properly?
         }
     }
@@ -167,8 +167,7 @@ unsigned char Mfrc522::communicateWithTag(unsigned char command,
             }
         }
     }
-    return statusOk;
-    
+    return statusOk;   
 }
 ```
 
