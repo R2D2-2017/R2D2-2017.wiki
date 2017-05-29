@@ -23,7 +23,7 @@ The files that replaced them are: [ rod_end_11x11mm_new ] [ rod_end_11x11mm_mirr
 
 - Ball bearings make things run smooth. This effect does not extend itself to delivery logistics. A certain country to the far east of us failed to deliver us the ball bearings we need. The 12 624z ball bearings that we ordered did not arrive in time. But where Chinese border security fails, computer engineer students rise. To the surprise of many, you can 3d print ball bearings. Which sounds like a great idea! They have many pro's! There is this one website that says using them in high load applications, like cranes, is unwise to use them due to failure under high stress. (http://www.designworldonline.com/a-guide-to-ball-bearing-materials/) Which should probably make this a temporary fix. 
 
-
+So, that's the construction part. There is also an interface now! It consists of stepper motors, they have there own class. You can use it to somewhat control the motors. It unfortunately misses most of the functionality. It isn't calibrated to the robot arm itself yet, so there is no precise control over the amount of degrees the thing will turn. There is also no way to figure out the starting position of the robot arm, which might be a constructional problem as well. 
 
 ## Requirements
 - Should be able to turn, go up and down on the first joint (see photo) and the same on the second joint
