@@ -31,6 +31,8 @@ The Hall Effect sensor works on the principle of the Hall Effect, which states t
     - Mid    Supply ( 5V )
     - -      Ground
 
+![](http://arduinomodules.info/wp-content/uploads/KY-003_Fritzing_custom_part_image-130x240.png)
+
 ## Example Code
 
     /*
