@@ -13,6 +13,18 @@ The motor controller interface has been made and can be used to control 3 differ
 The robot is almost ready to be assembled we're waiting on some ball bearings to make the design complete.
 Command parser for the robot arm is still under construction but almost ready to be implemented with the arm controller
 
+**Update 29-5-2017**
+The robot is now fully assembled and ready to go. And with that we mean that it is temporarily fixed. During the construction of the robot we encountered several issues. Some of which we solved. Most of the issues stem from a simple - though fairly painful - lack of quality raw materials. The following is list of the things that went wrong and the fixes that we made to the design to make it just that much better:
+
+ - The wrong size of aluminum tubing is used. This does not affect structure integrity. Probably. This was caused by the fact that local hardware stores only stock three sizes of tubing. Time did not allow for the internet to make sure we had the right size. The rod size used right now is 14x1 which leads to a 13 mm radius hole. We need a bigger hole. Ideally, 2 mm wider. We needed a 16x1. 
+
+- This inherently leads to the next problem. This problem is a direct result of the tube size problem. There are some specific and quite vital parts that need to fit said tube. This part is called the rod_end_15mm, some of you might already have spotted the problem here. The hole in the tube was simply to tight to fit the part. This meant we had to edit some of the 3d models (.stl files ) that are used to print this specific part of the robot to both fit the ball bearing and fit into the hole of the smaller rod. The specific files changed are: [ rod_end_15mm.stl ]	[ rod_end_15mm_mirror.stl ].
+The files that replaced them are: [ rod_end_11x11mm_new ] [ rod_end_11x11mm_mirror_new ]. These can be found in the download section of this wiki. 
+
+- Ball bearings make things run smooth. This effect does not extend itself to delivery logistics. A certain country to the far east of us failed to deliver us the ball bearings we need. The 12 624z ball bearings that we ordered did not arrive in time. But where Chinese border security fails, computer engineer students rise. To the surprise of many, you can 3d print ball bearings. Which sounds like a great idea! They have many pro's! There is this one website that says using them in high load applications, like cranes, is unwise to use them due to failure under high stress. (http://www.designworldonline.com/a-guide-to-ball-bearing-materials/) Which should probably make this a temporary fix. 
+
+
+
 ## Requirements
 - Should be able to turn, go up and down on the first joint (see photo) and the same on the second joint
 - The joins(y and x axis) should be able to turn 180 degrees
