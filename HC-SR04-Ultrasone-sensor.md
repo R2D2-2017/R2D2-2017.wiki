@@ -15,11 +15,10 @@ proportion
    - Dimension : 45 x 20 x 15 mm 
 
 ## Pin Map  //update
-    - GND      Ground (Vss)
-    - 5V       5 VDC (Vdd)
-    - SIG      Signal (I/O pin)
-
-//IMG
+    - VCC       5V Supply
+    - Trig      Trigger Pulse Input 
+    - Echo      Echo Pulse Output
+    - GND       0V Ground 
 
 ## Example Code
  
