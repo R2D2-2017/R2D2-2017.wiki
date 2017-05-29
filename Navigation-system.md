@@ -10,7 +10,17 @@ The route is calculated based on node's connections and distances to other nodes
 The graph database containing node information is stored on an SD card in the Raspberry Pi.
 
 ## Current State
-There are classes available for the nodes, graph, vertices and coordinates. The implementation of the A* algorithm is done. The implementation of the graph storage and factory are in progress. The API implementation is in progress, it has been decided the SFML network library will be used, i.e. the TCP socket functionality. The implementation of drawing the graph is in progress. The Raspberry Pi is set up and running with the PIXEL desktop environment. SFML works and modules can be built. It is possible to connect to the Pi over SSH with an ethernet cable using IP address 192.168.42.1. The touch screen has not yet been delivered.
+There are classes available for the nodes, graph, vertices and coordinates. 
+
+The implementation of the A* algorithm is done. 
+
+The implementation of the graph storage and factory are in progress. 
+
+The API implementation is in progress, it has been decided the SFML network library will be used, i.e. the TCP socket functionality. For now, the only thing it is able to send is a graph and a general message. For the future it is a good idea to implement more functionality, with more API commands and a general message, where something like [this](https://developers.google.com/protocol-buffers/docs/cpptutorial) might be a good start.
+
+The implementation of drawing the graph is in progress. 
+
+The Raspberry Pi is set up and running with the PIXEL desktop environment. SFML works and modules can be built. It is possible to connect to the Pi over SSH with an ethernet cable using IP address 192.168.42.1. The touch screen has not yet been delivered.
 
 ## Requirements
 - Maximum route calculation time: 2s
