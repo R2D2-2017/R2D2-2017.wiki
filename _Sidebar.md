@@ -43,6 +43,7 @@
 17. [44E402 Hall Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/Keyes-44E402-Magnetic-Hall-Switch-Sensor)
 18. [KY-024 Hall Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/KY-024-Hall-Sensor)
 19. [Carrier Platform](https://github.com/R2D2-2017/R2D2-2017/wiki/Carrier-Platform)
+20. [Rosbee Raspberry platform](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-Pi-Rosbee-platform)
 
 *Software*
 1. [Restfull api's in cpp](https://github.com/R2D2-2017/R2D2-2017/wiki/restfull-Api's-in-cpp)
