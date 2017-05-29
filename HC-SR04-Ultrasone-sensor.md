@@ -4,10 +4,15 @@ There are only four pins that you need to worry about on the HC-SR04: VCC (Power
 ![](http://www.robotshop.com/media/catalog/product/cache/7/image/900x900/9df78eab33525d08d6e5fb8d27136e95/h/c/hc-sr04-ultrasonic-range-finder-2.png)
 
 ## Specifications
+   - Measure Angle : 15°
    - Operating Voltage : 5 VDC
    - Operating Current : 15 mA
-   - Measure Angle : 15°
-   - Ranging Distance : 2cm - 4m
+   - Ranging Distance : 2cm to 4m
+   - 4 pins
+   - Trigger input signal : 10uS TTL pulse
+   - Echo Output Signal : Input TTL lever signal and the range in
+proportion
+   - Dimension : 45 x 20 x 15 mm 
 
 ## Pin Map  //update
     - GND      Ground (Vss)
