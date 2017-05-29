@@ -1,4 +1,11 @@
 # Carrier platform
+The platform has been constructed with its strength as its biggest feature, 8 students stood on it with no signs that the frame was in any way affected by it. The top plate can be removed for easy access to internals (NB: the marks on the corner indicate correct rotation)This grants access to the internal holding platform for a Raspberry Pi, batteries and/or other control mechanisms.
+_The platform currently does not have wheels_
+This is because the currently available Rosbee swivel wheels are not suited for heavy loads, and could easily be damaged.
+_The platform currently does not have engines installed_
+This is because the current (Rosbee) motors are not yet functioning as intended and are "on-desk" for testing purposes.
+_NB: they are probably not strong enough to be used in the platform but have been chosen because of vertical slicing._
+
 ![Error 404](http://i.imgur.com/oSzl27X.jpg)
 ![Error 404](http://i.imgur.com/oY4zRFb.jpg)
 ![Error 404](http://i.imgur.com/7OPdVG0.jpg)
@@ -9,10 +16,7 @@
 - Measurements : 65 * 100 * 16 cm
 - Material: Pinewood
 - Weight : +/- 8 kg 
-- Top plate can be removed for easy access to internals (NB the marks on the corner indicate correct rotation)
-- Internal holding platform for a Raspberry Pi, batteries and other controll mechanisms
-- _The platform currently does not have wheels_
-- _The platform currently does not have engines_
+
 
 ## Done during sprint 1
 - The platform is structuraly done
