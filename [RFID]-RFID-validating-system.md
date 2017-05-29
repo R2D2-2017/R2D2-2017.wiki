@@ -2,6 +2,24 @@
 
 The current state of the development of this module.
 
+## Decisions made
+Before we began developing this module a couple of decisions needed to be made. For example, a couple of decisions based on platform and what hardware to use needed to be made. There were a couple of options. The options were:
+ * Arduino with a OS-driven device (Option 1)
+ * Arduino with WiFi module (Option 2)
+ * Raspberry Pi with WiringPi (Option 3)
+We then looked at whether it is possible to use the option. Then we estimated the amount of work that it is to implement, the performance, the costs for our company, the costs for the customer and if it is easy to work together with other modules. We have put this all in a simple table presented here.
+  
+| Criteria | Option 1 | Option 2 | Option 3 | Explanation |
+| -------- | -------- | -------- | -------- | ----------- |
+|Is it possible? (Y/N)|Y|Y|Y|All of the options are viable possibilities|
+|Amount of work (1-3 1=low, 3=a lot)|1|1|3|A WiFi module on the Arduino is something very new which requires a lot of work|
+|Performance (1-3 1=best, 3=a worst)|1|2|2|The Raspberry Pi has better specifications than a Arduino which rules out the Arduino and makes the Raspberry Pi the winner|
+|Costs for company (1-3 1=high, 3=low)|1|3|1|-|
+|Costs for customer (1-3 1=high, 3=low)|3|1|2|-|
+|Work together with other modules (1-3 1=good, 3=a bad)|1|2|2|Raspberry Pi is easier to combine with another program that can run on it than a Arduino. This is why the Raspberry Pi wins this criterium|
+
+Based on our findings we've concluded that it is the best case to go with a Raspberry Pi. Therefore we will do all development for this module for a Raspberry Pi.
+
 
 
 ## Mysql Database
