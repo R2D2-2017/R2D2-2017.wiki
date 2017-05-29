@@ -35,7 +35,7 @@ on the Arduino Due's SPI header.
 
 The pinout of the SPI header on the Due is as follows:
 
-[[./img/ICSPHeader.jpg]]
+[[img/ICSPHeader.jpg]]
 
 Connect the reader's Chip Select pin to pin d7 on the Arduino.
 
