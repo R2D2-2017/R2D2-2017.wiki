@@ -31,13 +31,13 @@ Gives an alarm when any of the gasses reach a value that is to high
 
 Creates a the module with minimum functionalities, writing the sensors value directly to the sd card with a response when a certain boundary is reached.
 
-- Keep an internal 64-bit counter holding the amount of sensor readings.
+- Keep an internal 32-bit counter holding the amount of sensor readings.
 - Every 5 seconds, do the following:
   - Read the analog output value from each connected gas sensor
-  - Write each sensor value as a `float` to byte offset `sizeof(uint64_t) + (counter * 3 + i) * sizeof(float)`, using the sensor number (0..^3) as the value for `i`
-  - Increment `counter`
-  - Save the new counter value as a `uint64_t` at byte offset 0
-- When a fixed value is reached the system will give a visual response with a LED
+  - Write each sensor value as a ~float~ to byte offset ~512 + measurements * sizeof(float)~
+  - Increment ~measurements~
+  - Save the new measurements value as a ~uint32_t~ at byte offset 0
+  - Save the current sector for measurements as a ~uint32_t~ at byte offset 4
 
 ** Tests
 List of e2e tests needed to complete the GAS safety system.
