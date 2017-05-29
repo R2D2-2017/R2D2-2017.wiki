@@ -7,11 +7,36 @@ The KY024 Hall Sensor is a sensor that measures magnetism. Typically KY-024 Hall
 
 ## Pin Map
     - AO     Analog Output
-    - -      Ground
+    - G      Ground
     - +      Supply (5V)
     - DO     Digital Output
 
 ## Example Code
+    const int SIGPIN = A0;
+    const float GAUSS_PER_STEP = 2,713;
+    
+    float rawValue = 0.0;
+    float value = 0.0;
+    zeroLevel float = 537.0;
+    
+    void setup () 
+    {
+     Serial.begin (9600);
+     pinMode (SIGPIN, INPUT);
+     Serial.println ("KY024 - Linear Hall Sensor - Test program.");
+    }
+
+    void loop () 
+    {
+     rawValue = analogRead (SIGPIN) - zeroLevel;
+     Serial.print ("Read Raw");
+     Serial.println (rawValue);
+     // Reading positive relative to the South Pole, the North Pole negative
+     value = rawValue * GAUSS_PER_STEP;
+     // Serial.print ("Reading Calibrated in Gauss:");
+     // Serial.println (value);
+     delay (1000);
+    }
 
 ## Sources
    - [tdegypt](https://www.tdegypt.com/product/ky-024-linear-magnetic-hall-sensor/)
