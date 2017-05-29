@@ -36,11 +36,12 @@
 10. [KY-003 Hall Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/KY-003-Hall-sensor)
 11. [Swivel wheel 135kg](https://github.com/R2D2-2017/R2D2-2017/wiki/Swivel-wheel)
 12. [Arduino Due](https://github.com/R2D2-2017/R2D2-2017/wiki/Arduino-Due)
-13. [Ultrasonic Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/28015-REV-B-PING-Ultrasonic-Sensor)
-14. [MFRC522 RFID Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor)
-15. [raspberry pi](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-Pi)
-16. [Hall Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/Keyes-44E402-Magnetic-Hall-Switch-Sensor)
-17. [Carrier Platform](https://github.com/R2D2-2017/R2D2-2017/wiki/Carrier-Platform)
+13. [28015 PING Ultrasonic Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/28015-REV-B-PING-Ultrasonic-Sensor)
+14. [HC SR04 Ultrasonic Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/HC-SR04-Ultrasone-sensor)
+15. [MFRC522 RFID Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor)
+16. [raspberry pi](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-Pi)
+17. [Hall Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/Keyes-44E402-Magnetic-Hall-Switch-Sensor)
+18. [Carrier Platform](https://github.com/R2D2-2017/R2D2-2017/wiki/Carrier-Platform)
 
 *Software*
 1. [Restfull api's in cpp](https://github.com/R2D2-2017/R2D2-2017/wiki/restfull-Api's-in-cpp)
