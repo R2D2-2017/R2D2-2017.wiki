@@ -40,8 +40,8 @@
 14. [MFRC522 RFID Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor)
 15. [raspberry pi](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-Pi)
 16. [KY-003 Hall Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/KY-003-Hall-sensor)
-17. [Keyes 44E402 Hall Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/Keyes-44E402-Magnetic-Hall-Switch-Sensor)
-18. [KY024 Hall Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/KY024-Hall-Sensor)
+17. [44E402 Hall Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/Keyes-44E402-Magnetic-Hall-Switch-Sensor)
+18. [KY-024 Hall Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/KY-024-Hall-Sensor)
 19. [Carrier Platform](https://github.com/R2D2-2017/R2D2-2017/wiki/Carrier-Platform)
 
 *Software*
