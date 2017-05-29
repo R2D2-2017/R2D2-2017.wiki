@@ -25,7 +25,7 @@ Interfacing the PING))) to a microcontroller is easy. A single I/O pin is used t
    - Dimensions: 22 x 46 x 16 mm
    - Operating temperature range: 0 to 70 °C
 
-## Pin Definitions
+## Pin Map
     - GND      Ground (Vss)
     - 5V       5 VDC (Vdd)
     - SIG      Signal (I/O pin)
