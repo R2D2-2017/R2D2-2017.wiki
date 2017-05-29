@@ -9,6 +9,7 @@
 - Measurements : 65 * 100 * 16 cm
 - Material: Pinewood
 - Weight : +/- 8 kg 
+- Top plate can be removed for easy access to internals (NB the marks on the corner indicate correct rotation)
 - Internal holding platform for a Raspberry Pi, batteries and other controll mechanisms
 - _The platform currently does not have wheels_
 - _The platform currently does not have engines_
