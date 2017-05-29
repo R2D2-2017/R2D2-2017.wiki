@@ -31,8 +31,6 @@ The Hall Effect sensor works on the principle of the Hall Effect, which states t
     - Mid    Supply ( 5V )
     - -      Ground
 
-![](https://301o583r8shhildde3s0vcnh-wpengine.netdna-ssl.com/wp-content/uploads/2014/11/sensor.png)
-
 ## Example Code
 
     /*
