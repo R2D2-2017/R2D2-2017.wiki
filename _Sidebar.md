@@ -36,7 +36,7 @@
 10. [Swivel wheel 135kg](https://github.com/R2D2-2017/R2D2-2017/wiki/Swivel-wheel)
 11. [Arduino Due](https://github.com/R2D2-2017/R2D2-2017/wiki/Arduino-Due)
 12. [28015 PING Ultrasonic Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/28015-REV-B-PING-Ultrasonic-Sensor)
-13. [HC SR04 Ultrasonic Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/HC-SR04-Ultrasone-sensor)
+13. [HC SR04 Ultrasonic Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/HC-SR04-Ultrasonic-sensor)
 14. [MFRC522 RFID Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor)
 15. [raspberry pi](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-Pi)
 16. [KY-003 Hall Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/KY-003-Hall-sensor)
