@@ -70,3 +70,9 @@ When retrieving the full result of a query all at once, all the functions for th
 
 Error checking in the library is being done by a separate private function within the class. This function Is supposed to take a lambda with the work to be done in that lambda. The reason it has been done this way is because of the error checking being exactly the same for every other function that needs it. Copy pasting the error checking code dus not look good and makes the code harder to read. Therefore the error checking function accepts a lambda and runs the lambda function inside a try catch block. Every other function (within the class) can call the error check function with what that function has to do put inside the lambda.
 
+## Card detection
+In this module a MFRC522 RFID reader is used. More information about this RFID sensor can be found in [this](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor) wiki page. 
+
+For this RFID sensor we have made a library. This library contains a number of functions which can be used to detect cards, read data from card or send data. A couple of those functions are elaborated in the [wiki page of the sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor). 
+
+The library that we have made is capable of a lot of things. But we've focussed on detecting a card. It is therefore to be expected that this function is fully working and well tested. It is not granted that it automatically works with all other commands as well, but it is very likely to do so because of the way it is implemented.
