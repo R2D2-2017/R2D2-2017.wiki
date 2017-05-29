@@ -133,8 +133,6 @@ communicateWithTag(command, sendData, lenOfSendData, receiveData, lenOfReceiveDa
 The first element of sendData should be the command that will be executed by the rfid tag.
 A list of all commands for mifare classic tags can be found at page 16 in [this](https://www.google.nl/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&uact=8&ved=0ahUKEwi23K60opXUAhVEIVAKHWM-DmUQFggvMAA&url=http%3A%2F%2Fwww.nxp.com%2Fdocuments%2Fuser_manual%2F066330.pdf&usg=AFQjCNGzcHwcNdVgIlNVpZ1TmAZwnzv8nw&sig2=vffxl6lk_OI4_-99ejz6Cw) document.
 
-
-
 ```c++
 unsigned char Mfrc522::communicateWithTag(unsigned char command,
                             unsigned char * sendData, 
