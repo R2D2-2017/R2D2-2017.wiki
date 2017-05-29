@@ -41,3 +41,5 @@ Where (( serial = serial.Serial("/dev/ttyAMA0", 38400, timeout=0.5) ))
         def stop(self):
             self.serialport.write(bytes([0xAA, 0x0A, 0x08, 0]))
             self.serialport.write(bytes([0xAA, 0x0A, 0x0D, 0]))
+## Part of
+[Driving platform](https://github.com/R2D2-2017/R2D2-2017/wiki/%5BCARRIER%5DIndoor-driving-platform)
