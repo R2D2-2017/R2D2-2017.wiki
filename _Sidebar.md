@@ -40,6 +40,7 @@
 14. [MFRC522 RFID Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor)
 15. [raspberry pi](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-Pi)
 16. [Hall Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/Keyes-44E402-Magnetic-Hall-Switch-Sensor)
+17. [Carrier Platform](https://github.com/R2D2-2017/R2D2-2017/wiki/Carrier-Platform)
 
 *Software*
 1. [Restfull api's in cpp](https://github.com/R2D2-2017/R2D2-2017/wiki/restfull-Api's-in-cpp)
