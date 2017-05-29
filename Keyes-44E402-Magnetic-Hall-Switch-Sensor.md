@@ -27,7 +27,7 @@ The Hall Effect sensor works on the principle of the Hall Effect, which states t
    - Resistant to Physical Stress
 
 ## Pin Map
-    - s      Analog Output
+    - S      Analog Output
     - Mid    Supply ( 5V )
     - -      Ground
 
