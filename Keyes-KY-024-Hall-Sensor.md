@@ -3,8 +3,13 @@ The KY024 Hall Sensor is a sensor that measures magnetism. Typically KY-024 Hall
 ![](http://www.icstation.com/images/big/productimages/2781/2781.JPG)
 
 ## Specifications
+   - Operating Voltage : 5 VDC
 
 ## Pin Map
+    - AO     Analog Output
+    - -      Ground
+    - +      Supply (5V)
+    - DO     Digital Output
 
 ## Example Code
 
