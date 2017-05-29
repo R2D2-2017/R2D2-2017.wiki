@@ -4,11 +4,19 @@ The KY024 Hall Sensor is a sensor that measures magnetism. Typically KY-024 Hall
 
 ## Specifications
    - Operating Voltage : 5 VDC
+   - Temperature range : -40°C to 85 °C
+   - Current input/output max  8/20mA
+   - Response time: 3uS   (very fast)
+
+## Features
+   - Support digital and analog signal with sensitivity threshold adjustment
+   - 4 pins pinout with 2.54mm pitch easy to connecto with the MCU
+   - Input voltage: 3.3-5V, Output Voltage: 5V
 
 ## Pin Map
     - AO     Analog Output
     - G      Ground
-    - +      Supply (5V)
+    - +      Supply (3.3V - 5V)
     - DO     Digital Output
 
 ## Example Code
@@ -51,3 +59,5 @@ The KY024 Hall Sensor is a sensor that measures magnetism. Typically KY-024 Hall
 
 ## Sources
    - [tdegypt](https://www.tdegypt.com/product/ky-024-linear-magnetic-hall-sensor/)
+   - [not enough tech](http://www.notenoughtech.com/raspberry-pi/hall-sensor-module/)
+   - [amazon](https://www.amazon.com/Linear-Magnetic-Hall-Effect-Sensor/dp/B06XCKSW18?_encoding=UTF8&psc=1)
