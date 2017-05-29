@@ -3,6 +3,9 @@ tekst
 ## Specifications
 
 ## Pin Map
+    - s      Analog Output
+    - Mid    Supply ( 5V )
+    - -      Ground
 
 ## Example Code
 
