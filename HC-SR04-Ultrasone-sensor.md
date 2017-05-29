@@ -1,7 +1,7 @@
 The HC-SR04 ultrasonic sensor uses sonar to detect an object. This economical sensor provides 2cm to 400cm of non-contact measurement functionality with a ranging accuracy that can reach up to 3mm. Each HC-SR04 module includes an ultrasonic transmitter, a receiver and a control circuit.
 There are only four pins that you need to worry about on the HC-SR04: VCC (Power), Trig (Trigger), Echo (Receive), and GND (Ground).
-
 ![](http://www.robotshop.com/media/catalog/product/cache/7/image/900x900/9df78eab33525d08d6e5fb8d27136e95/h/c/hc-sr04-ultrasonic-range-finder-2.png)
+
 
 ## Specifications
    - Measure Angle : 15°
@@ -14,7 +14,7 @@ There are only four pins that you need to worry about on the HC-SR04: VCC (Power
 proportion
    - Dimension : 45 x 20 x 15 mm 
 
-## Pin Map  //update
+## Pin Map
     - VCC       5V Supply
     - Trig      Trigger Pulse Input 
     - Echo      Echo Pulse Output
