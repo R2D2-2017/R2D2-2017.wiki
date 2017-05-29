@@ -74,7 +74,38 @@ List of e2e tests needed to complete the GAS safety system.
 - Test: Hold the MQ-5 in a room where butane is considered to be not present.
   Expectation: The LED does not turn on.
 
+** Monkeytest
+- Connect the circuit according to the setup located here : [ wiki link ]
+- Insert the SD-card on a linux device ( make sure it’s the only SD-card inserted)
+- Clear the SD-card with the command:
 
+#+BEGIN_SRC sh
+  head -c10240 /dev/zero > /dev/mmcblk0
+#+END_SRC
+
+- Read out the SD-card using this command :
+  
+#+BEGIN_SRC sh
+  head -c10240 /dev/mmcblk0 |hexdump -Cv |less to ensure the SD-card is empty.
+#+END_SRC
+
+- Insert the SD-card into the card reader connected to the Arduino Due
+- Open a terminal in the build folder
+- Run make to build the project
+- Run the executable or run make flash to upload to the Arduino Due
+- Reset the Arduino Due with the button marked reset
+- Open an instance of putty or minicom to setup a serial connection
+  with baudrate 19200 on /dev/ttyACM0.
+  in minicom run the command ~minicom -D /dev/ttyACM* -b19200~
+- Turn the potentiometer to simulate changes in measured value
+- Wait till the program is done.
+- Remove the SD-card from the Arduino Due
+- Insert the SD-card on a linux device
+- Read out the SD-card using this command:
+
+#+BEGIN_SRC sh
+  head -c10240 /dev/mmcblk0 |hexdump -Cv |less
+#+END_SRC
 
 * Backlog Item 2
 ** Implementation details
