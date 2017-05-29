@@ -104,7 +104,7 @@ void Mfrc522::writeRegister(unsigned char address, unsigned char * value, unsign
 }
 ```
 
-### Setting and clearing register masks.
+### Setting and clearing register masks
 ```c++
 //for setting bits
 void Mfrc522::setRegisterBitMask(unsigned char address, unsigned char mask){
@@ -121,7 +121,7 @@ void Mfrc522::clearRegisterBitMask(unsigned char address, unsigned char mask){
 ```
 
 ### Communication with the tag
-Communication with the tag is done using this function. If you just want to read data you can call this function using the following code.
+Communication with the tag is done using the function that is presented further down this paragraph. If you just want to read data you can call this function using the following code.
 ```c++
 communicateWithTag(command, NULL, 0, data, 1)
 ```
