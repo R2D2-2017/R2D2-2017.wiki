@@ -9,9 +9,9 @@ The robot arm uses 3 servo motors to rotate on the x,y,z axis.
 It will be controlled by reading in instructions from text/json file from an sd card.
 
 ## Current State
-We are currently in a research state about the stepper motors. Almost all the required parts for the robot arm have been printed. Some still need to be refined or tweaked but the assembly of the robot arm should start soon.
- We have also started on the command parser.
-currently there is only a test version of the parser.
+The motor controller interface has been made and can be used to control 3 different stepper motors.
+The robot is almost ready to be assembled we're waiting on some ball bearings to make the design complete.
+Command parser for the robot arm is still under construction but almost ready to be implemented with the arm controller
 
 ## Requirements
 - Should be able to turn, go up and down on the first joint (see photo) and the same on the second joint
