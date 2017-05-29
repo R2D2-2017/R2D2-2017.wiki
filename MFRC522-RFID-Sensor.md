@@ -92,6 +92,12 @@ Two bytes of data are sent to comply with the write protocol of the MFRC522.
 The first byte being the address of the register that is being written to, the second the value of bits you want to configure the register as. Keep in mind this overwrites all bits currently in the register.
 
 ```c++
+void Mfrc522::writeRegister(unsigned char address, unsigned char value){
+    address <<= 1;
+    unsigned char data[2] = {address, value}; // clearing address byte for writing
+    wiringPiSPIDataRW (0, data, 2);
+}
+
 void Mfrc522::writeRegister(unsigned char address, unsigned char * value, unsigned int len){
     for(unsigned int i = 0;i<len; i++){
       writeRegister(address, value[i]);
@@ -101,8 +107,6 @@ void Mfrc522::writeRegister(unsigned char address, unsigned char * value, unsign
 
 ### Setting and clearing register masks.
 Example code for setting and resetting single (or more) bits in a register without overwriting the other bits.
-
-Some registers in the MFRC522 serve more than one purpose. To prevent overwriting all bits in such a register and potentially breaking previous configurations these functions allow you to set or reset specific bits in a register.
 
 ```c++
 //for setting bits
