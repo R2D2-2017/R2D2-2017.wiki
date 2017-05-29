@@ -1,0 +1,8 @@
+*WIP*
+
+Use the following to interface with SD cards on the Arduino Due:
+
+- https://github.com/cjsmeele/MuStore
+- https://github.com/R2D2-2017/R2D2-2017/blob/feat-gas-sd/modules/GAS/src/sd-spi.hh
+- https://github.com/R2D2-2017/R2D2-2017/blob/feat-gas-sd/modules/GAS/src/sd-spi.cc
+- (optionally, for better performance) https://github.com/R2D2-2017/R2D2-2017/blob/feat-gas-sd/modules/GAS/src/hwlib-due-spi.hh
