@@ -2,12 +2,13 @@
 > https://trello.com/c/IqMnRQfb/11-roboarm-robot-arm
 ---
 ## Table of contents
-1. [Description](#Description)
-2. [Current State](#Current-State)
-3. [Requirements](#Requirements)
-4. [Functionalities](#Functionalities)
-5. [Required Hardware](#required-hardware)
-6. [backlog items](#backlog-items)
+1. [Description](#description)
+2. [Current State](#current-state)
+3. [Usage example](#current-usage-example)
+4. [Requirements](#requirements)
+5. [Functionalities](#functionalities)
+6. [Required Hardware](#required-hardware)
+7. [backlog items](#backlog-items)
 
 ## Description
 A robotic arm that consists of 3d printed materials.
@@ -33,6 +34,58 @@ The files that replaced them are: [ rod_end_11x11mm_new ] [ rod_end_11x11mm_mirr
 So, that's the construction part. There is also an interface now! It consists of stepper motors, they have there own class. You can use it to somewhat control the motors. It unfortunately misses most of the functionality. It isn't calibrated to the robot arm itself yet, so there is no precise control over the amount of degrees the thing will turn. There is also no way to figure out the starting position of the robot arm, which might be a constructional problem as well. 
 
 ![Current robotic arm](http://i.imgur.com/y7BkvdB.png)
+
+## Current Usage example
+    #include <sam3x8e.h>
+    #include "wrap-hwlib.hh"
+    #include "stepper.hh"
+    #include "robot-arm.hh"
+
+    int main() {
+        WDT->WDT_MR = WDT_MR_WDDIS;
+
+        auto xAxisStep = hwlib::target::pin_out(hwlib::target::pins::d2);
+        auto xAxisDir = hwlib::target::pin_out(hwlib::target::pins::d3);
+        
+        auto yAxisStep = hwlib::target::pin_out(hwlib::target::pins::d4);
+        auto yAxisDir = hwlib::target::pin_out(hwlib::target::pins::d5);
+        
+        auto zAxisStep = hwlib::target::pin_out(hwlib::target::pins::d6);
+        auto zAxisDir = hwlib::target::pin_out(hwlib::target::pins::d7);
+        
+        Stepper xAxis(xAxisDir, xAxisStep);
+        Stepper yAxis(yAxisDir, yAxisStep);
+        Stepper zAxis(zAxisDir, zAxisStep);
+        RobotArmController r(xAxis, yAxis, zAxis);
+
+        while(true) {
+            //Rotate the X axis 90 degrees clockwise
+            hwlib::wait_ms(500);
+            r.rotateAxis(RobotAxis::X, 90, true);
+
+            //Rotate the X axis 90 degrees counter clockwise
+            hwlib::wait_ms(500);
+            r.rotateAxis(RobotAxis::X, 90, false);
+            
+            //Rotate the Y axis 90 degrees clockwise
+            hwlib::wait_ms(500);
+            r.rotateAxis(RobotAxis::Y, 90, true);
+
+            //Rotate the Z axis 90 degrees counter clockwise
+            hwlib::wait_ms(500);
+            r.rotateAxis(RobotAxis::Y, 90, false);
+            
+            
+            //Rotate the Z axis 90 degrees clockwise
+            hwlib::wait_ms(500);
+            r.rotateAxis(RobotAxis::Z, 90, true);
+
+            //Rotate the X axis 90 degrees counter clockwise
+            hwlib::wait_ms(500);
+            r.rotateAxis(RobotAxis::Z, 90, false);
+        }
+        return 0;
+    }
 
 ## Requirements
 - Should be able to turn, go up and down on the first joint (see photo) and the same on the second joint
