@@ -94,3 +94,12 @@ In this module a MFRC522 RFID reader is used. More information about this RFID s
 For this RFID sensor we have made a library. This library contains a number of functions which can be used to detect cards, read data from card or send data. A couple of those functions are elaborated in the [wiki page of the sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor). 
 
 The library that we have made is capable of a lot of things. But we've focussed on detecting a card. It is therefore to be expected that this function is fully working and well tested. It is not granted that it automatically works with all other commands as well, but it is very likely to do so because of the way it is implemented.
+
+## Card encryption
+In the final version of the card encryption we want to encrypt the data on the rfid card with RSA encryption this works by using a private and a public key structure only with both keys the data can be decrypted. 
+As on now the encryption is very simple, for every character in the given string(card data) the ASCII value of the character is upped by a given integer this makes the string unreadable for humans but not safe computers to decrypt.![](http://imgur.com/7o4uOIM)
+
+
+To decrypt u just revert the characters with the same amount u upped the ASCII values, then u get the same string u started with.![](http://imgur.com/ezMsYj1)
+
+
