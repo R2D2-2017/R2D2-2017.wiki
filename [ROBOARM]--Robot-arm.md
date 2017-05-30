@@ -32,6 +32,8 @@ The files that replaced them are: [ rod_end_11x11mm_new ] [ rod_end_11x11mm_mirr
 
 So, that's the construction part. There is also an interface now! It consists of stepper motors, they have there own class. You can use it to somewhat control the motors. It unfortunately misses most of the functionality. It isn't calibrated to the robot arm itself yet, so there is no precise control over the amount of degrees the thing will turn. There is also no way to figure out the starting position of the robot arm, which might be a constructional problem as well. 
 
+![Current robotic arm](http://i.imgur.com/y7BkvdB.png)
+
 ## Requirements
 - Should be able to turn, go up and down on the first joint (see photo) and the same on the second joint
 - The joins(y and x axis) should be able to turn 180 degrees
