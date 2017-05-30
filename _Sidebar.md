@@ -50,3 +50,4 @@
 2. [Text speech conversion](https://github.com/R2D2-2017/R2D2-2017/wiki/Text-speech-conversions)
 3. [MySQL in cpp](https://github.com/R2D2-2017/R2D2-2017/wiki/MySQL-in-cpp)
 4. [A-star algorithm](https://github.com/R2D2-2017/R2D2-2017/wiki/A-star-algorithm)
+5. [WiringPi](https://github.com/R2D2-2017/R2D2-2017/wiki/The-WiringPi-library)
