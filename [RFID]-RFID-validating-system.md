@@ -120,6 +120,6 @@ string Encryptie::Decrypt(string input, int keyCode){
 ```
 After the strings are encrypted they are not safe to print, a encrypted string can contain every ASCII characture that exists on the system.
 
-##Led controller
+## Led controller
 
 the main goal of this feature is to give a signal when a RFID card is presented to the card reader. This signal is in the form of al led that turns on/off. During development the decision was made to have the time of the led be variable. This makes it easier to use the led in different places on different timers. For the same reason the pin number for the led was made variable to have easy use for multiple led’s.  
