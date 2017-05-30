@@ -4,9 +4,10 @@ The current state of the development of this module.
 
 ## Decisions made
 Before we began developing this module a couple of decisions needed to be made. For example, a couple of decisions based on platform and what hardware to use needed to be made. There were a couple of options. The options were:
- * Raspberry Pi with WiringPi (Option 1)
- * Arduino with a OS-driven device (Option 2)
- * Arduino with WiFi module (Option 3)
+ * Raspberry Pi with WiringPi (Option 1)  
+ * Arduino with a OS-driven device (Option 2)  
+ * Arduino with WiFi module (Option 3)  
+
 We then looked at whether it is possible to use the option. Then we estimated the amount of work that it is to implement, the performance, the costs for our company, the costs for the customer and if it is easy to work together with other modules. We have put this all in a simple table presented here.
   
 | Criteria | Option 1 | Option 2 | Option 3 | Explanation |
