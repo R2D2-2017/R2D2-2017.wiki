@@ -1,6 +1,13 @@
 ## Current state
 
 The current state of the development of this module.
+- The RFID card can be detected.
+- The Database connection can be established.
+- Led blinks for 5 sec when RFID card detected.
+- Basic encryption.   
+- Database can send a echo.  
+Last updated on 5/30/2017
+
 
 ## Decisions made
 Before we began developing this module a couple of decisions needed to be made. For example, a couple of decisions based on platform and what hardware to use needed to be made. There were a couple of options. The options were:
