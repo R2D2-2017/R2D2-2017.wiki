@@ -99,7 +99,7 @@ The library that is made is capable of a lot of things. But we've focussed on de
 ## Card encryption
 In the final version of the card encryption we want to encrypt the data on the rfid card with RSA encryption this works by using a private and a public key structure only with both keys the data can be decrypted. 
 
-As of now the encryption is very simple, for every character in the given string(card data) the ASCII value of the character is upped by a given integer this makes the string unreadable for humans but not safe computers to decrypt.
+As of now the encryption is very simple, for every character in the given string(card data) the ASCII value of the character is upped by a given integer this makes the string unreadable for humans but not safe for computers to decrypt.
 
     string Encrypt(string input, int keyCode);
     string Encrypt(string input);
