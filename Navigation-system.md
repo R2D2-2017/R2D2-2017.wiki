@@ -14,7 +14,7 @@ There are classes available for the nodes, graph, vertices and coordinates.
 
 The implementation of the A* algorithm is done. 
 
-The implementation of the graph storage and factory are in progress. 
+The implementation of the graph storage and factory is done. 
 
 The API implementation is in progress, it has been decided the SFML network library will be used, i.e. the TCP socket functionality. For now, the only thing it is able to send is a graph and a general message. For the future it is a good idea to implement more functionality, with more API commands and a general message, where something like [this](https://developers.google.com/protocol-buffers/docs/cpptutorial) might be a good start.
 
