@@ -45,3 +45,76 @@ The Raspberry Pi is set up and running with the PIXEL desktop environment. SFML 
 ## Backlog-items
 - [NAVSYS-01](https://trello.com/c/SAQKFB9a)
 - [NAVSYS-02](https://trello.com/c/Txmw31te)
+
+-----------------------------------
+
+## Design choices graph-factory
+
+The graph factory takes care of creating the graph. This class contains the following public functions:
+
+
+-Param[in]nodeFilePath path to node file,  
+-Param[in]verticeFilePath path to vertice file,  
+-Param[in]graph reference to the graph to be filled by the factory,  
+-Param [out] graph g reference to the filled graph,  
+void createGraph(std::string nodeFilePath,std::string verticeFilePath,Graph & graph);
+
+And the following private functions:
+
+Param[in]nodeFilePath path to node file  
+std::vector<Node>  RunNodeFactory(std::string nodeFilePath);  
+
+This function takes care of initializing the nodes of a graph at runtime by filling them with data read from the specified node file.
+
+
+Param[in]verticeFilePath path to vertice file,  
+Param[in]nodes list of node,  
+std::vector<Vertice> RunVerticeFactory(std::string verticeFilePath, 		
+						     std::vector<Node> nodes);  
+
+This function takes care of initializing the vertices of a graph at runtime by filling them with data read from the specified vertice file.
+
+#### Storage format
+
+There are two files. One for nodes and one for vertices.
+
+The format for storing a node is	 (Name)[x,y]
+The format for storing a vertice is (name)-(name)[weight]
+
+If the entries are entered manual (this means not by the dumpGraphToDisk() function) make sure not to end the files with a newline.
+
+#### The process of creating a graph
+
+The factory creates nodes found in the node file by executing the runNodeFactory() function and addes them to a vector of nodes.
+After this process is finished the factory  runs through the vertice file.
+
+The proces of creating the vertices is done by  executing the runVerticeFactory() function. By matching the given names in the file  with the nodes already stored in the graph, the vertices are constructed with the matched nodes and added to a vector of vertices.
+
+The two functions described above return respectivly a vector of nodes and a vector of vertices.
+The nodes and vertice vectors of the graph are set with the output of these function. After this process the empty graph passed too the function is filled with nodes and vertices.
+
+#### The process of storing a graph
+
+The function dumpGraphToDisk(nodeFilePath, verticeFilePath) in the graph-class can be used to save the graph to the specified files 
+This function will iterate over all the nodes and vertices contained in the vectors of the graph. For each element a formatted string will be made containing the necessary data to rebuild the graph on next start up. Depending on the type of  data(node or vertice) the data  will be written to the nodes or the vertices file.
+
+
+## Design choices graph-input
+
+The graph input takes care of handling user input to  the graph.
+This class contains the following public functions:
+
+param[in] graph&  
+void getNodeEntryFromScreen(Graph & graph);  
+
+This functions handles node input from the terminal.
+
+param[in] graph&  
+void getVerticeEntryFromScreen(Graph & graph);
+  
+This functions handles vertice input from the terminal.
+
+#### The process of adding a node or vertice entry
+
+The user is asked to enter specific data into the terminal.
+This data is then used the create the corresponding node or vertice which is then added to the graph passed to the function.
