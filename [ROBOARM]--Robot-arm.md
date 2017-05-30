@@ -1,6 +1,13 @@
 # *Robot arm*
 > https://trello.com/c/IqMnRQfb/11-roboarm-robot-arm
 ---
+## Table of contents
+1. [Description](#Description)
+2. [Current State](#Current-State)
+3. [Requirements](#Requirements)
+4. [Functionalities](#Functionalities)
+5. [Required Hardware](#required-hardware)
+6. [backlog items](#backlog-items)
 
 ## Description
 A robotic arm that consists of 3d printed materials.
