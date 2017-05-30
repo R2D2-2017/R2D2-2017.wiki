@@ -6,7 +6,8 @@ The current state of the development of this module.
 - Led blinks for 5 sec when RFID card detected.
 - Basic encryption.   
 - Database can send a echo.  
-Last updated on 5/30/2017
+
+_Last updated on 5/30/2017_
 
 
 ## Decisions made
