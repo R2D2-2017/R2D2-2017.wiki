@@ -119,7 +119,7 @@ This functions handles vertice input from the terminal.
 The user is asked to enter specific data into the terminal.
 This data is then used the create the corresponding node or vertice which is then added to the graph passed to the function.
 
-##Unit test
+##Unit test 1 adding and saving nodes and vertices
 
 Add the following nodes to the node file.  
 (Make sure to not end the file with a newline)  
