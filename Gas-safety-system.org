@@ -49,6 +49,8 @@ the current SPI implementation.
 Connect the LED with a 1KΩ resistor between pin d8 and ground.
 todo:
 Run tests
+current state:
+Last commit on branch feat-gas-alarm compiles but has yet to be tested if it actually flashes and runs. But previous 2 bugs are related to faulty including & CMake, not code. Code ran before and should work fine.
 * Backlog item 1
 
 ** Implementation details
