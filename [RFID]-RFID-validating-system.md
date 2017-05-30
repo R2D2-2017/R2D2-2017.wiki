@@ -118,3 +118,4 @@ string Encryptie::Decrypt(string input, int keyCode){
     return restr;
 }
 ```
+After the strings are encrypted they are not safe to print, a encrypted string can contain every ASCII characture that exists on the system.
