@@ -97,7 +97,8 @@ The library that we have made is capable of a lot of things. But we've focussed 
 
 ## Card encryption
 In the final version of the card encryption we want to encrypt the data on the rfid card with RSA encryption this works by using a private and a public key structure only with both keys the data can be decrypted. 
-As on now the encryption is very simple, for every character in the given string(card data) the ASCII value of the character is upped by a given integer this makes the string unreadable for humans but not safe computers to decrypt.![](i.imgur.com/7o4uOIM.png)
+
+As of now the encryption is very simple, for every character in the given string(card data) the ASCII value of the character is upped by a given integer this makes the string unreadable for humans but not safe computers to decrypt.![](i.imgur.com/7o4uOIM.png)
 
 
 To decrypt u just revert the characters with the same amount u upped the ASCII values, then u get the same string u started with.![](i.imgur.com/ezMsYj1.png)
