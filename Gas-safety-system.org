@@ -47,7 +47,8 @@ the current SPI implementation.
 
 *** Alarm LED
 Connect the LED with a 1KΩ resistor between pin d8 and ground.
-
+todo:
+Run tests
 * Backlog item 1
 
 ** Implementation details
