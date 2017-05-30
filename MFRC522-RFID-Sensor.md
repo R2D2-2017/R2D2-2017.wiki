@@ -8,7 +8,7 @@
 
 
 ## General
-The MFRC522 RFID sensor is a low-budget RFID sensor that is perfect for this project. It has all the needed functionalities. In this wiki page we will go over the basics of this sensor. How to connect it and how to control it.
+The MFRC522 RFID sensor is a low-budget RFID sensor that is perfect for this project. It has all the functionalities we need. In this wiki page we will go over the basics of this sensor. How to connect it and how to control it.
 
 ![Picture MFRC522](http://projectshopbd.com/wp-content/uploads/2014/12/RFID-RC5221.jpg)
 
@@ -71,8 +71,8 @@ The size of the answer array is 2 because of the way the MRFC522 returns message
 
 (Table 6 of section 8.1.2.1 on the [datasheet](https://www.nxp.com/documents/data_sheet/MFRC522.pdf))
 
-When the request to read is sent the SPI function returns an empty result and only on the second SPI
-clock does it give its answer. Resulting in the data read from the register being stored in the second slot of answer.
+When the request to read is sent, the SPI function first returns an empty result and only on the second SPI
+clock it gives its answer. This results in the data that has been read from the register being stored in the second slot of the answer.
 ```c++
 unsigned char Mfrc522::readRegister(unsigned char address){
     unsigned char data[2];
@@ -121,7 +121,7 @@ void Mfrc522::clearRegisterBitMask(unsigned char address, unsigned char mask){
 ```
 
 ### Communication with the tag
-Communication with the tag is done using the function that is presented further down this paragraph. This function can read and write data to the tag, however reading data from the tag is not always needed. To just write to the tag NULL can be passed as the receiveData parameter.
+Communication with the tag is done by using the function that is presented further down this paragraph. This function can read and write data to the tag, however you can also just write to the tag without reading it. To write to the tag NULL can be passed as the receiveData parameter.
 For only sending data you can use the following code.
 ```c++
 communicateWithTag(command, sendData, lenOfSendData, NULL, 0)
@@ -175,7 +175,7 @@ unsigned char Mfrc522::communicateWithTag(unsigned char command,
 ```
 
 ### Tag detection
-This function checks whether a tag is present based on a idle call. This gets send using the 'communicateWithTag' function and based on the return that this function gets from the 'communicateWithTag' function a 1 or a 0 is returned. With 1 meaning that a tag is present, and 0 meaning that there is no idle tag.
+This function checks whether a tag is present based on an idle call. The idle call is sent using the 'communicateWithTag' function. Based on what the 'communicateWithTag' function returns, the 'isTagPresent' returns a 1 or a 0 . With 1 meaning that a tag is present, and 0 meaning that there is no idle tag.
 
 ```c++
 bool Mfrc522::isTagPresent(){
