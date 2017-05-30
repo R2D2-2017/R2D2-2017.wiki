@@ -100,21 +100,7 @@ In the final version of the card encryption we want to encrypt the data on the r
 
 As of now the encryption is very simple, for every character in the given string(card data) the ASCII value of the character is upped by a given integer this makes the string unreadable for humans but not safe computers to decrypt.
 
-   /**
-     * \brief Can encrypt a string, with a give keycode.
-     * 
-     * \param[in,out] Input string that will be encrypted
-     * \param[in,out] keyCode that will be used the encrypt the string with a specific key
-     * \return string
-     */
     string Encrypt(string input, int keyCode);
-    
-   /**
-     * \brief can encrypt a string if the enqryption key is given with the constuctor.
-     * 
-     * \param[in,out] Input string that will be encrypted with a give encryption key in constructor or later set with setEncryptionKey().
-     * \return string
-     */
     string Encrypt(string input);
 
 
