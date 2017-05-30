@@ -118,3 +118,48 @@ This functions handles vertice input from the terminal.
 
 The user is asked to enter specific data into the terminal.
 This data is then used the create the corresponding node or vertice which is then added to the graph passed to the function.
+
+#Unit test 
+
+Add the following nodes to the node file.  
+(Make sure to not end the file with a newline)  
+Nodes:  
+(A)[0,1]  
+(B)[1,2]  
+(C)[4,0]  
+(D)[0,2]  
+
+Add the following nodes to the node file.   
+(Make sure to not end the file with a newline)  
+
+Vertices:  
+(A)-(B)[3]  
+(A)-(C)[7]  
+(B)-(E)[3]  
+(B)-()[1]  
+(C)-(B)[3]  
+(C)-(A)[7]  
+(D)-(C)[3]  
+(D)-(A)[1]  
+
+include:  
+
+#include <iostream>  
+#include "graph.hh"  
+#include "graph-factory.hh  
+#include "graph-input.hh"  
+
+execute this code  
+
+GraphInput input = GraphInput();  
+GraphFactory factory = GraphFactory();  
+Graph g = Graph();  
+factory.createGraph(“nodeFilePath”,”verticeFilePath”, g);  
+input.getNodeEntryFromScreen(g);  
+input.getVerticeEntryFromScreen(g);  
+g.dumpGraphToDisk(nodeFilePath,verticeFilePath);  
+
+
+Test conditions:  
+After entering a new node, a new vertice and saving the graph  The data which was  entered in the txt files before running this unit must still be there.   
+After entering a new node,,a new vertice and saving the graph  The new node and vertice entered by the user must be appended to the original node and vertice files.  
