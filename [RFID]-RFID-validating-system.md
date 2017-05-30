@@ -106,12 +106,15 @@ As of now the encryption is very simple, for every character in the given string
 
 To decrypt u just revert the characters with the same amount u upped the ASCII values, then u get the same string u started with.
 
-`string Encryptie::Decrypt(string input, int keyCode){`
-    `string restr = input;`
+``` 
+string Encryptie::Decrypt(string input, int keyCode){
 
-    `for(unsigned int i =0; i <= input.length() -1; i ++){`
-        `restr[i] = restr[i]-keyCode ;`
+    string restr = input;
 
-    `}`
-    `return restr;`
-`}`
+    for(unsigned int i =0; i <= input.length() -1; i ++){
+        restr[i] = restr[i]-keyCode ;
+
+    }
+    return restr;
+}
+```
