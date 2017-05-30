@@ -98,8 +98,34 @@ The library that we have made is capable of a lot of things. But we've focussed 
 ## Card encryption
 In the final version of the card encryption we want to encrypt the data on the rfid card with RSA encryption this works by using a private and a public key structure only with both keys the data can be decrypted. 
 
-As of now the encryption is very simple, for every character in the given string(card data) the ASCII value of the character is upped by a given integer this makes the string unreadable for humans but not safe computers to decrypt.![](i.imgur.com/7o4uOIM.png)
+As of now the encryption is very simple, for every character in the given string(card data) the ASCII value of the character is upped by a given integer this makes the string unreadable for humans but not safe computers to decrypt.
+
+   /**
+     * \brief Can encrypt a string, with a give keycode.
+     * 
+     * \param[in,out] Input string that will be encrypted
+     * \param[in,out] keyCode that will be used the encrypt the string with a specific key
+     * \return string
+     */
+    string Encrypt(string input, int keyCode);
+    
+   /**
+     * \brief can encrypt a string if the enqryption key is given with the constuctor.
+     * 
+     * \param[in,out] Input string that will be encrypted with a give encryption key in constructor or later set with setEncryptionKey().
+     * \return string
+     */
+    string Encrypt(string input);
 
 
-To decrypt u just revert the characters with the same amount u upped the ASCII values, then u get the same string u started with.![](i.imgur.com/ezMsYj1.png)
+To decrypt u just revert the characters with the same amount u upped the ASCII values, then u get the same string u started with.
 
+string Encryptie::Decrypt(string input, int keyCode){
+    string restr = input;
+
+    for(unsigned int i =0; i <= input.length() -1; i ++){
+        restr[i] = restr[i]-keyCode ;
+
+    }
+    return restr;
+}
