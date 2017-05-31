@@ -34,6 +34,8 @@ This is a Rosbee platform controlled with a Raspberry Pi 3B. We have made it pos
 
 ![controller](http://i.imgur.com/8FOqEwJ.jpg)
 
+[![Error 404](https://img.youtube.com/vi/kP4N2xEJbsw/0.jpg)](https://www.youtube.com/watch?v=kP4N2xEJbsw)
+
 ### Code
 This is Python code that is used to control the motors. It's easy ones it works.
  
@@ -70,7 +72,6 @@ Where (( serial = serial.Serial("/dev/ttyAMA0", 38400, timeout=0.5) ))
         def stop(self):
             self.serialport.write(bytes([0xAA, 0x0A, 0x08, 0]))
             self.serialport.write(bytes([0xAA, 0x0A, 0x0D, 0]))
-
 
 
 ## Wikis
