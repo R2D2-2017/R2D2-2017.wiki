@@ -43,7 +43,7 @@ Note that pin d10 cannot be used in this module as a side effect of
 the current SPI implementation.
 
 *** Gas sensor
-*TODO*
+Connect the VCC of the gas sensor to 3.3v, GND to ground and AO to A0. The tested gas sensor is the MQ-5.
 
 *** Alarm LED
 Connect the LED with a 1KΩ resistor between pin d8 and ground.
