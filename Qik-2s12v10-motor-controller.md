@@ -33,3 +33,8 @@ The improvements over competing products include:
 |Available PWM frequencies:   	|19.7 kHz, 9.8 kHz, 2.5 kHz, 1.2 kHz, 310 Hz, 150 Hz   	|
 |Reverse voltage protection?:   	| Y  	|
 |Motor driver:   	|VNH2SP30 x2   	|
+
+
+
+
+More information on the subject can be found [here](https://www.pololu.com/docs/0J29/all)
