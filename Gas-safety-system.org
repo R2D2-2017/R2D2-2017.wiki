@@ -42,6 +42,8 @@ Connect the reader's Chip Select pin to pin d7 on the Arduino.
 Note that pin d10 cannot be used in this module as a side effect of
 the current SPI implementation.
 
+[[https://www.youtube.com/watch?v=GwoEGrKnfGg]]
+
 *** Gas sensor
 Connect the VCC of the gas sensor to 3.3v, GND to ground and AO to A0. The tested gas sensor is the MQ-5.
 
