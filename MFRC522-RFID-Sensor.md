@@ -121,10 +121,10 @@ void Mfrc522::clearRegisterBitMask(unsigned char address, unsigned char mask){
 ```
 
 ### Communication with the tag
-Communication with the tag is done by using the function that is presented further down this paragraph. This function can read and write data to the tag, however you can also just write to the tag without reading it. To write to the tag NULL can be passed as the receiveData parameter.
+Communication with the tag is done by using the function that is presented further down this paragraph. This function can read and write data to the tag, however you can also just write to the tag without reading it. To write to the tag nullptr can be passed as the receiveData parameter.
 For only sending data you can use the following code.
 ```c++
-communicateWithTag(command, sendData, lenOfSendData, NULL, 0)
+communicateWithTag(command, sendData, lenOfSendData, nullptr, 0)
 ```
 If one wishes to read and write to the tag:
 ```c++
@@ -184,7 +184,7 @@ bool Mfrc522::isTagPresent(){
     unsigned char data[1];
     data[0] = mifareReqIdle; // first element is the command to send to the tag. Here we request every tag that is in idle
     
-    unsigned char status = communicateWithTag(transceive, data, 1, NULL, 0); // NULL beacause we do not need ro read data from the tag.
+    unsigned char status = communicateWithTag(transceive, data, 1, nullptr, 0);
 
     if(status == statusOk){
         return 1;
