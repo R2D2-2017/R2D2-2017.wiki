@@ -42,7 +42,11 @@ Connect the reader's Chip Select pin to pin d7 on the Arduino.
 Note that pin d10 cannot be used in this module as a side effect of
 the current SPI implementation.
 
+Current circuit setup:
 [[http://imgur.com/a/mNQuX]]
+
+Video of alcohol test:
+
 *** Gas sensor
 Connect the VCC of the gas sensor to 3.3v, GND to ground and AO to A0. The tested gas sensor is the MQ-5.
 
@@ -52,6 +56,7 @@ todo:
 Run tests
 current state:
 Last commit on branch feat-gas-alarm compiles but has yet to be tested if it actually flashes and runs. But previous 2 bugs are related to faulty including & CMake, not code. Code ran before and should work fine.
+
 * Backlog item 1
 
 ** Implementation details
