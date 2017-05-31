@@ -27,14 +27,16 @@ A platform that can drive forward, backward and rotate.
 * [Magnets](https://www.amazon.co.uk/d/6en/Adhesive-Magnetic-Magnets-12-5mm-Sticky-FRIDGE-MAGNET/B00Q54JJNY/ref=sr_1_1/259-1037664-5141433?s=kitchen&ie=UTF8&qid=1494242174&sr=1-1)
 
 ## Current state
+### Video
+
+[![Error 404](https://img.youtube.com/vi/kP4N2xEJbsw/0.jpg)](https://www.youtube.com/watch?v=kP4N2xEJbsw)
+
 ### The platform
 This is a Rosbee platform controlled with a Raspberry Pi 3B. We have made it possible to communicate to the Rosbee's motor controller via a raspberry pi. Now we can have a multitasking processor that controles the platform, can revise and process sensor data. Later in this project we can power the Raspberry Pi with the battery from the Rosbee. So it can drive without any cables attached to it. This is a proof of concept hopefully we can use bigger, stronger and preciser motors in the future.  
  
 ![platform](http://i.imgur.com/nu8wSjK.jpg)
 
 ![controller](http://i.imgur.com/8FOqEwJ.jpg)
-
-[![Error 404](https://img.youtube.com/vi/kP4N2xEJbsw/0.jpg)](https://www.youtube.com/watch?v=kP4N2xEJbsw)
 
 ### Code
 This is Python code that is used to control the motors. It's easy ones it works.
