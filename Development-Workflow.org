@@ -118,3 +118,14 @@ Don't forget to use the correct branching standards detailed in [[https://github
     - Run =make= to build the project
     - Run the executable or run =make flash= to upload to the arduino
 ^1 if the build folder does not exist or it's empty run =python3 bmptk++.py generate= to generate all the necessary files
+
+* Opening a serial terminal
+
+We recommend using PuTTY as a serial terminal, ofcourse, any other serial terminal is fine if you know how to use it.
+These are the instructions for getting PuTTY up and running:
+
+- Download and install PuTTY from [[https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html][here]] 
+- Once PuTTY is opened, browse to the Serial tab in the Connection category
+- Select the serial line your arduino is on (by default this is COM3 under windows and ttyACM0 for linux)
+- Configure the Speed / baud rate to the correct speed when using the updated uart, this is 115200 if you're using the bitbanged version it is 19200
+- Click `Open` to open a serial line and you're good to go
