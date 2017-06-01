@@ -69,7 +69,7 @@ Once the installation has finished, we have a few more things to do. We need to 
 
 ### Adding a new user
 
-Due to the fact we dissabled remote root acesses to the database we will have to create a user to use in the c++ code. Do this by typing the following commands in the terminal window.
+Due to the fact we disabled remote root access to the database we will have to create a user to use in the c++ code. Do this by typing the following commands in the terminal window.
 
     mysql -u root -p
     CREATE USER 'R2D2'@'%' IDENTIFIED BY 'BB8';
@@ -127,7 +127,7 @@ string Encryptie::Decrypt(string input, int keyCode){
     return restr;
 }
 ```
-After the strings are encrypted they are not safe to print, a encrypted string can contain every ASCII characture that exists on the system.
+After the strings are encrypted they are not safe to print, a encrypted string can contain every ASCII character that exists on the system.
 
 ## Led controller
 
