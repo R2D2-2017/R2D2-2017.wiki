@@ -46,6 +46,7 @@
 18. [KY-024 Hall Sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/Keyes-KY-024-Hall-Sensor)
 19. [Carrier Platform](https://github.com/R2D2-2017/R2D2-2017/wiki/Carrier-Platform)
 20. [Qik 2s12v10 motor controller](https://github.com/R2D2-2017/R2D2-2017/wiki/Qik-2s12v10-motor-controller)
+21. [Hoverboard Motor](https://github.com/R2D2-2017/R2D2-2017/wiki/Hoverboard-DC-Motor)
 
 *Software*
 1. [Restfull API's in cpp](https://github.com/R2D2-2017/R2D2-2017/wiki/restfull-Api's-in-cpp)
