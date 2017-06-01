@@ -76,4 +76,5 @@ A library for this can be found  [here](https://github.com/addibble/SoftwareSeri
 - (http://hackaday.com/2016/06/10/reverse-engineering-hoverboard-motor-drive/)
 - [Example arduino sketch](https://github.com/addibble/HoverboardController/blob/master/controller/controller.ino)
 - [The SoftwareSerial9 Lib](https://github.com/addibble/SoftwareSerial9)
+- [Where to buy (1 day delivery in NL)](https://www.hoverboardvoordeel.nl/product/hoverboard-motor-wiel/)
 
