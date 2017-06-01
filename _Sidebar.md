@@ -13,6 +13,7 @@
 9. [Writing a backlog item](https://github.com/R2D2-2017/R2D2-2017/wiki/Writing-a-backlog-item)
 10. [Scrum Teams](https://github.com/R2D2-2017/R2D2-2017/wiki/Scrum-team)
 11. [GIT Statistics](http://www.arnokamphuis.nl/r2d2/statistics.html)
+12. [Wiki Statistics](http://www.arnokamphuis.nl/r2d2/wikistatistics.html)
 
 *Modules*
 1. [Autonomous Drone Ship](https://github.com/R2D2-2017/R2D2-2017/wiki/Autonomous-Drone-Ship)
