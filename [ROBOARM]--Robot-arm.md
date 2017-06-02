@@ -8,7 +8,8 @@
 4. [Requirements](#requirements)
 5. [Functionalities](#functionalities)
 6. [Required Hardware](#required-hardware)
-7. [backlog items](#backlog-items)
+7. [E2E tests](#e2e-tests)
+8. [backlog items](#backlog-items)
 
 ## Description
 A robotic arm that consists of 3d printed materials.
@@ -116,5 +117,52 @@ We are still working on limiting the motors so they don't spin into the arm it's
 - [3 Stepper motors](https://www.hobbyelectronica.nl/product/nema-17-stappen-motor-wt42byghw811/?gclid=CjwKEAjw3pTJBRChgZ3e7s_YhAkSJAASG9VrX_Rxfr1OJ5I6H160vzOV55bamqj2N2P8ucvUACA-thoCdRDw_wcB)
 - [MicroSD card](https://tweakers.net/pricewatch/450789/samsung-evo-plus-32gb-microsdhc-card-+-sd-adapter.html)
 - 3D printed parts based on the [ustepper](https://www.thingiverse.com/thing:1774473)
+
+## E2E tests 
+
+### AXIS-test
+      //TODO parser requires this hwlib fix - https://github.com/wovo/hwlib/pull/6
+    hwlib::string<12> commandList[23] = {
+            // Z axis test
+            "Z 90",
+            "WAIT_S 2",
+            "Z -90",
+            "WAIT_S 2",
+            "Z 180",
+            "WAIT_S 2",
+            "Z -180",
+            "WAIT_S 2",
+            
+            //Y axis test
+            "Y 90",
+            "WAIT_S 2",
+            "Y -90",
+            "WAIT_S 2",
+            "Y 180",
+            "WAIT_S 2",
+            "Y -180",
+            "WAIT_S 2",
+
+            //X axis test
+            "X 90",
+            "WAIT_S 2",
+            "X -90",
+            "WAIT_S 2",
+            "X 180",
+            "WAIT_S 2",
+            "X -240"
+    };
+1. On boot of the machine we expect the robotic arm to reset it's start y position based on the micro switch.
+
+2. After 2 seconds the sequence will start and Z axis will turn 90 degrees and back with 2 seconds of wait time in between
+3. after 2 seconds the Z Axis will turn 180 degrees and back with 2 seconds wait time in between
+4. after 2 seconds the Y axis will turn 90 degrees and back with 2 seconds wait time in between
+5. after 2 seconds the Y axis will turn 180 degrees and back with 2 seconds wait time in between
+6. after 2 seconds the X axis will turn 90 degrees and back with 2 seconds wait time in between
+7. after 2 seconds the X axis will turn 180 degrees and back with 2 seconds wait time in between
+8. after the sequence has been completed it will return it's Y position back to where it started 
+
+*[Test sequence result](https://www.youtube.com/watch?v=pghwUvsY8FM&feature=youtu.be)*
+
 ## Backlog-items
 - [ROBOARM-01](https://trello.com/c/xN5thA7W)
