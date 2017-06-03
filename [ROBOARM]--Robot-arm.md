@@ -22,13 +22,20 @@ The motor controller interface has been made and can be used to control 3 differ
 The robot is almost ready to be assembled we're waiting on some ball bearings to make the design complete.
 Command parser for the robot arm is still under construction but almost ready to be implemented with the arm controller
 
+**Update 3-6-2017**
+Below one may a slightly smaller list with things that are still being worked on:  
+- Intergration of the parser in the roboarm-controller branch. 
+- Intergration of microswitch code in the roboarm-controller branch.
+- Code writing for smoothing of the steps taken buy the stepper motor.
+
 **Update 2-6-2017**
-The robot is now fully assembled with the actual bearings in place. Because the 3d-printer was just standing there we've printed and assembled the gripper aswell. The microswitches have be added at the back of the gears. The code for the microswitches has been added. All of the h-bridges are added and connected to the stepper motors. Below is a list of things still in progress:
+The robot is now fully assembled with the actual bearings in place. In the meantime, the 3d-printer was just standing there , missing our gentle touch, so we've printed and assembled the gripper. The microswitches have been added at the back of the gears. Some code has been written for the little buggers. All of the h-bridges are added and connected to the stepper motors. Below is a list of things still in progress:
 
 - Intergration of the parser in the roboarm-controller branch. 
 - Implementation of KY-010 + funtion to find start-position using the KY-010 and microswitches. 
 - Intergration of microswitch code in the roboarm-controller branch.
-- Code writing for smoothing of the steps taken buy the stepper motor. 
+- Code writing for smoothing of the steps taken buy the stepper motor.
+
 
 **Update 29-5-2017**
 The robot is now fully assembled and ready to go. And with that we mean that it is temporarily fixed. During the construction of the robot we encountered several issues. Some of which we solved. Most of the issues stem from a simple - though fairly painful - lack of quality raw materials. The following is list of the things that went wrong and the fixes that we made to the design to make it just that much better:
@@ -48,6 +55,10 @@ We are still working on limiting the motors so they don't spin into the arm it's
 ![Wiring](http://i.imgur.com/x0CKy42.png)
 ![MicroSwitches](http://i.imgur.com/aDbvs34.png)
 ![Current robotic arm](http://i.imgur.com/b5iVYaZ.png)
+
+
+
+
 
 ## Current Usage example
     #include <sam3x8e.h>
