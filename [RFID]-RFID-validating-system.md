@@ -72,8 +72,8 @@ Once the installation has finished, we have a few more things to do. We need to 
 Due to the fact we disabled remote root access to the database we will have to create a user to use in the c++ code. Do this by typing the following commands in the terminal window.
 
     mysql -u root -p
-    CREATE USER 'R2D2'@'%' IDENTIFIED BY 'BB8';
-    GRANT ALL PRIVILEGES ON *.* To 'R2D2'@'%';
+    CREATE USER 'username'@'%' IDENTIFIED BY 'password';
+    GRANT ALL PRIVILEGES ON *.* To 'username'@'%';
     FLUSH PRIVILEGES;
     EXIT
 
@@ -88,6 +88,20 @@ After setting up mysql and phpmyadmin, you should add the table for this project
 If any changes are made to the table, you should export it. Especially at the end of a sprint. This should be done because someone else can set up their database using these instructions and have the newest version of the table. The process is very similar to importing a table. First select the database, then hit export. Just leave the settings as they are and hit **start**. Make sure that the RFID table is selected for exporting before you hit start though. Upload the "R2D2.sql" file you downloaded to GitHub and then you are done.
 
 ### Code
+
+For the code to work you will need a configuration file in the build folder of the cmake project called "database-config.txt". The following lines should be in this file.
+
+    IP: <the ip of the mysql database>
+    USERNAME: <the username of the newly created user>
+    PASSWORD: <the password of the newly created user>
+
+The username for this file has been created during setup in the "Adding a new user" chapter. The ip can be found by opening a terminal window on the device running mysql-server and typing `ifconfig`. Look for your interface and find something called `inet addr:`. The set of numbers after that should be the ip address. Put all that information in the file so it looks like.
+
+    IP: 199.145.2.45
+    USERNAME: username
+    PASSWORD: password
+
+There should be no spaces in the ip, username and password.
 
 So far the code can connect to the database and ask for data from the database. This data can be displayed as a string. Another thing it can do is insert data into the database. The class created to do this has error checking for every function that needs it, but also allows the user to change the programs behaviour accordingly when a error has occurred. This has been done so the user has full control over what the next steps for the program are when an error occurs.
 
