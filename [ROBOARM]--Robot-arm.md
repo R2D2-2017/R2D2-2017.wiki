@@ -61,56 +61,92 @@ We are still working on limiting the motors so they don't spin into the arm it's
 
 
 ## Current Usage example
-    #include <sam3x8e.h>
-    #include "wrap-hwlib.hh"
-    #include "stepper.hh"
+    #include "ky101.hh"
+    #include "parser.hh"
     #include "robot-arm.hh"
+    #include "stepper.hh"
+    #include "wrap-hwlib.hh"
+    #include <sam3x8e.h>
 
     int main() {
-        WDT->WDT_MR = WDT_MR_WDDIS;
+      WDT->WDT_MR = WDT_MR_WDDIS;
 
-        auto xAxisStep = hwlib::target::pin_out(hwlib::target::pins::d2);
-        auto xAxisDir = hwlib::target::pin_out(hwlib::target::pins::d3);
-        
-        auto yAxisStep = hwlib::target::pin_out(hwlib::target::pins::d4);
-        auto yAxisDir = hwlib::target::pin_out(hwlib::target::pins::d5);
-        
-        auto zAxisStep = hwlib::target::pin_out(hwlib::target::pins::d6);
-        auto zAxisDir = hwlib::target::pin_out(hwlib::target::pins::d7);
-        
-        Stepper xAxis(xAxisDir, xAxisStep);
-        Stepper yAxis(yAxisDir, yAxisStep);
-        Stepper zAxis(zAxisDir, zAxisStep);
-        RobotArmController r(xAxis, yAxis, zAxis);
+      auto ky101Pin = hwlib::target::pin_in(hwlib::target::pins::d7);
 
-        while(true) {
-            //Rotate the X axis 90 degrees clockwise
-            hwlib::wait_ms(500);
-            r.rotateAxis(RobotAxis::X, 90, true);
+      auto stepX = hwlib::target::pin_out(hwlib::target::pins::d20);
+      auto dirX = hwlib::target::pin_out(hwlib::target::pins::d21);
 
-            //Rotate the X axis 90 degrees counter clockwise
-            hwlib::wait_ms(500);
-            r.rotateAxis(RobotAxis::X, 90, false);
-            
-            //Rotate the Y axis 90 degrees clockwise
-            hwlib::wait_ms(500);
-            r.rotateAxis(RobotAxis::Y, 90, true);
+      auto stepY = hwlib::target::pin_out(hwlib::target::pins::d5);
+      auto dirY = hwlib::target::pin_out(hwlib::target::pins::d4);
 
-            //Rotate the Z axis 90 degrees counter clockwise
-            hwlib::wait_ms(500);
-            r.rotateAxis(RobotAxis::Y, 90, false);
-            
-            
-            //Rotate the Z axis 90 degrees clockwise
-            hwlib::wait_ms(500);
-            r.rotateAxis(RobotAxis::Z, 90, true);
+      auto stepZ = hwlib::target::pin_out(hwlib::target::pins::d3);
+      auto dirZ = hwlib::target::pin_out(hwlib::target::pins::d2);
 
-            //Rotate the X axis 90 degrees counter clockwise
-            hwlib::wait_ms(500);
-            r.rotateAxis(RobotAxis::Z, 90, false);
+      auto xLimitSwitch = hwlib::target::pin_in(hwlib::target::pins::d31);
+      auto yLimitSwitch = hwlib::target::pin_in(hwlib::target::pins::d33);
+
+      Ky101 ky101(ky101Pin);
+
+      // TODO parser requires this hwlib fix - https://github.com/wovo/hwlib/pull/6
+      hwlib::string<12> commandList[24] = {
+          // Z axis test
+          "WAIT_S 2",
+          "Z 90",
+          "WAIT_S 2",
+          "Z -90",
+          "WAIT_S 2",
+          "Z 180",
+          "WAIT_S 2",
+          "Z -180",
+          "WAIT_S 2",
+          // Y axis test
+          "Y 90",
+          "WAIT_S 2",
+          "Y -90",
+          "WAIT_S 2",
+          "Y 180",
+          "WAIT_S 2",
+          "Y -180",
+          "WAIT_S 2",
+          // X axis test
+          "X 90",
+          "WAIT_S 2",
+          "X -90",
+          "WAIT_S 2",
+          "X 180",
+          "WAIT_S 2",
+          "X -240"
+      };
+
+      Stepper x(dirX, stepX);
+      Stepper y(dirY, stepY);
+      Stepper z(dirZ, stepZ);
+      RobotArmController r(x, y, z, xLimitSwitch, yLimitSwitch, ky101);
+
+      hwlib::cout << "START SEQUENCE"
+                  << "\n";
+      r.startup();
+      hwlib::cout << "Position has been reset"
+                  << "\n";
+      for (auto command : commandList) {
+        Status result = parseCommand(command, r);
+        switch (result) {
+        case Status::SyntaxError:
+          hwlib::cout << "Syntax error"
+                      << "\n";
+          break;
+        case Status::Succesful:
+          break;
+        case Status::Limit:
+          break;
         }
-        return 0;
+      }
+      hwlib::cout << "END SEQUENCE"
+                  << "\n";
+      r.startup();
+      return 0;
     }
+
 
 ## Requirements
 - Should be able to turn, go up and down on the first joint (see photo) and the same on the second joint
