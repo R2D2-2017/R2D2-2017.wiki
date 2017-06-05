@@ -31,7 +31,6 @@ All line endings must be unix line endings
 
 If the file is a source file it should first include the header file, then libraries between angle brackets, then own-written code between apostrophes.
 
- ** everything below this is a draft **
 
 ** Documentation convention
 All code related documentation should be generated using doxygen.
