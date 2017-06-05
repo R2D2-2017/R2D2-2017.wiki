@@ -5,7 +5,7 @@ Since testing of the hoverboard showed that it's pushing capacity far exceeded t
 (Engineer Nicky piloted it and succesfully pushed a Citroën C4 in first gear, for 30 meters with a speed of 8km/hr)
 We knew that these engines would suffice for the Carrier module.
 
-After opening up the Hoverboard we (David J and Nicky), found that instead of a Motor and wheel configuration with or without gearbox, the hoverboard used a motor integrated in the wheel, this was an extremely welcome result as the alternative would require making/designing specialised gearbox assemblies and axles/wheel mounts.
+After opening up the Hoverboard we found that instead of a Motor and wheel configuration with or without gearbox, the hoverboard used a motor integrated in the wheel, this was an extremely welcome result as the alternative would require making/designing specialised gearbox assemblies and axles/wheel mounts.
 Whereas these engines can be easily mounted to the frame and wired up to existing hardware.
 
 ![The motorwheel](https://www.hoverboardvoordeel.nl/wp-content/uploads/2017/05/Motorwiel.jpg)
