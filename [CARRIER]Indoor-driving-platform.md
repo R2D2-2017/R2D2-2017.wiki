@@ -79,7 +79,7 @@ Where (( serial = serial.Serial("/dev/ttyAMA0", 38400, timeout=0.5) ))
 ## Wikis
 - [12v DC Motor](https://github.com/R2D2-2017/R2D2-2017/wiki/ET-SGM51-B-Gear--Motor)
 - [Motor Driver/Encoder](https://github.com/R2D2-2017/R2D2-2017/wiki/%5Bmdd10a%5D-10A-5-25V-Dual-Channel-DC-Motor-Driver)
-- [Hall Sensors](https://github.com/R2D2-2017/R2D2-2017/wiki/KY-003-Hall-sensor)
+- [Hall Sensors](https://github.com/R2D2-2017/R2D2-2017/wiki/Keyes-KY-024-Hall-Sensor)
 - [Swivel Wheel](https://github.com/R2D2-2017/R2D2-2017/wiki/Swivel-wheel)
 
 
