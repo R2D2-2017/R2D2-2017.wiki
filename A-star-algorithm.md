@@ -1,4 +1,4 @@
-__ WIP __
+__WIP__
 # A* (A star) algorithm
 
 ## What is A*
