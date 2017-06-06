@@ -124,7 +124,7 @@ List of e2e tests needed to complete the GAS safety system.
 
 * Backlog Item 2
 ** Implementation details
-Expands upon the module, adding the mq4 and mq7 gass sensor, and implements data processing to a filesystem on the SD-card. The filesystem will contain a configuration file where settings as threshold, sample rate and log size can be defined. 
+Expands upon the module, adding the mq4 and mq7 gass sensor, and implements data processing to a filesystem on the SD-card. The filesystem will contain a configuration file where settings as threshold, sample rate and log size can be defined. In addition to the LED, the alarm is expanded upon using a speaker to produce sound.
 
 ** Tests
 
@@ -134,3 +134,9 @@ Expands upon the module, adding the mq4 and mq7 gass sensor, and implements data
 - Changes in the config file thresholds should change the behaviour of the alarm.
 - Changes in the config file sample rate should be notable with the timestamps in the logfile.
 - Changes in the config file log size should be notable in the amount of lines in the logfile.
+- Test: Spray butane on MQ-5 gas sensor from an a distance of 5 cm.
+  Expectation: Speaker on pin x turns on within 5 seconds.
+- Test: After 5 seconds of spraying butane on MQ-5 gas sensor from an a distance of 5 cm.
+  Expectation: Speaker on pin x turns off within 30 seconds.
+- Test: Hold the MQ-5 in a room where butane is considered to be not present.
+  Expectation: Speaker on pin x does not turn on.
