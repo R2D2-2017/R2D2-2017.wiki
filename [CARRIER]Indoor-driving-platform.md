@@ -33,6 +33,9 @@ A platform that can drive forward, backward and rotate.
 
 ### The platform
 This is a Rosbee platform controlled with a Raspberry Pi 3B. We have made it possible to communicate to the Rosbee's motor controller via a raspberry pi. Now we can have a multitasking processor that controles the platform, can revise and process sensor data. Later in this project we can power the Raspberry Pi with the battery from the Rosbee. So it can drive without any cables attached to it. This is a proof of concept hopefully we can use bigger, stronger and preciser motors in the future.  
+
+### Available hardware
+The platform, current motors and sonar sensor can be found in the epsilon cabiten in the TI-lab.
  
 ![platform](http://i.imgur.com/nu8wSjK.jpg)
 
