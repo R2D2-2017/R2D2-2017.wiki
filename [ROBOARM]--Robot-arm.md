@@ -22,6 +22,11 @@ The motor controller interface has been made and can be used to control 3 differ
 The robot is almost ready to be assembled we're waiting on some ball bearings to make the design complete.
 Command parser for the robot arm is still under construction but almost ready to be implemented with the arm controller
 
+** The current state at 6-6-2017 ** 
+
+The end of the sprint marks the end of an era. An era of frustration 
+
+
 **Update 3-6-2017**
 Below one may a slightly smaller list with things that are still being worked on:  
 - Intergration of the parser in the roboarm-controller branch. 
