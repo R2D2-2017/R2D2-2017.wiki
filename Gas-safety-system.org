@@ -82,11 +82,10 @@ List of e2e tests needed to complete the GAS safety system.
 
 - Changes with the MQ-5 should be notable when releaseing butane next to the sensor.
 - The written data on the SD card is the same as the debug output sent through the serial port.
-- Test: Spray butane on MQ-5 gas sensor from an a distance of 5 cm.
+- Test: Hold alcohol close to the Sensor
   Expectation: LED on pin 13 goes on within 5 seconds.
 - Test: After 5 seconds of spraying butane on MQ-5 gas sensor from an a distance of 5 cm.
   Expectation: LED on pin 13 goes off within 30 seconds.
-- Test: Hold the MQ-5 in a room where butane is considered to be not present.
   Expectation: The LED does not turn on.
 
 ** Monkeytest
