@@ -149,6 +149,10 @@ The encryption key should be saved in a file named "encryption-config.txt". This
 
 The key can be a random number of integer type.
 
+## ConfigFileParse
+
+We got a comment from the leads about not putting passwords in code. This is what this class is for. Config files can be created. This class reads them and the files with the passwords are never uploaded. The format of the configuration files has been mentioned in other parts of the wiki. Errors should be caught by the user using const std::exception &. The class handles file opening and closing when the used file is changed.
+
 ## Led controller
 
 the main goal of this feature is to give a signal when a RFID card is presented to the card reader. This signal is in the form of al led that turns on/off. During development the decision was made to have the time of the led be variable. This makes it easier to use the led in different places on different timers. For the same reason the pin number for the led was made variable to have easy use for multiple led’s.  
