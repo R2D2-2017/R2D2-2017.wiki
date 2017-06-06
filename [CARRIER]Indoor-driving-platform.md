@@ -39,7 +39,7 @@ This is a Rosbee platform controlled with a Raspberry Pi 3B. We have made it pos
 ![controller](http://i.imgur.com/8FOqEwJ.jpg)
 
 ### Code
-This is Python code that is used to control the motors. It's easy ones it works.
+This is Python code that is used to control the motors.
  
 Where (( serial = serial.Serial("/dev/ttyAMA0", 38400, timeout=0.5) ))
     
@@ -75,6 +75,11 @@ Where (( serial = serial.Serial("/dev/ttyAMA0", 38400, timeout=0.5) ))
             self.serialport.write(bytes([0xAA, 0x0A, 0x08, 0]))
             self.serialport.write(bytes([0xAA, 0x0A, 0x0D, 0]))
 
+## Usage guide
+
+## Classes
+
+## Software Decisions
 
 ## Wikis
 - [12v DC Motor](https://github.com/R2D2-2017/R2D2-2017/wiki/ET-SGM51-B-Gear--Motor)
