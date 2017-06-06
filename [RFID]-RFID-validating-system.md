@@ -101,7 +101,7 @@ The username for this file has been created during setup in the "Adding a new us
     USERNAME: username
     PASSWORD: password
 
-There should be no spaces in the ip, username and password.
+There should be no spaces in the ip, username and password. The file should not be uploaded to GitHub.
 
 So far the code can connect to the database and ask for data from the database. This data can be displayed as a string. Another thing it can do is insert data into the database. The class created to do this has error checking for every function that needs it, but also allows the user to change the programs behaviour accordingly when a error has occurred. This has been done so the user has full control over what the next steps for the program are when an error occurs.
 
@@ -142,6 +142,12 @@ string Encryptie::Decrypt(string input, int keyCode){
 }
 ```
 After the strings are encrypted they are not safe to print, a encrypted string can contain every ASCII character that exists on the system.
+
+The encryption key should be saved in a file named "encryption-config.txt". This file should be placed inside the build folder and should not be uploaded to git. The text inside the file should be.
+
+    KEY: 3214
+
+The key can be a random number of integer type.
 
 ## Led controller
 
