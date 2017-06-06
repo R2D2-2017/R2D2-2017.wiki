@@ -163,3 +163,81 @@ g.dumpGraphToDisk(nodeFilePath,verticeFilePath);
 Test conditions:  
 After entering a new node, a new vertice and saving the graph  The data which was  entered in the txt files before running this unit must still be there.   
 After entering a new node,,a new vertice and saving the graph  The new node and vertice entered by the user must be appended to the original node and vertice files.  
+
+# E2E Test usability and availability
+
+E2E test navsys-01
+Before  running the  test make sure the database contains the following graph:  
+This is done by pasting the following nodes and vertices's in their corresponding  files. 
+(make sure to not end the files with a newline)  
+
+
+Nodes:  
+
+(A)[0,1]  
+(B)[1,2]  
+(C)[4,0]  
+(D)[0,2]  
+(E)[5,5]  
+(F)[1,4]  
+(G)[3,4]  
+(H)[2,3]  
+(I)[5,3]  
+(J)[7,3]  
+(K)[6,4]  
+(L)[6,2]   
+(S)[1,0]  
+(M)[3,5]  
+
+Vertices's:  
+
+(A)-(B)[3]  
+(A)-(D)[4]  
+(A)-(S)[7]  
+(B)-(A)[3]  
+(B)-(D)[4]  
+(B)-(H)[1]  
+(B)-(I)[4]  
+(B)-(S)[2]  
+(C)-(L)[2]  
+(C)-(S)[3]  
+(D)-(A)[4]  
+(D)-(B)[4]  
+(D)-(F)[5]  
+(E)-(G)[2]  
+(E)-(K)[5]  
+(F)-(D)[5]  
+(F)-(H)[3]  
+(G)-(E)[2]  
+(G)-(H)[2]  
+(H)-(B)[1]  
+(H)-(F)[3]  
+(H)-(G)[2]  
+
+Steps to Take
+
+load database of graph on the server.  
+Run server.  
+Run clients. 
+Request  graph from  the server.  
+Display requested graph on touchscreen of connected clients.  
+select  two nodes from the graph and send them to the server.  
+choose A and G.  
+let the server calculate the shortest path between these nodes.  
+send the path to the client connected.  
+display the received path from the server on the touchscreen of the client.  
+this should be A --> B --> H --> G.  
+disconnect the client.  
+shutdown the server.  
+
+
+
+
+Expected outcome:
+
+-client can connect to server.  
+-The  graph in the database on the server are displayed on the touchscreen of the client on the Raspberry pi.  
+-nodes can be selected from the client.  
+-shortest path between selected nodes has been calculated on server.  
+-calculated shortest path is displayed on clients.  
+-the expected outcome of the path between A to G is equal to A --> B --> H --> G.  
