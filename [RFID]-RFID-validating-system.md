@@ -1,11 +1,11 @@
 ## Current state
 
-The current state of the development of this module.
-- The RFID card can be detected.
-- The Database connection can be established.
-- Led blinks for 5 sec when RFID card detected.
-- Basic encryption.   
-- Database can send a echo.  
+The current state of the development of this module:
+- The RFID card can be detected
+- The Database connection can be established
+- Led blinks for 5 sec when RFID card detected
+- Basic encryption
+- Database can send a echo 
 
 _Last updated on 5/30/2017_
 
@@ -152,3 +152,8 @@ The key can be a random number of integer type.
 ## Led controller
 
 the main goal of this feature is to give a signal when a RFID card is presented to the card reader. This signal is in the form of al led that turns on/off. During development the decision was made to have the time of the led be variable. This makes it easier to use the led in different places on different timers. For the same reason the pin number for the led was made variable to have easy use for multiple led’s.  
+
+
+## Keypad
+
+The Keypad is used on this module as an extra security messure. Normaly with a RFID reader it's that when a card is presented to the reader, and the card is correct, acces is granted. But in situations where more security is requested we included a keypad. The key on the RFID card and the same key in the database are encrypted with RSA. So on the keypad a shared devider has to be pressed for decrypting and validating.
