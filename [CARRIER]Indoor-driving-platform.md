@@ -75,11 +75,11 @@ Where (( serial = serial.Serial("/dev/ttyAMA0", 38400, timeout=0.5) ))
             self.serialport.write(bytes([0xAA, 0x0A, 0x08, 0]))
             self.serialport.write(bytes([0xAA, 0x0A, 0x0D, 0]))
 
-## Usage guide
+### Usage guide
 
-## Classes
+### Classes
 
-## Software Decisions
+### Software Decisions
 
 ## Wikis
 - [12v DC Motor](https://github.com/R2D2-2017/R2D2-2017/wiki/ET-SGM51-B-Gear--Motor)
