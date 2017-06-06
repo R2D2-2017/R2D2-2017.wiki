@@ -20,7 +20,10 @@ The API implementation is in progress, it has been decided the SFML network libr
 
 The implementation of drawing the graph is in progress. 
 
-The Raspberry Pi is set up and running with the PIXEL desktop environment. SFML works and modules can be built. It is possible to connect to the Pi over SSH with an ethernet cable using IP address 192.168.42.1. The touch screen has not yet been delivered.
+The Raspberry Pi is set up and running with the PIXEL desktop environment. SFML works and modules can be built. It is possible to connect to the Pi over SSH with an ethernet cable using IP address 192.168.42.1. The touch screen has been delivered and functions. A case has been 3D-printed to hold the screen.
+
+When booted, the program requests an input. You can either request nodes, request vertices and request path.
+Request nodes and request vertices print respectively print the nodes or vertices, while request path requires further input in the start and goal node. Once the input has been received, the server returns the path from the start node to the goal node.
 
 ## Requirements
 - Maximum route calculation time: 2s
