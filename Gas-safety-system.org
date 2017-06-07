@@ -109,7 +109,7 @@ List of e2e tests needed to complete the GAS safety system.
 - Run the executable or run make flash to upload to the Arduino Due
 - Reset the Arduino Due with the button marked reset
 - Open an instance of putty or minicom to setup a serial connection
-  with baudrate 19200 on /dev/ttyACM0(Linux) or COM(of the arduino)(Windows).
+  with baudrate 19200 on /dev/ttyACM0 (Linux) or COM (Windows).
   in minicom run the command ~minicom -D /dev/ttyACM* -b19200~
 - Turn the potentiometer to simulate changes in measured value
 - Wait till the program is done.
