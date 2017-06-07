@@ -6,8 +6,8 @@ The Definition of Done (DoD) for this project is:
 * Code reviewed by lead on guidelines.
 * Tests (e2e) have been specified and written. All (e2e-)tests should have been approved by the leads.
 * All tests have passed.
-* Git intergration (merge from develop to feature).
-* Test Git intergration.
+* Git integration (merge from develop to feature).
+* Test Git integration.
 * WIKI updated (documentation including design decisions and research results).
 * WIKI reviewed by an engineer not involved in the development work.
 * Pull request submitted.
