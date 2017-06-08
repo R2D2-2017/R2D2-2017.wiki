@@ -15,7 +15,7 @@ A robotic arm that consists of 3d printed materials.
 The design is based on the [ustepper](https://www.thingiverse.com/thing:1774473).
 The robot arm uses 3 servo motors to rotate on the x,y,z axis.
 It will be controlled via commands send to a parser via wireless communication.
-The robot will have a modulair socket at the end of it's arm, this can be used for multiple purposes such as different grippers or hands or cameras and scanners.
+The robot will have a modulair socket at the end of it's arm, this can be used for multiple purposes such as different grippers.
 
 
 ## Required hardware
