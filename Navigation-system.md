@@ -1,7 +1,7 @@
 **WIP**
 
 # *Navigation System*
----
+
 
 ## Description
 System that has a database containing locations. Using a touchscreen device it allows a user to select destinations that they want to visit.
@@ -70,9 +70,8 @@ Future plans that we have for this module:
 - [NAVSYS-01](https://trello.com/c/SAQKFB9a)
 - [NAVSYS-02](https://trello.com/c/Txmw31te)
 
------------------------------------
 
-#### The process of creating a graph
+### The process of creating a graph
 
 The factory creates nodes found in the node file by executing the runNodeFactory() function and addes them to a vector of nodes.
 After this process is finished the factory  runs through the vertice file.
@@ -83,39 +82,33 @@ The two functions described above return respectivly a vector of nodes and a vec
 The nodes and vertice vectors of the graph are set with the output of these function. After this process the empty graph passed too the function is filled with nodes and vertices.
 
 
-## Design choices graph-factory
+### Design choices graph-factory
 
 The graph factory takes care of creating the graph. This class contains the following public functions:
-
-
 -Param[in]nodeFilePath path to node file,  
 -Param[in]verticeFilePath path to vertice file,  
 -Param[in]graph reference to the graph to be filled by the factory,  
 -Param [out] graph g reference to the filled graph,  
-void createGraph(std::string nodeFilePath,std::string verticeFilePath,Graph & graph);
+- void createGraph(std::string nodeFilePath,std::string verticeFilePath,Graph & graph);
 
 And the following private functions:
+- Param[in]nodeFilePath path to node file  
+- std::vector<Node>  RunNodeFactory(std::string nodeFilePath);  
+ - This function takes care of initializing the nodes of a graph at runtime by filling them with data read from the specified node file.
+- Param[in]verticeFilePath path to vertice file,  
+- Param[in]nodes list of node,  
+- std::vector<Vertice> RunVerticeFactory(std::string verticeFilePath, std::vector<Node> nodes);  
+ - This function takes care of initializing the vertices of a graph at runtime by filling them with data read from the specified vertice file.
 
-Param[in]nodeFilePath path to node file  
-std::vector<Node>  RunNodeFactory(std::string nodeFilePath);  
-
-This function takes care of initializing the nodes of a graph at runtime by filling them with data read from the specified node file.
 
 
-Param[in]verticeFilePath path to vertice file,  
-Param[in]nodes list of node,  
-std::vector<Vertice> RunVerticeFactory(std::string verticeFilePath, 		
-						     std::vector<Node> nodes);  
-
-This function takes care of initializing the vertices of a graph at runtime by filling them with data read from the specified vertice file.
-
-#### Raspberry pi
+### Raspberry pi
 
 In this module the Raspberry Pi is set-up with the PIXEL desktop environment. In the environment SFML is installed and modules can be build. 
 The Rpi can be connected over SSH with an ethernet cable using the IP-adress of the Rpi.
 
 
-#### Storage format
+### Storage format
 
 There are two files. One for nodes and one for vertices.
 
@@ -125,13 +118,13 @@ The format for storing a vertice is (name)-(name)[weight]
 If the entries are entered manual (this means not by the dumpGraphToDisk() function) make sure not to end the files with a newline.
 
 
-#### The process of storing a graph
+### The process of storing a graph
 
 The function dumpGraphToDisk(nodeFilePath, verticeFilePath) in the graph-class can be used to save the graph to the specified files 
 This function will iterate over all the nodes and vertices contained in the vectors of the graph. For each element a formatted string will be made containing the necessary data to rebuild the graph on next start up. Depending on the type of  data(node or vertice) the data  will be written to the nodes or the vertices file.
 
 
-## Design choices graph-input
+### Design choices graph-input
 
 The graph input takes care of handling user input to  the graph.
 This class contains the following public functions:
@@ -146,12 +139,12 @@ void getVerticeEntryFromScreen(Graph & graph);
   
 This functions handles vertice input from the terminal.
 
-#### The process of adding a node or vertice entry
+### The process of adding a node or vertice entry
 
 The user is asked to enter specific data into the terminal.
 This data is then used the create the corresponding node or vertice which is then added to the graph passed to the function.
 
-## Unit test 1 adding and saving nodes and vertices
+### Unit test 1 adding and saving nodes and vertices
 
 Add the following nodes to the node file.  
 (Make sure to not end the file with a newline)  
@@ -175,14 +168,12 @@ Vertices:
 (D)-(A)[1]  
 
 include:  
+- #include <iostream>  
+- #include "graph.hh"  
+- #include "graph-factory.hh  
+- #include "graph-input.hh"  
 
-#include <iostream>  
-#include "graph.hh"  
-#include "graph-factory.hh  
-#include "graph-input.hh"  
-
-execute this code  
-
+execute the following code:  
 GraphInput input = GraphInput();  
 GraphFactory factory = GraphFactory();  
 Graph g = Graph();  
@@ -196,71 +187,68 @@ Test conditions:
 After entering a new node, a new vertice and saving the graph  The data which was  entered in the txt files before running this unit must still be there.   
 After entering a new node,,a new vertice and saving the graph  The new node and vertice entered by the user must be appended to the original node and vertice files.  
 
-# E2E Test usability and availability
+### E2E Test usability and availability
 
 E2E test navsys-01
 Before  running the  test make sure the database contains the following graph:  
 This is done by pasting the following nodes and vertices's in their corresponding  files. 
 (make sure to not end the files with a newline)  
 
-
 Nodes:  
+- (A)[0,1]  
+- (B)[1,2]  
+- (C)[4,0]  
+- (D)[0,2]  
+- (E)[5,5]  
+- (F)[1,4]  
+- (G)[3,4]  
+- (H)[2,3]  
+- (I)[5,3]  
+- (J)[7,3]  
+- (K)[6,4]  
+- (L)[6,2]   
+- (S)[1,0]  
+- (M)[3,5]  
 
-(A)[0,1]  
-(B)[1,2]  
-(C)[4,0]  
-(D)[0,2]  
-(E)[5,5]  
-(F)[1,4]  
-(G)[3,4]  
-(H)[2,3]  
-(I)[5,3]  
-(J)[7,3]  
-(K)[6,4]  
-(L)[6,2]   
-(S)[1,0]  
-(M)[3,5]  
+Vertices:  
+- (A)-(B)[3]  
+- (A)-(D)[4]  
+- (A)-(S)[7]  
+- (B)-(A)[3]  
+- (B)-(D)[4]  
+- (B)-(H)[1]  
+- (B)-(I)[4]  
+- (B)-(S)[2]  
+- (C)-(L)[2]  
+- (C)-(S)[3]  
+- (D)-(A)[4]  
+- (D)-(B)[4]  
+- (D)-(F)[5]  
+- (E)-(G)[2]  
+- (E)-(K)[5]  
+- (F)-(D)[5]  
+- (F)-(H)[3]  
+- (G)-(E)[2]  
+- (G)-(H)[2]  
+- (H)-(B)[1]  
+- (H)-(F)[3]  
+- (H)-(G)[2]  
 
-Vertices's:  
 
-(A)-(B)[3]  
-(A)-(D)[4]  
-(A)-(S)[7]  
-(B)-(A)[3]  
-(B)-(D)[4]  
-(B)-(H)[1]  
-(B)-(I)[4]  
-(B)-(S)[2]  
-(C)-(L)[2]  
-(C)-(S)[3]  
-(D)-(A)[4]  
-(D)-(B)[4]  
-(D)-(F)[5]  
-(E)-(G)[2]  
-(E)-(K)[5]  
-(F)-(D)[5]  
-(F)-(H)[3]  
-(G)-(E)[2]  
-(G)-(H)[2]  
-(H)-(B)[1]  
-(H)-(F)[3]  
-(H)-(G)[2]  
-
-Steps to Take
-
-load database of graph on the server.  
-Run server.  
-Run clients. 
-Request  graph from  the server.  
-Display requested graph on touchscreen of connected clients.  
-select  two nodes from the graph and send them to the server.  
-choose A and G.  
-let the server calculate the shortest path between these nodes.  
-send the path to the client connected.  
-display the received path from the server on the touchscreen of the client.  
-this should be A --> B --> H --> G.  
-disconnect the client.  
-shutdown the server.  
+Steps That have to be taken (in order):
+1. Load database of graph on the server.  
+2. Run server.  
+3. Run clients. 
+4. Request  graph from  the server.  
+5. Display requested graph on touchscreen of connected clients.  
+6. Select  two nodes from the graph and send them to the server.  
+7. Choose A and G.  
+8. Let the server calculate the shortest path between these nodes.  
+9. Send the path to the client connected.  
+10. Display the received path from the server on the touchscreen of the client.  
+11. This should be A --> B --> H --> G.  
+12. Disconnect the client.  
+13. Shutdown the server.  
 
 
 
