@@ -254,10 +254,9 @@ Steps That have to be taken (in order):
 
 
 Expected outcome:
-
--client can connect to server.  
--The  graph in the database on the server are displayed on the touchscreen of the client on the Raspberry pi.  
--nodes can be selected from the client.  
--shortest path between selected nodes has been calculated on server.  
--calculated shortest path is displayed on clients.  
--the expected outcome of the path between A to G is equal to A --> B --> H --> G.  
+- Client can connect to server.  
+- The graph in the database on the server are displayed on the touchscreen of the client on the Raspberry pi.  
+- Nodes can be selected from the client.  
+- Shortest path between selected nodes has been calculated on server.  
+- Calculated shortest path is displayed on clients.  
+- The expected outcome of the path between A to G is equal to A --> B --> H --> G.  
