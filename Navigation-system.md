@@ -34,7 +34,6 @@ The following items are in progress:
  - Implementation of drawing the graph
 
 _Last updated on 08/06/2017_
----
 
 
 ## Future plans
@@ -42,7 +41,6 @@ _Last updated on 08/06/2017_
 Future plans that we have for this module:
 - Enlarge range of API commands
 - Change general message to something like (https://developers.google.com/protocol-buffers/docs/cpptutorial)
----
 
 
 ## Requirements
