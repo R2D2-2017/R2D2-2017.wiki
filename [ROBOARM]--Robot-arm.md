@@ -1,16 +1,14 @@
 # *Robot arm*
-> https://trello.com/c/IqMnRQfb/11-roboarm-robot-arm
----
+
+
 ## Table of contents
 1. [Description](#description)
-2. [Current State](#current-state)
-3. [Usage example](#current-usage-example)
-4. [Requirements](#requirements)
-5. [Functionalities](#functionalities)
-6. [Required Hardware](#required-hardware)
-7. [E2E tests](#e2e-tests)
-8. [backlog items](#backlog-items)
-9. [Setup](#setup)
+2. [Setup](#setup)
+3. [Functionalities](#functionalities)
+4. [Usage example](#current-usage-example)
+5. [E2E tests](#e2e-tests)
+6. [Module and Backlog-items](#module-and-backlog-Items)
+7. [Current State](#current-state)
 
 ## Description
 A robotic arm that consists of 3d printed materials.
@@ -19,75 +17,25 @@ The robot arm uses 3 servo motors to rotate on the x,y,z axis.
 It will be controlled via commands send to a parser via wireless communication.
 The robot will have a modulair socket at the end of it's arm, this can be used for multiple purposes such as different grippers or hands or cameras and scanners.
 
- 
-## Current State
-**08-06-2017**
 
-The project has been passed on to the next group. The first task will be the cleaning and ordering of the available hardware, this list wasn't complete. During this sprint the group will focus on optimisation and functionality. Adding wireless communication to control the robot, fixing the microswitches to optimize positioning and adding a modulair socket. 
+## Required hardware
+- [3 Stepper motors](https://www.hobbyelectronica.nl/product/nema-17-stappen-motor-wt42byghw811/?gclid=CjwKEAjw3pTJBRChgZ3e7s_YhAkSJAASG9VrX_Rxfr1OJ5I6H160vzOV55bamqj2N2P8ucvUACA-thoCdRDw_wcB)
+- [MicroSD card](https://tweakers.net/pricewatch/450789/samsung-evo-plus-32gb-microsdhc-card-+-sd-adapter.html)
+- 3D printed parts based on the [ustepper](https://www.thingiverse.com/thing:1774473)
+- [Arduino Due] **ADDLINK**
+- [Microswitches] **ADDLINK**
+- [SHIELD MODULE OR HBRIDGES] *ADD LINK**
+- [Power Supply] **ADD LINK/ADD SPECS**
 
-The movement will be updated to move in a 3D space with servo's working together instead of seperate commands to each servo. 
-The whole circuit will be rewired to avoid further disconnection problems.
-(Any further information will be available on the Trello board : (link) )
-
-
-
-**06-06-2017**
-
-The motor controller interface has been made and can be used to control 3 different stepper motors.
-The robot is almost ready to be assembled we're waiting on some ball bearings to make the design complete.
-Command parser for the robot arm is still under construction but almost ready to be implemented with the arm controller
-
-
-The end of the sprint marks the end of an era. An era of frustration 
-
-
-
-**03-06-2017**
-
-Below one may a slightly smaller list with things that are still being worked on:  
-- Intergration of the parser in the roboarm-controller branch. 
-- Intergration of microswitch code in the roboarm-controller branch.
-- Code writing for smoothing of the steps taken buy the stepper motor.
-
-
-**02-06-2017**
-
-The robot is now fully assembled with the actual bearings in place. In the meantime, the 3d-printer was just standing there , missing our gentle touch, so we've printed and assembled the gripper. The microswitches have been added at the back of the gears. Some code has been written for the little buggers. All of the h-bridges are added and connected to the stepper motors. Below is a list of things still in progress:
-
-- Intergration of the parser in the roboarm-controller branch. 
-- Implementation of KY-010 + funtion to find start-position using the KY-010 and microswitches. 
-- Intergration of microswitch code in the roboarm-controller branch.
-- Code writing for smoothing of the steps taken buy the stepper motor.
-
-
-**29-5-2017**
-
-The robot is now fully assembled and ready to go. And with that we mean that it is temporarily fixed. During the construction of the robot we encountered several issues. Some of which we solved. Most of the issues stem from a simple - though fairly painful - lack of quality raw materials. The following is list of the things that went wrong and the fixes that we made to the design to make it just that much better:
-
- - The wrong size of aluminum tubing is used. This does not affect structure integrity. Probably. This was caused by the fact that local hardware stores only stock three sizes of tubing. Time did not allow for the internet to make sure we had the right size. The rod size used right now is 14x1 which leads to a 13 mm radius hole. We need a bigger hole. Ideally, 2 mm wider. We needed a 16x1. 
-
-- This inherently leads to the next problem. This problem is a direct result of the tube size problem. There are some specific and quite vital parts that need to fit said tube. This part is called the rod_end_15mm, some of you might already have spotted the problem here. The hole in the tube was simply to tight to fit the part. This meant we had to edit some of the 3d models (.stl files ) that are used to print this specific part of the robot to both fit the ball bearing and fit into the hole of the smaller rod. The specific files changed are: [ rod_end_15mm.stl ]	[ rod_end_15mm_mirror.stl ].
-The files that replaced them are: [ rod_end_11x11mm_new ] [ rod_end_11x11mm_mirror_new ]. These can be found on Trello.
-
-- Ball bearings make things run smooth. This effect does not extend itself to delivery logistics. A certain country to the far east of us failed to deliver us the ball bearings we need. The 12 624z ball bearings that we ordered did not arrive in time. But where Chinese border security fails, computer engineer students rise. To the surprise of many, you can 3d print ball bearings. Which sounds like a great idea! They have many pro's! There is this one website that says using them in high load applications, like cranes, is unwise to use them due to failure under high stress. (http://www.designworldonline.com/a-guide-to-ball-bearing-materials/) Which should probably make this a temporary fix. 
-
-So, that's the construction part.
-For the software part the interface has been written and calibrated to the motor.
-We decided to use the microstep option in the stepper motor for more precision. The axes of the robot can now turn based on a given degrees. Checkout the usage example to see how you can use the interface.
-We are still working on limiting the motors so they don't spin into the arm it's self. We are tackling this problem by using microswitches on specific positions of the robotic arm.
-
-![Wiring](http://i.imgur.com/x0CKy42.png)
-![MicroSwitches](http://i.imgur.com/aDbvs34.png)
-![Current robotic arm](http://i.imgur.com/b5iVYaZ.png)
-
-
-
+## Setup
+**TODO NEW SETUP EXPLENATION**
 
 
 ## Current Usage example
 **TODO NEW TEST EXAMPLE**
 
 **OUTDATED AS OF 08/06/2017**
+
     #include "ky101.hh"
     #include "parser.hh"
     #include "robot-arm.hh"
@@ -175,30 +123,11 @@ We are still working on limiting the motors so they don't spin into the arm it's
     }
 
 
-## Requirements
-- Should be able to turn, go up and down on the first joint (see photo) and the same on the second joint
-- The joins(y and x axis) should be able to turn 180 degrees
-- The maximum rotation of the z-axis should be 360 degrees
-- Size To be refined
 
-## Functionalities
-- Can grab things with a mechanism displayed in the image (see attachments)
-- Can execute instructions from a text/json-file (this are just two possible file types, others can be used too)
-- Can translate commands like (LEFT 45 UP 20) to servo-commands. 
-- Can communicate by using <insert protocol here> (some more research has to be done for this to determined which protocol works best)
-
-## Required hardware
-- [3 Stepper motors](https://www.hobbyelectronica.nl/product/nema-17-stappen-motor-wt42byghw811/?gclid=CjwKEAjw3pTJBRChgZ3e7s_YhAkSJAASG9VrX_Rxfr1OJ5I6H160vzOV55bamqj2N2P8ucvUACA-thoCdRDw_wcB)
-- [MicroSD card](https://tweakers.net/pricewatch/450789/samsung-evo-plus-32gb-microsdhc-card-+-sd-adapter.html)
-- 3D printed parts based on the [ustepper](https://www.thingiverse.com/thing:1774473)
-- [Arduino Due] **ADDLINK**
-- [Microswitches] **ADDLINK**
-- [SHIELD MODULE OR HBRIDGES] *ADD LINK**
-- [Power Supply] **ADD LINK/ADD SPECS**
 
 
 ## E2E tests 
-//TODO ADD NEW E2E TEST**
+TODO ADD NEW E2E TEST**
 
 ### AXIS-test
       //TODO parser requires this hwlib fix - https://github.com/wovo/hwlib/pull/6
@@ -244,7 +173,68 @@ We are still working on limiting the motors so they don't spin into the arm it's
 
 *[Test sequence result](https://www.youtube.com/watch?v=pghwUvsY8FM&feature=youtu.be)*
 
-## Backlog-items
+## Module and Backlog-items
+- [MODULE](https://trello.com/c/IqMnRQfb/11-roboarm-robot-arm)
 - [ROBOARM-01&2](https://trello.com/c/xN5thA7W)
 - [ROBOARM-03](https://trello.com/b/pnpv0yJl) 
-## Setup
+
+
+## Current State
+**08-06-2017**
+
+The project has been passed on to the next group. The first task will be the cleaning and ordering of the available hardware, this list wasn't complete. During this sprint the group will focus on optimisation and functionality. Adding wireless communication to control the robot, fixing the microswitches to optimize positioning and adding a modulair socket. 
+
+The movement will be updated to move in a 3D space with servo's working together instead of seperate commands to each servo. 
+The whole circuit will be rewired to avoid further disconnection problems.
+(Any further information will be available on the Trello board : (link) )
+
+
+
+**06-06-2017**
+
+The motor controller interface has been made and can be used to control 3 different stepper motors.
+The robot is almost ready to be assembled we're waiting on some ball bearings to make the design complete.
+Command parser for the robot arm is still under construction but almost ready to be implemented with the arm controller
+
+
+The end of the sprint marks the end of an era. An era of frustration 
+
+
+
+**03-06-2017**
+
+Below one may a slightly smaller list with things that are still being worked on:  
+- Intergration of the parser in the roboarm-controller branch. 
+- Intergration of microswitch code in the roboarm-controller branch.
+- Code writing for smoothing of the steps taken buy the stepper motor.
+
+
+**02-06-2017**
+
+The robot is now fully assembled with the actual bearings in place. In the meantime, the 3d-printer was just standing there , missing our gentle touch, so we've printed and assembled the gripper. The microswitches have been added at the back of the gears. Some code has been written for the little buggers. All of the h-bridges are added and connected to the stepper motors. Below is a list of things still in progress:
+
+- Intergration of the parser in the roboarm-controller branch. 
+- Implementation of KY-010 + funtion to find start-position using the KY-010 and microswitches. 
+- Intergration of microswitch code in the roboarm-controller branch.
+- Code writing for smoothing of the steps taken buy the stepper motor.
+
+
+**29-5-2017**
+
+The robot is now fully assembled and ready to go. And with that we mean that it is temporarily fixed. During the construction of the robot we encountered several issues. Some of which we solved. Most of the issues stem from a simple - though fairly painful - lack of quality raw materials. The following is list of the things that went wrong and the fixes that we made to the design to make it just that much better:
+
+ - The wrong size of aluminum tubing is used. This does not affect structure integrity. Probably. This was caused by the fact that local hardware stores only stock three sizes of tubing. Time did not allow for the internet to make sure we had the right size. The rod size used right now is 14x1 which leads to a 13 mm radius hole. We need a bigger hole. Ideally, 2 mm wider. We needed a 16x1. 
+
+- This inherently leads to the next problem. This problem is a direct result of the tube size problem. There are some specific and quite vital parts that need to fit said tube. This part is called the rod_end_15mm, some of you might already have spotted the problem here. The hole in the tube was simply to tight to fit the part. This meant we had to edit some of the 3d models (.stl files ) that are used to print this specific part of the robot to both fit the ball bearing and fit into the hole of the smaller rod. The specific files changed are: [ rod_end_15mm.stl ]	[ rod_end_15mm_mirror.stl ].
+The files that replaced them are: [ rod_end_11x11mm_new ] [ rod_end_11x11mm_mirror_new ]. These can be found on Trello.
+
+- Ball bearings make things run smooth. This effect does not extend itself to delivery logistics. A certain country to the far east of us failed to deliver us the ball bearings we need. The 12 624z ball bearings that we ordered did not arrive in time. But where Chinese border security fails, computer engineer students rise. To the surprise of many, you can 3d print ball bearings. Which sounds like a great idea! They have many pro's! There is this one website that says using them in high load applications, like cranes, is unwise to use them due to failure under high stress. (http://www.designworldonline.com/a-guide-to-ball-bearing-materials/) Which should probably make this a temporary fix. 
+
+So, that's the construction part.
+For the software part the interface has been written and calibrated to the motor.
+We decided to use the microstep option in the stepper motor for more precision. The axes of the robot can now turn based on a given degrees. Checkout the usage example to see how you can use the interface.
+We are still working on limiting the motors so they don't spin into the arm it's self. We are tackling this problem by using microswitches on specific positions of the robotic arm.
+
+![Wiring](http://i.imgur.com/x0CKy42.png)
+![MicroSwitches](http://i.imgur.com/aDbvs34.png)
+![Current robotic arm](http://i.imgur.com/b5iVYaZ.png)
