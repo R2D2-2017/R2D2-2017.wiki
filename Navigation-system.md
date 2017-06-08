@@ -32,7 +32,7 @@ The following items are in progress:
  - SFML network library will be used, i.e. the TCP socket functionality
  - The API is able to send a graph and a general message
  - Implementation of drawing the graph
-_Last updated on 5/30/2017_
+_Last updated on 08/06/2017_
 
 ## Future plans
 ---
