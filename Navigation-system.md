@@ -9,26 +9,42 @@ Using a pathfinding algorithm, this module calculates the optimal route from nod
 The route is calculated based on node's connections and distances to other nodes.
 The graph database containing node information is stored on an SD card in the Raspberry Pi.
 
-## Current State
-There are classes available for the nodes, graph, vertices and coordinates. 
-
-The implementation of the A* algorithm is done. 
-
-The implementation of the graph storage and factory is done. 
-
-The API implementation is in progress, it has been decided the SFML network library will be used, i.e. the TCP socket functionality. For now, the only thing it is able to send is a graph and a general message. For the future it is a good idea to implement more functionality, with more API commands and a general message, where something like [this](https://developers.google.com/protocol-buffers/docs/cpptutorial) might be a good start.
-
-The implementation of drawing the graph is in progress. 
-
-The Raspberry Pi is set up and running with the PIXEL desktop environment. SFML works and modules can be built. It is possible to connect to the Pi over SSH with an ethernet cable using IP address 192.168.42.1. The touch screen has been delivered and functions. A case has been 3D-printed to hold the screen.
-
 When booted, the program requests an input. You can either request nodes, request vertices and request path.
 Request nodes and request vertices print respectively print the nodes or vertices, while request path requires further input in the start and goal node. Once the input has been received, the server returns the path from the start node to the goal node.
+
+
+## Current State
+---
+The current state of the development of this module:
+
+- Node class available
+- Graph class available
+- Vertices class available
+- coordinates class available
+- Implementation A* algorithm is done
+- Implementation graph storage is done
+- Implementation graph factory is done
+- Touchscreen is functioning
+- Case made for the touchscreen with a 3D-printer
+
+The following items are in progress:
+- Implementation of the API
+ - SFML network library will be used, i.e. the TCP socket functionality
+ - The API is able to send a graph and a general message
+ - Implementation of drawing the graph
+_Last updated on 5/30/2017_
+
+## Future plans
+---
+Future plans that we have for this module:
+- Enlarge range of API commands
+- Change general message to something like (https://developers.google.com/protocol-buffers/docs/cpptutorial)
 
 ## Requirements
 - Maximum route calculation time: 2s
 - Minimum screen resolution: 320x240
 - Minimum screen diagonal: 5"
+
 
 ## Functionalities
 ### External functionalities
@@ -36,8 +52,10 @@ Request nodes and request vertices print respectively print the nodes or vertice
 - Take user input from a touchscreen (a list of nodes to visit)
 - Displaying calculated route based on user input
 
+
 ### Internal functionalities
 - Consults a local graph database for node connection info
+
 
 ## Required hardware
 - [HDMI 7 inch 800x480 display](https://www.kiwi-electronics.nl/7-inch-raspberry-pi-dsi-touchscreen-display)
@@ -50,6 +68,17 @@ Request nodes and request vertices print respectively print the nodes or vertice
 - [NAVSYS-02](https://trello.com/c/Txmw31te)
 
 -----------------------------------
+
+#### The process of creating a graph
+
+The factory creates nodes found in the node file by executing the runNodeFactory() function and addes them to a vector of nodes.
+After this process is finished the factory  runs through the vertice file.
+
+The proces of creating the vertices is done by  executing the runVerticeFactory() function. By matching the given names in the file  with the nodes already stored in the graph, the vertices are constructed with the matched nodes and added to a vector of vertices.
+
+The two functions described above return respectivly a vector of nodes and a vector of vertices.
+The nodes and vertice vectors of the graph are set with the output of these function. After this process the empty graph passed too the function is filled with nodes and vertices.
+
 
 ## Design choices graph-factory
 
@@ -77,6 +106,12 @@ std::vector<Vertice> RunVerticeFactory(std::string verticeFilePath,
 
 This function takes care of initializing the vertices of a graph at runtime by filling them with data read from the specified vertice file.
 
+#### Raspberry pi
+
+In this module the Raspberry Pi is set-up with the PIXEL desktop environment. In the environment SFML is installed and modules can be build. 
+The Rpi can be connected over SSH with an ethernet cable using the IP-adress of the Rpi.
+
+
 #### Storage format
 
 There are two files. One for nodes and one for vertices.
@@ -86,15 +121,6 @@ The format for storing a vertice is (name)-(name)[weight]
 
 If the entries are entered manual (this means not by the dumpGraphToDisk() function) make sure not to end the files with a newline.
 
-#### The process of creating a graph
-
-The factory creates nodes found in the node file by executing the runNodeFactory() function and addes them to a vector of nodes.
-After this process is finished the factory  runs through the vertice file.
-
-The proces of creating the vertices is done by  executing the runVerticeFactory() function. By matching the given names in the file  with the nodes already stored in the graph, the vertices are constructed with the matched nodes and added to a vector of vertices.
-
-The two functions described above return respectivly a vector of nodes and a vector of vertices.
-The nodes and vertice vectors of the graph are set with the output of these function. After this process the empty graph passed too the function is filled with nodes and vertices.
 
 #### The process of storing a graph
 
