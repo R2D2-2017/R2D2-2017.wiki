@@ -14,7 +14,7 @@ Request nodes and request vertices print respectively print the nodes or vertice
 
 
 ## Current State
----
+
 The current state of the development of this module:
 
 - Node class available
@@ -34,12 +34,16 @@ The following items are in progress:
  - Implementation of drawing the graph
 
 _Last updated on 08/06/2017_
+---
+
 
 ## Future plans
----
+
 Future plans that we have for this module:
 - Enlarge range of API commands
 - Change general message to something like (https://developers.google.com/protocol-buffers/docs/cpptutorial)
+---
+
 
 ## Requirements
 - Maximum route calculation time: 2s
