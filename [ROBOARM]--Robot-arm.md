@@ -15,25 +15,42 @@
 A robotic arm that consists of 3d printed materials.
 The design is based on the [ustepper](https://www.thingiverse.com/thing:1774473).
 The robot arm uses 3 servo motors to rotate on the x,y,z axis.
-It will be controlled by reading in instructions from text/json file from an sd card.
+It will be controlled via commands send to a parser via wireless communication.
+The robot will have a modulair socket at the end of it's arm, this can be used for multiple purposes such as different grippers or hands or cameras and scanners.
 
+ 
 ## Current State
+**08-06-2017**
+
+The project has been passed on to the next group. The first task will be the cleaning and ordering of the available hardware, this list wasn't complete. During this sprint the group will focus on optimisation and functionality. Adding wireless communication to control the robot, fixing the microswitches to optimize positioning and adding a modulair socket. 
+
+The movement will be updated to move in a 3D space with servo's working together instead of seperate commands to each servo. 
+The whole circuit will be rewired to avoid further disconnection problems.
+(Any further information will be available on the Trello board : (link) )
+
+
+
+**06-06-2017**
+
 The motor controller interface has been made and can be used to control 3 different stepper motors.
 The robot is almost ready to be assembled we're waiting on some ball bearings to make the design complete.
 Command parser for the robot arm is still under construction but almost ready to be implemented with the arm controller
 
-** The current state at 6-6-2017 ** 
 
 The end of the sprint marks the end of an era. An era of frustration 
 
 
-**Update 3-6-2017**
+
+**03-06-2017**
+
 Below one may a slightly smaller list with things that are still being worked on:  
 - Intergration of the parser in the roboarm-controller branch. 
 - Intergration of microswitch code in the roboarm-controller branch.
 - Code writing for smoothing of the steps taken buy the stepper motor.
 
-**Update 2-6-2017**
+
+**02-06-2017**
+
 The robot is now fully assembled with the actual bearings in place. In the meantime, the 3d-printer was just standing there , missing our gentle touch, so we've printed and assembled the gripper. The microswitches have been added at the back of the gears. Some code has been written for the little buggers. All of the h-bridges are added and connected to the stepper motors. Below is a list of things still in progress:
 
 - Intergration of the parser in the roboarm-controller branch. 
@@ -42,7 +59,8 @@ The robot is now fully assembled with the actual bearings in place. In the meant
 - Code writing for smoothing of the steps taken buy the stepper motor.
 
 
-**Update 29-5-2017**
+**29-5-2017**
+
 The robot is now fully assembled and ready to go. And with that we mean that it is temporarily fixed. During the construction of the robot we encountered several issues. Some of which we solved. Most of the issues stem from a simple - though fairly painful - lack of quality raw materials. The following is list of the things that went wrong and the fixes that we made to the design to make it just that much better:
 
  - The wrong size of aluminum tubing is used. This does not affect structure integrity. Probably. This was caused by the fact that local hardware stores only stock three sizes of tubing. Time did not allow for the internet to make sure we had the right size. The rod size used right now is 14x1 which leads to a 13 mm radius hole. We need a bigger hole. Ideally, 2 mm wider. We needed a 16x1. 
