@@ -128,7 +128,6 @@ Expands upon the module, adding the mq4 and mq7 gass sensor, and implements data
 ** Tests
 
 - The MQ-4 ppm value is the same as the Alcohol testing device.
-- The MQ-7 ppm value is the same as the CO testing device.
 - The data on the SD-card must be readable on different operating systems.
 - Changes in the config file thresholds should change the behaviour of the alarm.
 - Changes in the config file sample rate should be notable with the timestamps in the logfile.
