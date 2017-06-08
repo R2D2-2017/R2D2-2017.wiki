@@ -10,6 +10,7 @@
 6. [Required Hardware](#required-hardware)
 7. [E2E tests](#e2e-tests)
 8. [backlog items](#backlog-items)
+9. [Setup](#setup)
 
 ## Description
 A robotic arm that consists of 3d printed materials.
@@ -84,6 +85,9 @@ We are still working on limiting the motors so they don't spin into the arm it's
 
 
 ## Current Usage example
+**TODO NEW TEST EXAMPLE**
+
+**OUTDATED AS OF 08/06/2017**
     #include "ky101.hh"
     #include "parser.hh"
     #include "robot-arm.hh"
@@ -187,8 +191,14 @@ We are still working on limiting the motors so they don't spin into the arm it's
 - [3 Stepper motors](https://www.hobbyelectronica.nl/product/nema-17-stappen-motor-wt42byghw811/?gclid=CjwKEAjw3pTJBRChgZ3e7s_YhAkSJAASG9VrX_Rxfr1OJ5I6H160vzOV55bamqj2N2P8ucvUACA-thoCdRDw_wcB)
 - [MicroSD card](https://tweakers.net/pricewatch/450789/samsung-evo-plus-32gb-microsdhc-card-+-sd-adapter.html)
 - 3D printed parts based on the [ustepper](https://www.thingiverse.com/thing:1774473)
+- [Arduino Due] **ADDLINK**
+- [Microswitches] **ADDLINK**
+- [SHIELD MODULE OR HBRIDGES] *ADD LINK**
+- [Power Supply] **ADD LINK/ADD SPECS**
+
 
 ## E2E tests 
+//TODO ADD NEW E2E TEST**
 
 ### AXIS-test
       //TODO parser requires this hwlib fix - https://github.com/wovo/hwlib/pull/6
@@ -235,4 +245,6 @@ We are still working on limiting the motors so they don't spin into the arm it's
 *[Test sequence result](https://www.youtube.com/watch?v=pghwUvsY8FM&feature=youtu.be)*
 
 ## Backlog-items
-- [ROBOARM-01](https://trello.com/c/xN5thA7W)
+- [ROBOARM-01&2](https://trello.com/c/xN5thA7W)
+- [ROBOARM-03](https://trello.com/b/pnpv0yJl) 
+## Setup
