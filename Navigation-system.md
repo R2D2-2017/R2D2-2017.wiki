@@ -105,7 +105,7 @@ And the following private functions:
 ### Raspberry pi
 
 In this module the Raspberry Pi is set-up with the PIXEL desktop environment. In the environment SFML is installed and modules can be build. 
-The Rpi can be connected over SSH with an ethernet cable using the IP-adress of the Rpi.
+The Rpi can be connected over SSH with an ethernet cable using the IP-adress of the Rpi. The raspberry pi will be paired with a [toch sceen interface](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-pi-7%22-touch-screen). Information can be found on the wiki.
 
 
 ### Storage format
