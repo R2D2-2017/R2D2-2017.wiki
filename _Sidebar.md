@@ -47,6 +47,7 @@
 19. [Carrier Platform](https://github.com/R2D2-2017/R2D2-2017/wiki/Carrier-Platform)
 20. [Qik 2s12v10 motor controller](https://github.com/R2D2-2017/R2D2-2017/wiki/Qik-2s12v10-motor-controller)
 21. [Hoverboard Motor](https://github.com/R2D2-2017/R2D2-2017/wiki/Hoverboard-DC-Motor)
+22. [Raspberry pi 7" touch screen](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-pi-7%22-touch-screen)
 
 *Software*
 1. [Restfull API's in cpp](https://github.com/R2D2-2017/R2D2-2017/wiki/restfull-Api's-in-cpp)
