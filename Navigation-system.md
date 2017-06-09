@@ -184,8 +184,12 @@ g.dumpGraphToDisk(nodeFilePath,verticeFilePath);
 
 
 Test conditions:  
-After entering a new node, a new vertice and saving the graph  The data which was  entered in the txt files before running this unit must still be there.   
-After entering a new node,,a new vertice and saving the graph  The new node and vertice entered by the user must be appended to the original node and vertice files.  
+After the user has booted the RPi, the client can be launched from the commandline.
+When the user enters a number to select a starting node, the system shows a message that says the user needs to select an end node
+When the user enters a number to select an end node, the system lists all nodes it passes through to get from the start to the end
+When the user enters invalid numbers to select a node, it will return a message saying that that node doesn't exist.
+When the user enters the same start and end node, the system will only list the selected node as the path (so no error message)
+When the user starts up the client side, it will make a connection with the server side, and show that it has connected by displaying an information message about the connection on screen.
 
 ### E2E Test usability and availability
 
