@@ -160,4 +160,4 @@ the main goal of this feature is to give a signal when a RFID card is presented 
 
 ## Keypad
 
-The Keypad is used on this module as an extra security messure. Normaly with a RFID reader it's that when a card is presented to the reader, and the card is correct, acces is granted. But in situations where more security is requested we included a keypad. The key on the RFID card and the same key in the database are encrypted with RSA. So on the keypad a shared devider has to be pressed for decrypting and validating.
+The Keypad is used on this module as an extra security meassure. Normally with a RFID reader when a card is presented to the reader, and the card is correct, access is granted. But in situations where more security is requested the keypad can be included. On each card a PIN-code needs to be put, so that when a card is presented, the PIN can be read from the card. If the PIN matches the value put in by the user, access will be granted.
