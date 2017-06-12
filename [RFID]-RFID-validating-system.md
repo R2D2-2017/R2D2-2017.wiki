@@ -163,4 +163,4 @@ the main goal of this feature is to give a signal when a RFID card is presented 
 The Keypad is used on this module as an extra security meassure. Normally with a RFID reader when a card is presented to the reader, and the card is correct, access is granted. But in situations where more security is requested the keypad can be included. On each card a PIN-code needs to be put, so that when a card is presented, the PIN can be read from the card. If the PIN matches the value put in by the user, access will be granted.
 
 ### Connecting the keypad  
-For increased compatibility with the Raspberry Pi 1, the pins used will be changed in the near future. The new pins will be, from RIGHT to LEFT looking at the front of the keypad, WiringPI pin 26, 27, 28, 29, 24, 25, 22, 31
+For increased compatibility with the Raspberry Pi 1, the pins used will be changed in the near future. The new pins will be, from RIGHT to LEFT looking at the front of the keypad, WiringPI pin 2, 7, 9, 8, 4, 1, 16, 15
