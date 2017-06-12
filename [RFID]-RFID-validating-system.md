@@ -127,7 +127,7 @@ As of now the encryption is very simple, for every character in the given string
     string Encrypt(string input);
 
 
-To decrypt u just revert the characters with the same amount u upped the ASCII values, then u get the same string u started with.
+To decrypt you just revert the characters with the same amount you upped the ASCII values, then you get the same string you started with.
 
 ``` 
 string Encryptie::Decrypt(string input, int keyCode){
