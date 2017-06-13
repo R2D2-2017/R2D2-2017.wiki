@@ -24,6 +24,8 @@ Gives an alarm when any of the gasses reach a value that is to high
 - SD card module (for saving the log file)
 - Sd card
 - LED
+- M LSP 12 (speaker)
+
 * Current state
 
 ** Sprint 1
