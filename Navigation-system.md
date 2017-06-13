@@ -78,8 +78,10 @@ After this process is finished the factory  runs through the vertice file.
 
 The proces of creating the vertices is done by  executing the runVerticeFactory() function. By matching the given names in the file  with the nodes already stored in the graph, the vertices are constructed with the matched nodes and added to a vector of vertices.
 
-The two functions described above return respectivly a vector of nodes and a vector of vertices.
+The two functions described above return respectively a vector of nodes and a vector of vertices.
 The nodes and vertice vectors of the graph are set with the output of these function. After this process the empty graph passed too the function is filled with nodes and vertices.
+
+Until recently the graph was created by both the server and client. Now it is only done by the server. The client can then request the created graph from the server using the following two commands: command::requestNodes and command::requestVertices. This makes the server send the graph to the client so that the client can then put the nodes and vertices into a graph and save it.
 
 
 ### Design choices graph-factory
