@@ -159,11 +159,15 @@ So far the newly implemented protocol has the following commands:
 
 The none command was created for the compiler. It gave warnings about initialization if a command was created but not initialized. Every request or response send to a server or client should contain one of these commands to make sure the system knows what data to send or receive.
 
+These enum type names have ben chosen because they indicate what information is beeing send with ease. Using numbers or a string might not make it as clear what is asked of the client or server. Seeing command::requestVertices in the code makes it very easy to see that it is checking for a command that indicates that (in this case) a client wants the vertices of a graph.
+
 ### Using packets
 
 In sfml the `sf::Packet` can be used to create packets to send back and forth over the network between server and clients. These packets can be filled with information using the `operator<<` for a `sf::Packet` and the item you are trying send. The `operator<<` has been created for the following classes: Node, PathNode, Coordinate, (struct) StartEndNoteData, (enum class) command and Vertice. They can be used to fill the packet with data.
 
 The same can be done to get data from a packet. In that case the `operator>>` should be used. This has been created for the classes mentioned above. The operators can be created for other data types as well if needed.
+
+This way of communicating between client and server has been chosen because it makes sure that both systems have the exact same data to work with. This gives the system all the options the classes have. Using a string or something else to give data means you would need to construct the string and take it appart again to put it in the correct data format. This costs extra cpu time and is totally not necessary. 
 
 ### Unit test 1 adding and saving nodes and vertices
 
