@@ -146,6 +146,19 @@ This functions handles vertice input from the terminal.
 The user is asked to enter specific data into the terminal.
 This data is then used the create the corresponding node or vertice which is then added to the graph passed to the function.
 
+### Available commands
+
+So far the newly implemented protocol has the following commands:
+- none
+- requestNodes
+- responseNodes
+- requestVertices
+- responseVertices
+- requestPath
+- responsePath
+
+The none command was created for the compiler. It gave warnings about initialization if a command was created but not initialized. Every request or response send to a server or client should contain one of these commands to make sure the system knows what data to send or receive. 
+
 ### Unit test 1 adding and saving nodes and vertices
 
 Add the following nodes to the node file.  
