@@ -119,35 +119,8 @@ For this RFID sensor a library has been made. This library contains a number of 
 The library that is made is capable of a lot of things. But we've focussed on detecting a card. It is therefore to be expected that this function is fully working and well tested. It is not granted that it automatically works with all other commands as well, but it is very likely to do so because of the way it is implemented.
 
 ## Card encryption
-In the final version of the card encryption we want to encrypt the data on the rfid card with RSA encryption this works by using a private and a public key structure only with both keys the data can be decrypted. 
-
-As of now the encryption is very simple, for every character in the given string(card data) the ASCII value of the character is upped by a given integer this makes the string unreadable for humans but not safe for computers to decrypt.
-
-    string Encrypt(string input, int keyCode);
-    string Encrypt(string input);
-
-
-To decrypt you just revert the characters with the same amount you upped the ASCII values, then you get the same string you started with.
-
-``` 
-string Encryptie::Decrypt(string input, int keyCode){
-
-    string restr = input;
-
-    for(unsigned int i =0; i <= input.length() -1; i ++){
-        restr[i] = restr[i]-keyCode ;
-
-    }
-    return restr;
-}
-```
-After the strings are encrypted they are not safe to print, a encrypted string can contain every ASCII character that exists on the system.
-
-The encryption key should be saved in a file named "encryption-config.txt". This file should be placed inside the build folder and should not be uploaded to git. The text inside the file should be.
-
-    KEY: 3214
-
-The key can be a random number of integer type.
+For the encryption on the server side, we will trust that the PHPMyAdmin stuff will handle that itself. 
+For the encryption for the data on the RFID cards, please see the [encryption paragraph](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor#encryption%20usage) on the MRFC522 page.
 
 ## ConfigFileParse
 
