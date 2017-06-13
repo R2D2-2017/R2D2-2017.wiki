@@ -1,4 +1,4 @@
-# M-LSP-12
+# M LSP 12
 
 ## Description
 This is a very small speaker (35mm diameter, 5mm high, 6 gram), 8 ohm, 0.3 Watt. The magnet is quite strong.
