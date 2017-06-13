@@ -193,6 +193,21 @@ bool Mfrc522::isTagPresent(){
 }
 ```
 ### Encryption
+The MRFC522 has a built in encryption tool. To use this tool, one needs to shift the fourth (bit #3) bit of the Status2Register to 1. This can only be done after a card has been authenticated by the so called MFAuthent command. To do this, you need to shift the 1110 half-byte into the command register, after you have made sure to have put 12 bytes into the FIFO of the chip, consisting of:
+• Authentication command code (60h, 61h)
+• Block address
+• Sector key byte 0
+• Sector key byte 1
+• Sector key byte 2
+• Sector key byte 3
+• Sector key byte 4
+• Sector key byte 5
+• Card serial number byte 0
+• Card serial number byte 1
+• Card serial number byte 2
+• Card serial number byte 3
+
+If anything has gone wrong in the process, the ProtocolErr bit is set to 1 in the ErrorRegister.
 
 ### Example code
 As of right now (29-05-2017) the main program is pretty bare. It can successfully notice when a tag is present using our own made library. This is how the main is setup:
