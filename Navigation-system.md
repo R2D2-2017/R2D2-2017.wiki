@@ -157,7 +157,13 @@ So far the newly implemented protocol has the following commands:
 - requestPath
 - responsePath
 
-The none command was created for the compiler. It gave warnings about initialization if a command was created but not initialized. Every request or response send to a server or client should contain one of these commands to make sure the system knows what data to send or receive. 
+The none command was created for the compiler. It gave warnings about initialization if a command was created but not initialized. Every request or response send to a server or client should contain one of these commands to make sure the system knows what data to send or receive.
+
+### Using packets
+
+In sfml the `sf::Packet` can be used to create packets to send back and forth over the network between server and clients. These packets can be filled with information using the `operator<<` for a `sf::Packet` and the item you are trying send. The `operator<<` has been created for the following classes: Node, PathNode, Coordinate, (struct) StartEndNoteData, (enum class) command and Vertice. They can be used to fill the packet with data.
+
+The same can be done to get data from a packet. In that case the `operator>>` should be used. This has been created for the classes mentioned above. The operators can be created for other data types as well if needed.
 
 ### Unit test 1 adding and saving nodes and vertices
 
