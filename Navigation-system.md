@@ -86,10 +86,11 @@ Until recently the graph was created by both the server and client. Now it is on
 ### Design choices graph-factory
 
 The graph factory takes care of creating the graph. This class contains the following public functions:
--Param[in]nodeFilePath path to node file,  
--Param[in]verticeFilePath path to vertice file,  
--Param[in]graph reference to the graph to be filled by the factory,  
--Param [out] graph g reference to the filled graph,  
+
+- Param[in]nodeFilePath path to node file,  
+- Param[in]verticeFilePath path to vertice file,  
+- Param[in]graph reference to the graph to be filled by the factory,  
+- Param [out] graph g reference to the filled graph,  
 - void createGraph(std::string nodeFilePath,std::string verticeFilePath,Graph & graph);
 
 And the following private functions:
