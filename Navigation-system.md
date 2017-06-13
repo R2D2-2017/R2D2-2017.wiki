@@ -26,6 +26,7 @@ The current state of the development of this module:
 - Implementation graph factory is done
 - Touchscreen is functioning
 - Case made for the touchscreen with a 3D-printer
+- Protocol class created with commands to send between the client and server
 
 The following items are in progress:
 - Implementation of the API
