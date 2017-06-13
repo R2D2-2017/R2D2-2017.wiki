@@ -24,6 +24,7 @@ The robot will have a modulair socket at the end of it's arm, this can be used f
 - 3D printed parts based on the [ustepper](https://www.thingiverse.com/thing:1774473)
 - [Arduino Due] **ADDLINK**
 - [Microswitches] **ADDLINK**
+- [KY-010 Optical broken module](**templink** https://tkkrlab.nl/wiki/Arduino_KY-010_Optical_broken_module)
 - [SHIELD MODULE OR HBRIDGES] *ADD LINK**
 - [Power Supply] **ADD LINK/ADD SPECS**
 
