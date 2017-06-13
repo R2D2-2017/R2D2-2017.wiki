@@ -120,7 +120,7 @@ The library that is made is capable of a lot of things. But we've focussed on de
 
 ## Card encryption
 For the encryption on the server side, we will trust that the PHPMyAdmin stuff will handle that itself. 
-For the encryption for the data on the RFID cards, please see the [encryption paragraph](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor#encryption%20usage) on the MRFC522 page.
+For the encryption for the data on the RFID cards, please see the [encryption paragraph](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor#encryption) on the MRFC522 page.
 
 ## ConfigFileParse
 
