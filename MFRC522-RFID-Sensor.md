@@ -192,7 +192,7 @@ bool Mfrc522::isTagPresent(){
     return 0;
 }
 ```
-### Encryption usage
+### Encryption
 
 ### Example code
 As of right now (29-05-2017) the main program is pretty bare. It can successfully notice when a tag is present using our own made library. This is how the main is setup:
