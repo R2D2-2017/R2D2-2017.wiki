@@ -49,6 +49,7 @@
 21. [Hoverboard Motor](https://github.com/R2D2-2017/R2D2-2017/wiki/Hoverboard-DC-Motor)
 22. [Raspberry pi 7" touch screen](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-pi-7%22-touch-screen)
 23. [Raspberry Pi Zero W](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-Pi-Zero-W)
+24. [ESP8266 Wifi Module](https://github.com/R2D2-2017/R2D2-2017/wiki/ESP8266-Wifi-module)
 
 *Software*
 1. [Restfull API's in cpp](https://github.com/R2D2-2017/R2D2-2017/wiki/restfull-Api's-in-cpp)
