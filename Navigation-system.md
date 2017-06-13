@@ -165,7 +165,7 @@ These enum type names have ben chosen because they indicate what information is 
 
 In sfml the `sf::Packet` can be used to create packets to send back and forth over the network between server and clients. These packets can be filled with information using the `operator<<` for a `sf::Packet` and the item you are trying send. The `operator<<` has been created for the following classes: Node, PathNode, Coordinate, (struct) StartEndNoteData, (enum class) command and Vertice. They can be used to fill the packet with data.
 
-The same can be done to get data from a packet. In that case the `operator>>` should be used. This has been created for the classes mentioned above. The operators can be created for other data types as well if needed.
+The same can be done to get data from a packet. In that case the `operator>>` should be used. This has been created for the classes mentioned above. The operators can be created for other data types as well if needed. Another `operator>>` that has been implemented is one for sending vectors. The so far implemented types of vectors are: PathNode, Node and Vertice. This has been done to make sending the vertices and nodes for a graph using a packet very easy to do. The `operator<<` for those vectors has also been implemented.
 
 This way of communicating between client and server has been chosen because it makes sure that both systems have the exact same data to work with. This gives the system all the options the classes have. Using a string or something else to give data means you would need to construct the string and take it appart again to put it in the correct data format. This costs extra cpu time and is totally not necessary. 
 
