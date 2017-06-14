@@ -1,10 +1,10 @@
-#IDP (Indoor Driving Platform)
+# IDP (Indoor Driving Platform)
 _codename: INDRPLTF_
 [Trello Link](https://trello.com/c/LgQmqt7q/203-indrpltf-indoor-driving-platform)
 
 ## Description
 A platform that can drive forward, backward and rotate.
-
+By using bluetooth serial as a communication
 ## Requirements
 
 - max load 500kg.
@@ -16,6 +16,7 @@ A platform that can drive forward, backward and rotate.
 * Each motor is controlled with an input of a percentage with a whole number.
 * The platform can return at what percentage the motors are going.
 * It uses 2 motor-controlled wheels and four Swivel wheels.
+* Can be controlled using bluetooth
 
 ## Required hardware
 * [Platform that can carry up to 500 kg](http://www.directindustry.com/prod/zallys-srl/product-39519-1814678.html)
@@ -27,58 +28,78 @@ A platform that can drive forward, backward and rotate.
 * [Magnets](https://www.amazon.co.uk/d/6en/Adhesive-Magnetic-Magnets-12-5mm-Sticky-FRIDGE-MAGNET/B00Q54JJNY/ref=sr_1_1/259-1037664-5141433?s=kitchen&ie=UTF8&qid=1494242174&sr=1-1)
 
 ## Current state
-### Video
 
-[![Error 404](https://img.youtube.com/vi/kP4N2xEJbsw/0.jpg)](https://www.youtube.com/watch?v=kP4N2xEJbsw)
+## The platform
+This is a Rosbee platform controlled with a Raspberry Pi zero w. We have made it possible to communicate to the Rosbee's motor controller via a raspberry pi. Now we can have a multitasking processor that controles the platform, can revise and process sensor data. Later in this project we can power the Raspberry Pi with the battery from the Rosbee. So it can drive without any cables attached to it. This is a proof of concept hopefully we can use bigger, stronger and preciser motors in the future. 
 
-### The platform
-This is a Rosbee platform controlled with a Raspberry Pi 3B. We have made it possible to communicate to the Rosbee's motor controller via a raspberry pi. Now we can have a multitasking processor that controles the platform, can revise and process sensor data. Later in this project we can power the Raspberry Pi with the battery from the Rosbee. So it can drive without any cables attached to it. This is a proof of concept hopefully we can use bigger, stronger and preciser motors in the future.  
+The platfrom can be controlled by pairing your phone or any other bluetooth serial capable device. And using a bluetooth serial app to send commands like `FORWARD`, `BACKWARDS`, `LEFT`, `RIGHT`
 
-### Available hardware
+
+## Available hardware
 The platform, current motors and sonar sensor can be found in the epsilon cabiten in the TI-lab.
  
 ![platform](http://i.imgur.com/nu8wSjK.jpg)
 
 ![controller](http://i.imgur.com/8FOqEwJ.jpg)
 
-### Code
+## Code
+#### Old python implementation
 This is Python code that is used to control the motors.
  
 Where (( serial = serial.Serial("/dev/ttyAMA0", 38400, timeout=0.5) ))
-    
-    import serial
-    import time
+```python=3
+import serial
+import time
 
-    class MotorControl:
+class MotorControl:
 
-        def __init__(self, serial):
-            self.serialport = serial
+    def __init__(self, serial):
+        self.serialport = serial
 
-        def forward(self, speed):
-            self.serialport.write(bytes([0xAA, 0x0A, 0x08, speed]))
-            self.serialport.write(bytes([0xAA, 0x0A, 0x0C, speed]))
-            time.sleep(2)
+    def forward(self, speed):
+        self.serialport.write(bytes([0xAA, 0x0A, 0x08, speed]))
+        self.serialport.write(bytes([0xAA, 0x0A, 0x0C, speed]))
+        time.sleep(2)
 
-        def reverse(self, speed):
-            self.serialport.write(bytes([0xAA, 0x0A, 0x0A, speed]))
-            self.serialport.write(bytes([0xAA, 0x0A, 0x0E, speed]))
-            time.sleep(2)
+    def reverse(self, speed):
+        self.serialport.write(bytes([0xAA, 0x0A, 0x0A, speed]))
+        self.serialport.write(bytes([0xAA, 0x0A, 0x0E, speed]))
+        time.sleep(2)
 
-        def left(self, speed):
-            self.serialport.write(bytes([0xAA, 0x0A, 0x08, speed]))
-            self.serialport.write(bytes([0xAA, 0x0A, 0x0E, speed]))
-            time.sleep(2)
-        
-        def right(self, speed):
-            self.serialport.write(bytes([0xAA, 0x0A, 0x0A, speed]))
-            self.serialport.write(bytes([0xAA, 0x0A, 0x0C, speed]))
-            time.sleep(2)
+    def left(self, speed):
+        self.serialport.write(bytes([0xAA, 0x0A, 0x08, speed]))
+        self.serialport.write(bytes([0xAA, 0x0A, 0x0E, speed]))
+        time.sleep(2)
 
-        def stop(self):
-            self.serialport.write(bytes([0xAA, 0x0A, 0x08, 0]))
-            self.serialport.write(bytes([0xAA, 0x0A, 0x0D, 0]))
+    def right(self, speed):
+        self.serialport.write(bytes([0xAA, 0x0A, 0x0A, speed]))
+        self.serialport.write(bytes([0xAA, 0x0A, 0x0C, speed]))
+        time.sleep(2)
 
-### Classes
+    def stop(self):
+        self.serialport.write(bytes([0xAA, 0x0A, 0x08, 0]))
+        self.serialport.write(bytes([0xAA, 0x0A, 0x0D, 0]))
+```
+### Current c++ implementation
+The raspberry pi zero is being used in the implementation.
+The serial port for the raspberry pi zero w is `/dev/ttyS0`
+The motor runs on a baudrate of 38400 and the bluetooth serial runs on a baudrate of 9600
+## Classes
+#### SerialCom
+Serial com is a simple generic class that uses wiringSerial.h
+it has 3 public functions excluding the constructor.
+
+#### init()
+This function tries to connect to the given serial port.
+When connected it will return 1 if it fails to connect it returns a 0.
+
+#### readCommand()
+This function reads from the serialport until it finds a command.
+If a command is found it will return a string with the command if a command isn't found it will return a "-1"
+
+#### write(std::string data)
+This function writes a std::string to the connected serial port
+
 (TODO: Write the classes and what they do/why they are there (doxygen))
 
 ### Usage guide
@@ -86,6 +107,9 @@ Where (( serial = serial.Serial("/dev/ttyAMA0", 38400, timeout=0.5) ))
 
 ### Software Decisions
 (TODO: Write the choices we made in the code and why)
+
+#### SerialCom
+We chose to use a class for serial communication instead of only using the methods WiringSerial.h gives us. The reason why we made a class is to scope the wiringSerial methods to our needs like reading commands and writing strings.
 
 ## Wikis
 - [12v DC Motor](https://github.com/R2D2-2017/R2D2-2017/wiki/ET-SGM51-B-Gear--Motor)
