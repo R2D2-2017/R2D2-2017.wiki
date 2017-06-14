@@ -314,25 +314,16 @@ Vertices:
 Steps That have to be taken (in order):
 1. Check if the file on the server with the nodes and vertices is correct.
 2. Start the server
+    - The terminal window with the server should now show "Starting server" as text
 3. Start the client
-4. 
-5. Display requested graph on touchscreen of connected clients.  
-6. Select  two nodes from the graph and send them to the server.  
-7. Choose A and G.  
-8. Let the server calculate the shortest path between these nodes.  
-9. Send the path to the client connected.  
-10. Display the received path from the server on the touchscreen of the client.  
-11. This should be A --> B --> H --> G.  
-12. Disconnect the client.  
-13. Shutdown the server.  
-
-
-
-
-Expected outcome:
-- Client can connect to server.  
-- The graph in the database on the server are displayed on the touchscreen of the client on the Raspberry pi.  
-- Nodes can be selected from the client.  
-- Shortest path between selected nodes has been calculated on server.  
-- Calculated shortest path is displayed on clients.  
-- The expected outcome of the path between A to G is equal to A --> B --> H --> G.  
+    - The terminal window with the server should now show "New client hype" as text
+    - The terminal window with the server should now show "Hooray, you received a package" as text twice
+    - A secondary window should open and show the full graph with nodes(circles), names and vertices(lines)
+    - In the terminal window with the client the following line should appear "press Left to enter route information"
+4. While looking at the screen that is showing the graph and having it selected, press the arrow left key
+    - The client terminal should show "name of start node>".
+5. Type  "B" and hit enter.
+    - The client terminal should show "name of end node>".
+6. Type "K" and hit enter
+    - The client terminal should now show "The path is: B --> H --> G --> K"
+    - The server terminal should now show "Hooray, you received a package"
