@@ -131,13 +131,30 @@ Expands upon the module, adding the mq4 and mq7 gass sensor, and implements data
 ** Classes
 Speaker: We made this class, because we needed a sound to be produced. When the gas measurement is higher than the threshold to alarm the users.
 
+** Monkeytest
+- Connect every wire as shown below.
+[[https://i.imgur.com/8YmI8mn.jpg]]
+[[https://i.imgur.com/7hcnEpw.jpg]]
+[[https://i.imgur.com/gdnpelW.jpg]]
+- The resistors used are 10ohm(speaker) and 20komh(MQ5)
+- Connect the Arduino due to your pc via USB.
+- Open a terminal in the build folder.
+- Run make to build the project.
+- Run the executable or run make flash to upload to the Arduino Due.
+- Wait 10 seconds so the sensor can warm up.
+- Blow into the MQ5 sensor.
+- Do a rain dance
+If the speaker produces sound and the led flashes the test is a succes.
+
+
+
 ** Tests
 
 - The MQ-4 ppm value is the same as the Alcohol testing device.
 - The data on the SD-card must be readable on different operating systems.
-- Changes in the config file thresholds should change the behaviour of the alarm.
-- Changes in the config file sample rate should be notable with the timestamps in the logfile.
-- Changes in the config file log size should be notable in the amount of lines in the logfile.
+- Changes in the config file thresholds should change the behavior of the alarm.
+- Changes in the config file sample rate should be notable with the time-stamps in the log file.
+- Changes in the config file log size should be notable in the amount of lines in the log file.
 - Test: Spray butane on MQ-5 gas sensor from an a distance of 5 cm.
   Expectation: Speaker on pin x turns on within 5 seconds.
 - Test: After 5 seconds of spraying butane on MQ-5 gas sensor from an a distance of 5 cm.
