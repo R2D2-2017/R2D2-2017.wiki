@@ -205,13 +205,16 @@ In sfml the `sf::Packet` can be used to create packets to send back and forth ov
 
 The same can be done to get data from a packet. In that case the `operator>>` should be used. This has been created for the classes mentioned above. The operators can be created for other data types as well if needed. Another `operator>>` that has been implemented is one for sending vectors. The so far implemented types of vectors are: PathNode, Node and Vertice. This has been done to make sending the vertices and nodes for a graph using a packet very easy to do. The `operator<<` for those vectors has also been implemented.
 
-This way of communicating between client and server has been chosen because it makes sure that both systems have the exact same data to work with. This gives the system all the options the classes have. Using a string or something else to give data means you would need to construct the string and take it appart again to put it in the correct data format. This costs extra cpu time and is totally not necessary. 
+This way of communicating between client and server has been chosen because it makes sure that both systems have the exact same data to work with. This gives the system all the options the classes have. Using a string or something else to give data means you would need to construct the string and take it apart again to put it in the correct data format. This costs extra cpu time and is totally not necessary. 
 ### Selecting node
 
-A node can be selected by using the touch screen or the mouse. When a node is selected it will turn yellow. Under a selected node 2 buttons will appear. The user can use these buttons to select whether the selected node is the start or the end of the rout that te server needs to calculate. 
+A node can be selected by using the touch screen or the mouse. When a node is selected it will turn yellow. Under a selected node 2 buttons will appear. The user can use these buttons to select whether the selected node is the start or the end of the rout that the server needs to calculate. 
 
 To deselect the node the user can select a other node (this wil make this the new selected node and deselect the previous node) or you can pres a empty space on the screen to have noting selected. When noting is selected the buttons to select the start or end node will be transparent(invisible). When a node is selected the buttons will move to be under this selected node and they will turn visible again. When the button is invisible they will not work.
   
+### Touchscreen
+The onscreen graph can be moved around using the touch capabilities of the touchscreen or using the mouse, though using touch is not working as intended yet. When touch is used and a finger is put on the touchscreen, the touchscreen will firstly detected a click and only then move the mouse around. This is a problem for how the view port works at the moment. This might be fixed by using the Touch library provided in the sfml library but this has not been tested yet. Also the package manager of raspian does only support sfml version 2.1.0 which does not support touch yet. So the newest version of sfml should be downloaded form the site.
+
 ### Unit test 1 adding and saving nodes and vertices
 
 Add the following nodes to the node file.  
