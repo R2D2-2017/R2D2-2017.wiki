@@ -4,7 +4,6 @@ The current state of the development of this module:
 - The RFID card can be detected
 - The Database connection can be established
 - Led blinks for 5 sec when RFID card detected
-- Basic encryption
 - Database can send an echo
 - Program can read single inputs from the keypad and display the pressed key on screen
 
@@ -112,14 +111,14 @@ The information received from the database can be asked for row by row or all at
 
 When retrieving the full result of a query all at once, all the functions for the `sql::ResultSet` type become available. Due to there being no documentation for the mysql connector library, no documentation can be linked here for the full set of functions for this type. Making the full result set available has been done to make sure you can do whatever the library allows you to do if you need it. This would require you to deal with errors yourself. 
 
-Error checking in the library is being done by a separate private function within the class. This function Is supposed to take a lambda with the work to be done in that lambda. The reason it has been done this way is because of the error checking being exactly the same for every other function that needs it. Copy pasting the error checking code dus not look good and makes the code harder to read. Therefore the error checking function accepts a lambda and runs the lambda function inside a try catch block. Every other function (within the class) can call the error check function with what that function has to do put inside the lambda.
+Error checking in the library is being done by a separate private function within the class. This function is supposed to take a lambda with the work to be done in that lambda. The reason it has been done this way is because of the error checking being exactly the same for every other function that needs it. Copy pasting the error checking code dus not look good and makes the code harder to read. Therefore the error checking function accepts a lambda and runs the lambda function inside a try catch block. Every other function (within the class) can call the error check function with what that function has to do put inside the lambda.
 
 ## Card detection
-In this module a MFRC522 RFID reader is used. More information about this RFID sensor can be found in [this](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor) wiki page. 
+In this module a MFRC522 RFID reader is used. More information about this RFID sensor can be found in [this wiki page](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor). 
 
-For this RFID sensor a library has been made. This library contains a number of functions which can be used to detect cards, read data from or send data to the card. A couple of those functions are elaborated in the [wiki page of the sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor). 
+For this RFID sensor a library has been written. This library contains a number of functions which can be used to detect cards, read data from or send data to the card. A couple of those functions are elaborated in the [wiki page of the sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor). Sadly, it has been decided to discontinue using this library due to time constraints and implementation issues.
 
-The library that is made is capable of a lot of things. But we've focussed on detecting a card. It is therefore to be expected that this function is fully working and well tested. It is not granted that it automatically works with all other commands as well, but it is very likely to do so because of the way it is implemented.
+Instead, the RFID library, [available here](https://github.com/miguelbalboa/rfid), will be used. Unfortunately, this library is written to support implementation on the Arduino Due, so in order to use it on the RPI, it has been modified. All print and lineprints have been wrapped and the WiringPi and WiringPiSpi libraries have been included instead of the Arduino and SpiClass libraries. With the inclusion of this library, this module can now connect with tags and send and receive data from selected blocks on the tags.
 
 ## Card encryption
 For the encryption on the server side, we will trust that the PHPMyAdmin stuff will handle that itself. 
