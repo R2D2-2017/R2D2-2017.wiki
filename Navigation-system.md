@@ -27,9 +27,9 @@ The current state of the development of this module:
 - Touchscreen is functioning
 - Case made for the touchscreen with a 3D-printer
 - Protocol class created with commands to send between the client and server
-- selecting node on touchscreen
-- fullscreen on touchscreen
-- selecting start and end node by touch input
+- Selecting node on touchscreen
+- Fullscreen on touchscreen
+- Selecting start and end node by touch input
 
 The following items are in progress:
 - Implementation of the API
@@ -206,11 +206,11 @@ In sfml the `sf::Packet` can be used to create packets to send back and forth ov
 The same can be done to get data from a packet. In that case the `operator>>` should be used. This has been created for the classes mentioned above. The operators can be created for other data types as well if needed. Another `operator>>` that has been implemented is one for sending vectors. The so far implemented types of vectors are: PathNode, Node and Vertice. This has been done to make sending the vertices and nodes for a graph using a packet very easy to do. The `operator<<` for those vectors has also been implemented.
 
 This way of communicating between client and server has been chosen because it makes sure that both systems have the exact same data to work with. This gives the system all the options the classes have. Using a string or something else to give data means you would need to construct the string and take it appart again to put it in the correct data format. This costs extra cpu time and is totally not necessary. 
-### selecting node
+### Selecting node
 
-a node can be selected by using the touch screen or the mouse. when a node is selected it will turn yellow. onder a selected node 2 buttons will appear. the user can use these buttons to select whether the selected node is the start or the end of the rout that te server needs to calculate. 
+A node can be selected by using the touch screen or the mouse. When a node is selected it will turn yellow. Under a selected node 2 buttons will appear. The user can use these buttons to select whether the selected node is the start or the end of the rout that te server needs to calculate. 
 
-to deselect the node the user can select a other node (this wil make this the new selected node and deselect the previous node) or you can pres a empty space on the screen to have noting selected. when noting is selected the buttons to select the start or end node will be transparent(invisible).when a node is selected the buttons will move to be onder this selected node and they will turn visible again. when the button is invisible they will not work.
+To deselect the node the user can select a other node (this wil make this the new selected node and deselect the previous node) or you can pres a empty space on the screen to have noting selected. When noting is selected the buttons to select the start or end node will be transparent(invisible). When a node is selected the buttons will move to be under this selected node and they will turn visible again. When the button is invisible they will not work.
   
 ### Unit test 1 adding and saving nodes and vertices
 
