@@ -147,7 +147,39 @@ Sends command to Qik in startbit-deviceId-hexCommand-speed order.
 (TODO: Write the classes and what they do/why they are there (doxygen))
 
 ### Usage guide
-(TODO: Write how to call and use the code)
+#### SerialCom
+```
+#include <iostream>
+#include <string>
+#include <stdio.h>
+#include <wiringPi.h>
+#include <wiringSerial.h>
+#include "serial-com.hh"
+using namespace std;
+int main() {
+    SerialCom serialCom("/dev/rfcomm0", 9600); //setup serial connection
+    // poll until successful connection 
+    while(serialCom.init() == 0) { 
+        delay(1000);
+    }
+    while(true){
+        string command = serialCom.readCommand();
+        if(command != "-1") {
+            if(command.find("FORWARD") != string::npos) {
+                serialCom.write("GOING FORWARD");
+            } else if(command.find("BACKWARD") != string::npos) {
+                serialCom.write("GOING BACKWARD");
+            } else if(command.find("LEFT") != string::npos) {
+                serialCom.write("GOING LEFT");
+            } else if(command.find("RIGHT") != string::npos) {
+                serialCom.write("GOING RIGHT");
+            }
+            printf("%s", command.c_str());      
+        }
+    }
+    return 0;
+}
+```
 
 ### Software Decisions
 (TODO: Write the choices we made in the code and why)
