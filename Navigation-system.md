@@ -109,7 +109,7 @@ Possible error massage: Something went wrong please re-enter your path.
 - [NAVSYS-02](https://trello.com/c/Txmw31te)
 
 
-# The process of creating a graph
+## The process of creating a graph
 
 The factory creates nodes found in the node file by executing the runNodeFactory() function and addes them to a vector of nodes.
 After this process is finished the factory  runs through the vertice file.
@@ -122,7 +122,7 @@ The nodes and vertice vectors of the graph are set with the output of these func
 Until recently the graph was created by both the server and client. Now it is only done by the server. The client can then request the created graph from the server using the following two commands: command::requestNodes and command::requestVertices. This makes the server send the graph to the client so that the client can then put the nodes and vertices into a graph and save it. The way it was done previously was more cpu intensive. It was creating a string from the vertice and node information and sending that. This information was received by the client to be put into a file. Then the client would read that file again and create a graph using the filefactory. This required a lot of extra work to be done by the cpu.
 
 
-# Design choices graph-factory
+## Design choices graph-factory
 
 The graph factory takes care of creating the graph. This class contains the following public functions:
 
@@ -143,13 +143,13 @@ And the following private functions:
 
 
 
-# Raspberry pi
+## Raspberry pi
 
 In this module the Raspberry Pi is set-up with the PIXEL desktop environment. In the environment SFML is installed and modules can be build. The installation instructions for sfml can be found [here](https://www.sfml-dev.org/tutorials/2.4/start-linux.php) 
 The Rpi can be connected over SSH with an ethernet cable using the IP-adress of the Rpi. The raspberry pi will be paired with a [toch sceen interface](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-pi-7%22-touch-screen). Information can be found on the wiki.
 
 
-# Storage format
+## Storage format
 
 There are two files. One for nodes and one for vertices.
 
@@ -159,13 +159,13 @@ The format for storing a vertice is (name)-(name)[weight]
 If the entries are entered manual (this means not by the dumpGraphToDisk() function) make sure not to end the files with a newline.
 
 
-# The process of storing a graph
+## The process of storing a graph
 
 The function dumpGraphToDisk(nodeFilePath, verticeFilePath) in the graph-class can be used to save the graph to the specified files 
 This function will iterate over all the nodes and vertices contained in the vectors of the graph. For each element a formatted string will be made containing the necessary data to rebuild the graph on next start up. Depending on the type of  data(node or vertice) the data  will be written to the nodes or the vertices file.
 
 
-# Design choices graph-input
+## Design choices graph-input
 
 The graph input takes care of handling user input to  the graph.
 This class contains the following public functions:
@@ -180,12 +180,12 @@ void getVerticeEntryFromScreen(Graph & graph);
   
 This functions handles vertice input from the terminal.
 
-# The process of adding a node or vertice entry
+## The process of adding a node or vertice entry
 
 The user is asked to enter specific data into the terminal.
 This data is then used the create the corresponding node or vertice which is then added to the graph passed to the function.
 
-# Available commands
+## Available commands
 
 So far the newly implemented protocol has the following commands:
 - none
@@ -200,7 +200,7 @@ The none command was created for the compiler. It gave warnings about initializa
 
 These enum type names have ben chosen because they indicate what information is beeing send with ease. Using numbers or a string might not make it as clear what is asked of the client or server. Seeing command::requestVertices in the code makes it very easy to see that it is checking for a command that indicates that (in this case) a client wants the vertices of a graph.
 
-# Using packets
+## Using packets
 
 In sfml the `sf::Packet` can be used to create packets to send back and forth over the network between server and clients. These packets can be filled with information using the `operator<<` for a `sf::Packet` and the item you are trying send. The `operator<<` has been created for the following classes: Node, PathNode, Coordinate, (struct) StartEndNoteData, (enum class) command and Vertice. They can be used to fill the packet with data.
 
@@ -208,16 +208,16 @@ The same can be done to get data from a packet. In that case the `operator>>` sh
 
 This way of communicating between client and server has been chosen because it makes sure that both systems have the exact same data to work with. This gives the system all the options the classes have. Using a string or something else to give data means you would need to construct the string and take it apart again to put it in the correct data format. This costs extra cpu time and is totally not necessary. 
 
-# Selecting node
+## Selecting node
 
 A node can be selected by using the touch screen or the mouse. When a node is selected it will turn yellow. Under a selected node 2 buttons will appear. The user can use these buttons to select whether the selected node is the start or the end of the rout that the server needs to calculate. 
 
 To deselect the node the user can select a other node (this wil make this the new selected node and deselect the previous node) or you can pres a empty space on the screen to have noting selected. When noting is selected the buttons to select the start or end node will be transparent(invisible). When a node is selected the buttons will move to be under this selected node and they will turn visible again. When the button is invisible they will not work.
   
-# Touchscreen
+## Touchscreen
 The onscreen graph can be moved around using the touch capabilities of the touchscreen or using the mouse, though using touch is not working as intended yet. When touch is used and a finger is put on the touchscreen, the touchscreen will firstly detected a click and only then move the mouse around. This is a problem for how the view port works at the moment. This might be fixed by using the Touch library provided in the sfml library but this has not been tested yet. Also the package manager of raspian does only support sfml version 2.1.0 which does not support touch yet. So the newest version of sfml should be downloaded form the site.
 
-# Unit test 1 adding and saving nodes and vertices
+## Unit test 1 adding and saving nodes and vertices
 
 Add the following nodes to the node file.  
 (Make sure to not end the file with a newline)  
@@ -264,11 +264,11 @@ When the user enters invalid numbers to select a node, it will return a message 
 When the user enters the same start and end node, the system will only list the selected node as the path (so no error message)
 When the user starts up the client side, it will make a connection with the server side, and show that it has connected by displaying an information message about the connection on screen.
 
-# E2E Tests, usability and availability
+## E2E Tests, usability and availability
 
 The following sections will explain the e2e tests for the backlog items. First however the graph some things have to be done beforehand as is specified in the next section.
 
-## Graph
+### Graph
 
 Before  running the test make sure the database contains the following graph:  
 This is done by pasting the following nodes and vertices's in their corresponding  files. 
@@ -314,7 +314,7 @@ Vertices:
 - (H)-(F)[3]  
 - (H)-(G)[2]  
 
-## NAVSYS-01
+### NAVSYS-01
 
 Steps That have to be taken (in order):
 1. Check if the file on the server with the nodes and vertices is correct.
@@ -333,23 +333,23 @@ Steps That have to be taken (in order):
     - The client terminal should now show "The path is: B --> H --> G --> K"
     - The server terminal should now show "Hooray, you received a package"
 
-## NAVSYS-02
+### NAVSYS-02
 
 These tests use the same graph as specified in the e2e tests for NAVSYS-01. Make sure that the graph in the node.txt and vertice.txt files are the same as the one specified at NAVSYS-01
 
 1. If the system is plugged in:
-    - A database connection is made and an echo will appear on the SFML window for 3 seconds.
+    - A database connection is made and the text "Connection with database has been made" will appear on the SFML window for 3 seconds.
 2. If the connection with the database can not be made:
-    - Every 5 seconds the system will try to connect again and an echo will appear on the SFML window for 3 seconds.
+    - The program is stopped
 3. If you select a node on the touchscreen:
     - The node will be turned yellow untill anywhere on the screen (other than the selected node) is pressed.
-    - A option window will appear if the node has to be a start or end destination.
+    - Next to the node 2 pieces of text should appear. The first reads "Start Node" and the second "End Node".
 4. If you deselect a node:
-    - The selected node will turn to it's original color.
-    - The option window will be closed.
+    - The selected node will turn to it's original color(white with a red edge).
+    - The option window will be disappear.
 5. If you select that the node has to be a start destination:
     - The highlighted node will turn red.
 6. If you select that the node has to be a end destination:
     - The highlighted node will turn green.
 7. If you selected a start and end node:
-    - Vertices between the nodes will be colored blue.
+    - Vertices between the nodes will be colored blue to show the shortest path from the start node to the end node.
