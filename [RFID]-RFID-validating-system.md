@@ -156,3 +156,22 @@ Key is pressed on the keypad:
 ID checking:
 - If there is a match the system sends debug output to the terminal to signify that it's recognized. The system waits for another RFID card
 - If there is no match the system sends debug output to the terminal to signify that it's not in the database. The system waits for another RFID card
+
+# Class and activity diagrams
+Class diagram:
+https://trello-attachments.s3.amazonaws.com/58f47d07622e3d38cc87d555/58f865ece9c2eed13490b3aa/87314bb36aa0d5baca4ceef1ba607553/class_diagram.pdf
+
+activity diagram communicateWithTag:
+https://trello-attachments.s3.amazonaws.com/58f47d07622e3d38cc87d555/58f865ece9c2eed13490b3aa/c0f6fa57a8435c2bd6806c3b9e28606f/activity_diagram_Communicate_with_tag.pdf
+
+activity diagram isTagPresent:
+https://trello-attachments.s3.amazonaws.com/58f47d07622e3d38cc87d555/58f865ece9c2eed13490b3aa/3161a3aee923163d3c4b92480f1f063e/activity_diagram_isTagPresent.pdf
+
+activity diagram main loop:
+https://trello-attachments.s3.amazonaws.com/58f47d07622e3d38cc87d555/58f865ece9c2eed13490b3aa/b2f646019d9d8354791a0ab97c4e6a08/activity_D_main_loop.pdf
+
+activity diagram mfrcInit:
+https://trello-attachments.s3.amazonaws.com/58f47d07622e3d38cc87d555/58f865ece9c2eed13490b3aa/097623db394c20242f252cf1fa80f812/activty_diagram__mfrc_init().pdf
+
+activity diagram getKey:
+https://trello-attachments.s3.amazonaws.com/58f47d07622e3d38cc87d555/58f865ece9c2eed13490b3aa/48a405fcb2f73f45d4e9e2c285ed00e2/activty_diagram_keypad__getKet().pdf
