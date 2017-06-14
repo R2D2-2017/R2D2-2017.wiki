@@ -118,6 +118,32 @@ If a command is found it will return a string with the command if a command isn'
 #### write(std::string data)
 This function writes a std::string to the connected serial port
 
+#### MotorController
+Motor controller is a simple class that can be used to send commands to the Qik2s12v10. This controller class has prefixed function to move forwards,backwards, left and right to send specific commands the Qik the motor class can be used. 
+
+#### forward(int speed)
+Moves rosbee forwards at given speed. Speed needs to be between 0 and 127.
+
+#### backward(int speed)
+Moves rosbee backwards at given speed. Speed needs to be between 0 and 127.
+
+#### right(int speed)
+Stops right motor and moves left motor at given speed, this results in a right turn. 
+Speed needs to be between 0 and 127.
+
+#### left(int speed)
+Stops left motor and moves right motor at given speed, this results in a left turn.
+Speed needs to be between 0 and 127.
+
+#### stop()
+Stop both motors.  
+
+#### Motor 
+This class is used to send commands and opens a serial port at given portname and baudrate. 
+
+#### sendCommand(char hexCommand, int speed)
+Sends command to Qik in startinbit-deviceId-hexCommand-speed order.  
+
 (TODO: Write the classes and what they do/why they are there (doxygen))
 
 ### Usage guide
