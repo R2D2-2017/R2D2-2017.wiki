@@ -103,7 +103,7 @@ controller.stop();
 ```
 
 ## Classes
-#### SerialCom
+### SerialCom
 Serial com is a simple generic class that uses wiringSerial.h
 it has 3 public functions excluding the constructor.
 
@@ -118,7 +118,7 @@ If a command is found it will return a string with the command if a command isn'
 #### write(std::string data)
 This function writes a std::string to the connected serial port
 
-#### MotorController
+### MotorController
 Motor controller is a simple class that can be used to send commands to the Qik2s12v10. This controller class has prefixed function to move forwards,backwards, left and right to send specific commands the Qik the motor class can be used. 
 
 #### forward(int speed)
