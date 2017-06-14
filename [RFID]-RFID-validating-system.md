@@ -9,33 +9,18 @@ The current state of the development of this module:
 
 _Last updated on 14/06/2017_
 
+## Required hardware  
+- RFID Reader [MFRC522](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor)
+- RFID Tag
+- [Raspberry Pi](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-Pi)
+- Keypad [Parallax 4x4 Matrix Membrane Keypad](https://github.com/R2D2-2017/R2D2-2017/wiki/Parallax-4x4-Matrix-Membrane-Keypad)
 
-## Decisions made
-Before we began developing this module a couple of decisions needed to be made. For example, a couple of decisions based on platform and what hardware to use needed to be made. There were a couple of options. The options were:
- * Raspberry Pi with WiringPi (Option 1)  
- * Arduino with a OS-driven device (Option 2)  
- * Arduino with WiFi module (Option 3)  
+## Mysql Database & Setup
 
-We then looked at whether it is possible to use the option. Then we estimated the amount of work that it is to implement, the performance, the costs for our company, the costs for the customer and if it is easy to work together with other modules. We have put this all in a simple table presented here.
-  
-| Criteria | Option 1 | Option 2 | Option 3 | Explanation |
-| -------- | -------- | -------- | -------- | ----------- |
-|Is it possible? (Y/N)|Y|Y|Y|All of the options are viable possibilities|
-|Amount of work (1-3 1=low, 3=a lot)|1|1|3|A WiFi module on the Arduino is something very new which requires a lot of work|
-|Performance (1-3 1=best, 3=a worst)|1|2|2|The Raspberry Pi has better specifications than a Arduino which rules out the Arduino and makes the Raspberry Pi the winner|
-|Costs for company (1-3 1=high, 3=low)|2|3|1|-|
-|Costs for customer (1-3 1=high, 3=low)|3|1|2|-|
-|Work together with other modules (1-3 1=good, 3=a bad)|1|2|2|Raspberry Pi is easier to combine with another program that can run on it than a Arduino. This is why the Raspberry Pi wins this criterium|
+The following sections explain how to install and use the required hardware and software that has been set up for this module.
 
-Based on our findings we've concluded that it is the best case to go with a Raspberry Pi. Therefore we will do all development for this module for a Raspberry Pi.
-
-The choice for the keypad was an easy one: It is the most common keypad for microcontrollers/systems-on-a-chip and all of us already owned and used it in the past. It is also very simple to implement.
-
-
-
-## Mysql Database
-
-The following sections explain how to install and use the database that has been set up for this module.
+### Settings up the hardware 
+The instructions for connecting the RFID sensor are listed [here](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor). To connect the keypad, you have to connect the 8 pins from the keypad to 8 pins on the Raspberry. These pins are, from RIGHT to LEFT looking at the front of the keypad, WiringPI pin 2, 7, 9, 8, 4, 1, 16, 15. A diagram showcasing the connections on the Raspberry Pi will be added at a later date, as WiringPi uses a different numbering than the normal GPIO.
 
 ### Installation of the database
 
@@ -90,6 +75,7 @@ After setting up mysql and phpmyadmin, you should add the table for this project
 If any changes are made to the table, you should export it. Especially at the end of a sprint. This should be done because someone else can set up their database using these instructions and have the newest version of the table. The process is very similar to importing a table. First select the database, then hit export. Just leave the settings as they are and hit **start**. Make sure that the RFID table is selected for exporting before you hit start though. Upload the "R2D2.sql" file you downloaded to GitHub and then you are done.
 
 ### Code
+Before attempting to run the code, you should also follow the install instructions for mysqlcppconn, which can be found [here](https://github.com/R2D2-2017/R2D2-2017/wiki/MySQL-in-cpp)
 
 For the code to work you will need a configuration file in the build folder of the CMake project called "database-config.txt". The following lines should be in this file.
 
@@ -112,6 +98,27 @@ The information received from the database can be asked for row by row or all at
 When retrieving the full result of a query all at once, all the functions for the `sql::ResultSet` type become available. Due to there being no documentation for the mysql connector library, no documentation can be linked here for the full set of functions for this type. Making the full result set available has been done to make sure you can do whatever the library allows you to do if you need it. This would require you to deal with errors yourself. 
 
 Error checking in the library is being done by a separate private function within the class. This function is supposed to take a lambda with the work to be done in that lambda. The reason it has been done this way is because of the error checking being exactly the same for every other function that needs it. Copy pasting the error checking code dus not look good and makes the code harder to read. Therefore the error checking function accepts a lambda and runs the lambda function inside a try catch block. Every other function (within the class) can call the error check function with what that function has to do put inside the lambda.
+
+## Decisions made
+Before we began developing this module a couple of decisions needed to be made. For example, a couple of decisions based on platform and what hardware to use needed to be made. There were a couple of options. The options were:
+ * Raspberry Pi with WiringPi (Option 1)  
+ * Arduino with a OS-driven device (Option 2)  
+ * Arduino with WiFi module (Option 3)  
+
+We then looked at whether it is possible to use the option. Then we estimated the amount of work that it is to implement, the performance, the costs for our company, the costs for the customer and if it is easy to work together with other modules. We have put this all in a simple table presented here.
+  
+| Criteria | Option 1 | Option 2 | Option 3 | Explanation |
+| -------- | -------- | -------- | -------- | ----------- |
+|Is it possible? (Y/N)|Y|Y|Y|All of the options are viable possibilities|
+|Amount of work (1-3 1=low, 3=a lot)|1|1|3|A WiFi module on the Arduino is something very new which requires a lot of work|
+|Performance (1-3 1=best, 3=a worst)|1|2|2|The Raspberry Pi has better specifications than a Arduino which rules out the Arduino and makes the Raspberry Pi the winner|
+|Costs for company (1-3 1=high, 3=low)|2|3|1|-|
+|Costs for customer (1-3 1=high, 3=low)|3|1|2|-|
+|Work together with other modules (1-3 1=good, 3=a bad)|1|2|2|Raspberry Pi is easier to combine with another program that can run on it than a Arduino. This is why the Raspberry Pi wins this criterium|
+
+Based on our findings we've concluded that it is the best case to go with a Raspberry Pi. Therefore we will do all development for this module for a Raspberry Pi.
+
+The choice for the keypad was an easy one: It is the most common keypad for microcontrollers/systems-on-a-chip and all of us already owned and used it in the past. It is also very simple to implement.
 
 ## Card detection
 In this module a MFRC522 RFID reader is used. More information about this RFID sensor can be found in [this wiki page](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor). 
@@ -136,9 +143,6 @@ The main goal of this feature is to give a signal when a RFID card is presented 
 ## Keypad
 
 The Keypad is used on this module as an extra security meassure. Normally with a RFID reader when a card is presented to the reader, and the card is correct, access is granted. But in situations where more security is requested the keypad can be included. On each card a PIN-code needs to be put, so that when a card is presented, the PIN can be read from the card. If the PIN matches the value put in by the user, access will be granted.
-
-### Connecting the keypad  
-For increased compatibility with the Raspberry Pi 1, the pins used will be changed in the near future. The new pins will be, from RIGHT to LEFT looking at the front of the keypad, WiringPI pin 2, 7, 9, 8, 4, 1, 16, 15
 
 ## E2E Tests
 RFID Card is presented:
