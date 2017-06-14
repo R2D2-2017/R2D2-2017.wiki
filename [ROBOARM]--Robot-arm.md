@@ -15,7 +15,7 @@ A robotic arm that consists of 3d printed materials.
 The design is based on the [ustepper](https://www.thingiverse.com/thing:1774473).
 The robot arm uses 3 servo motors to rotate on the x,y,z axis.
 It will be controlled via commands send to a parser via wireless communication.
-The robot will have a modulair socket at the end of it's arm, this can be used for multiple purposes such as different grippers.
+The robot will have a modulair I/O extender with pwm pins for different servo's at the end of it's arm, this can be used for multiple purposes such as different grippers.
 
 
 ## Required hardware
@@ -28,6 +28,7 @@ The robot will have a modulair socket at the end of it's arm, this can be used f
 - [RAMPS shield 1.4](http://reprap.org/wiki/RAMPS_1.4#Where_to_buy_RAMPS_1.4.2) (optional)
 - 3 [A4983 motor drivers](http://reprap.org/wiki/Stepstick#Where_to_buy.3F)
 - [Power Supply] **ADD LINK/ADD SPECS**
+
 
 ## Setup
 ##### With RAMPS shield
@@ -187,6 +188,9 @@ TODO ADD NEW E2E TEST**
 
 
 ## Current State
+
+**14-06-2017**
+TODO, Paul -> wifi, David arm, Matthijs i2c ,Chris/Annes 3dmap,jeroen switches(?)
 **08-06-2017**
 
 The project has been passed on to the next group. The first task will be the cleaning and ordering of the available hardware, this list wasn't complete. During this sprint the group will focus on optimisation and functionality. Adding wireless communication to control the robot, fixing the microswitches to optimize positioning and adding a modulair socket. 
