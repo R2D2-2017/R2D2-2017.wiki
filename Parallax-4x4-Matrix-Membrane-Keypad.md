@@ -14,5 +14,33 @@ Every column and row is connected to 1 of the 8 output pins as shown in the imag
 Each of the 16 keys has a button underneath it with 1 end connected to 1 row, and the other end connected to 1 column.  
 In order for the microcontroller to determine which button is pressed, it first needs to pull each of the
 four columns (pins 1-4) either low or high one at a time, and then poll the states of the four rows
-(pins 5-8). Depending on the states of the columns, the microcontroller can tell which button is pressed.  
-Example code to be added.
+(pins 5-8). Depending on the states of the columns, the microcontroller can tell which button is pressed.
+
+### Example code
+First the program sets the first column low. Then it loops through all rows to check which row outputs a low signal. This row is set as the activeRow.
+
+    pinMode(column[0], OUTPUT);
+    digitalWrite(column[0], 0);
+    for (int currentRow = 0; currentRow < rowSize; currentRow++) {
+        pinMode(row[currentRow], INPUT);
+        pullUpDnControl(row[currentRow], PUD_UP);
+        if (digitalRead(row[currentRow]) == 0) {
+            activeRow = currentRow;
+        }
+    }
+
+Then it does the same thing to check the active column, but instead of just setting the activeColumn it immediately returns the given key by calling keypad with the activeRow and the currentRow in the loop. With this return statement it jumps out of the loop to avoid unnecessary loops.
+
+    pinMode(row[activeRow], OUTPUT);
+    digitalWrite(row[activeRow], 0);
+    for (int currentCol = 0; currentCol < colSize; currentCol++) {
+        pinMode(column[currentCol], INPUT);
+        pullUpDnControl(column[currentCol], PUD_UP);
+        if (digitalRead(column[currentCol]) == 0) {
+            return keypad[activeRow][currentCol];
+        }
+    }
+
+If no key was found, the program will return the char 'h' instead to signify no key was pressed.
+
+    return 'h';
