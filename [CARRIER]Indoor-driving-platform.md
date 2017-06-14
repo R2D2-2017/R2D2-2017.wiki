@@ -86,6 +86,22 @@ class MotorControl:
 The raspberry pi zero is being used in the implementation.
 The serial port for the raspberry pi zero w is `/dev/ttyS0`
 The motor runs on a baudrate of 38400 and the bluetooth serial runs on a baudrate of 9600
+
+To control the motors the motorController class can be used. An example of how to use this class can be found below. The last send command will be repeated until another command is added.
+```
+controller = motorController("/dev/ttyS0", 38400);
+
+controller.forward(100);
+delay(500);
+controller.left(100);
+delay(1000);
+controller.right(100);
+delay(1000);
+controller.backward(100);
+delay(500);
+controller.stop();
+```
+
 ## Classes
 #### SerialCom
 Serial com is a simple generic class that uses wiringSerial.h
