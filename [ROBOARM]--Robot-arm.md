@@ -43,7 +43,7 @@ Connect the motor labeled "motor-X" to the pins labeled "X" in the orientation w
 **TODO NEW TEST EXAMPLE**
 
 **OUTDATED AS OF 08/06/2017**
-
+```c++
     #include "ky101.hh"
     #include "parser.hh"
     #include "robot-arm.hh"
@@ -129,16 +129,14 @@ Connect the motor labeled "motor-X" to the pins labeled "X" in the orientation w
       r.startup();
       return 0;
     }
-
-
-
-
+```
 
 ## E2E tests 
 TODO ADD NEW E2E TEST**
 
 ### AXIS-test
-      //TODO parser requires this hwlib fix - https://github.com/wovo/hwlib/pull/6
+```c++
+//TODO parser requires this hwlib fix - https://github.com/wovo/hwlib/pull/6
     hwlib::string<12> commandList[23] = {
             // Z axis test
             "Z 90",
@@ -169,6 +167,7 @@ TODO ADD NEW E2E TEST**
             "WAIT_S 2",
             "X -240"
     };
+```
 1. On boot of the machine we expect the robotic arm to reset it's start y position based on the micro switch.
 
 2. After 2 seconds the sequence will start and Z axis will turn 90 degrees and back with 2 seconds of wait time in between
@@ -191,6 +190,9 @@ TODO ADD NEW E2E TEST**
 
 **14-06-2017**
 TODO, Paul -> wifi, David arm, Matthijs i2c ,Chris/Annes 3dmap,jeroen switches(?)
+
+The wifi module can setup an access point that can be connected to. Opening a TCP socket to the arduino on port 333 works and is detected by the arduino. Receiving data currently returns an error from the ESP8266 however. This problem still needs to be researched to get fixed. To get the output of `hwlib::cout` on the wifi branch the baudrate is changed to 9600 to be able to work with the baudrate of the ESP8266.
+
 **08-06-2017**
 
 The project has been passed on to the next group. The first task will be the cleaning and ordering of the available hardware, this list wasn't complete. During this sprint the group will focus on optimisation and functionality. Adding wireless communication to control the robot, fixing the microswitches to optimize positioning and adding a modulair socket. 
