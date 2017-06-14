@@ -34,6 +34,8 @@ This is a Rosbee platform controlled with a Raspberry Pi zero w. We have made it
 
 The platfrom can be controlled by pairing your phone or any other bluetooth serial capable device. And using a bluetooth serial app to send commands like `FORWARD`, `BACKWARDS`, `LEFT`, `RIGHT`
 
+## Video
+[Link](https://www.youtube.com/watch?v=0I-G7ZGYIOo&feature=youtu.be)
 
 ## Available hardware
 The platform, current motors and sonar sensor can be found in the epsilon cabiten in the TI-lab.
