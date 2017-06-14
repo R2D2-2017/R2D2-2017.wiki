@@ -142,7 +142,7 @@ Stop both motors.
 This class is used to send commands and opens a serial port at given portname and baudrate. 
 
 #### sendCommand(char hexCommand, int speed)
-Sends command to Qik in startinbit-deviceId-hexCommand-speed order.  
+Sends command to Qik in startbit-deviceId-hexCommand-speed order.  
 
 (TODO: Write the classes and what they do/why they are there (doxygen))
 
@@ -154,6 +154,9 @@ Sends command to Qik in startinbit-deviceId-hexCommand-speed order.
 
 #### SerialCom
 We chose to use a class for serial communication instead of only using the methods WiringSerial.h gives us. The reason why we made a class is to scope the wiringSerial methods to our needs like reading commands and writing strings.
+
+#### MotorController and Motor 
+For these classes is decided to use wiringSerial. After research this seemed to be the only way to open a serial port on the Raspberry Pi zero W with gpio support. 
 
 ## Wikis
 - [12v DC Motor](https://github.com/R2D2-2017/R2D2-2017/wiki/ET-SGM51-B-Gear--Motor)
