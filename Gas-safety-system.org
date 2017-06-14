@@ -32,7 +32,8 @@ Gives an alarm when any of the gasses reach a value that is to high
 Due to the delayed delivery of the MQ3,4,5 sensors we used a potentiometer as a replacement for the actual sensor, this will deliver the same analog value and will simulate the sensor. When we received the sensors a final test was recorded for the MQ5 Sensor with the use of an alcoholic beverage. [[https://www.youtube.com/watch?v=spk11DO-e80&feature=youtu.be]]
 
 ** Sprint 2
-The Alarm can turn on the speaker when the current gas measurement value is higher then the threshold gas value.
+The Alarm can turn on the speaker and led when the current gas measurement value is higher then the threshold gas value.
+[[https://i.imgur.com/7hcnEpw.jpg]]
 
 
 ** Hardware setup
