@@ -353,3 +353,5 @@ These tests use the same graph as specified in the e2e tests for NAVSYS-01. Make
     - The highlighted node will turn green.
 7. If you selected a start and end node:
     - Vertices between the nodes will be colored blue to show the shortest path from the start node to the end node.
+8. If you click the left mouse button or touch the touchscreen and move the cursor in a direction: 
+    - The screen should move in that direction
