@@ -39,7 +39,42 @@ _Last updated on 08/06/2017_
 
 ## Future plans
 
-- none yet
+Need to implement The following checks/error handles
+
+| Check/error handles| Implemented?  |
+| ------------------ |:-------------:|
+| 1                  |no             |
+| 2                  |no             |
+| 3                  |no             |
+| 4                  |no             |
+| 5                  |no             |
+
+User input:
+
+1. Check: Start and end node cannot bet the same. 
+Possible error massage: Start node cannot be the same as the end node. Please select a different end node.
+
+Server input:
+
+2. Check: path between nodes not possible.
+Possible error massage: Path is not possible because end node is outside grit of start node.
+
+Communication error:
+
+3. Check: no communication with server
+Possible error massage: Cannot connect to server.
+
+4. Check: No internet connection 
+Possible error massage: No internet available.
+
+Generic errors/checks
+
+5. Check: Something went wrong on the server side
+Possible error massage: Something went wrong please re-enter your path.
+
+6. Check: Something went wrong on the client side
+Possible error massage: Something went wrong please re-enter your path.
+
 
 
 ## Requirements
