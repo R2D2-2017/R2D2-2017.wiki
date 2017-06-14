@@ -25,7 +25,8 @@ The robot will have a modulair socket at the end of it's arm, this can be used f
 - [Arduino Due] **ADDLINK**
 - [Microswitches] **ADDLINK**
 - [KY-010 Optical broken module **templink**](https://tkkrlab.nl/wiki/Arduino_KY-010_Optical_broken_module)
-- [SHIELD MODULE OR HBRIDGES] *ADD LINK**
+- [RAMPS shield 1.4](http://reprap.org/wiki/RAMPS_1.4#Where_to_buy_RAMPS_1.4.2) (optional)
+- [A4983 motor drivers](http://reprap.org/wiki/Stepstick#Where_to_buy.3F)
 - [Power Supply] **ADD LINK/ADD SPECS**
 
 ## Setup
