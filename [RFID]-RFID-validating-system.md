@@ -29,6 +29,8 @@ We then looked at whether it is possible to use the option. Then we estimated th
 
 Based on our findings we've concluded that it is the best case to go with a Raspberry Pi. Therefore we will do all development for this module for a Raspberry Pi.
 
+The choice for the keypad was an easy one: It is the most common keypad for microcontrollers/systems-on-a-chip and all of us already owned and used it in the past. It is also very simple to implement.
+
 
 
 ## Mysql Database
@@ -89,7 +91,7 @@ If any changes are made to the table, you should export it. Especially at the en
 
 ### Code
 
-For the code to work you will need a configuration file in the build folder of the cmake project called "database-config.txt". The following lines should be in this file.
+For the code to work you will need a configuration file in the build folder of the CMake project called "database-config.txt". The following lines should be in this file.
 
     IP: <the ip of the mysql database>
     USERNAME: <the username of the newly created user>
@@ -128,7 +130,7 @@ We got a comment from the leads about not putting passwords in code. This is wha
 
 ## Led controller
 
-the main goal of this feature is to give a signal when a RFID card is presented to the card reader. This signal is in the form of al led that turns on/off. During development the decision was made to have the time of the led be variable. This makes it easier to use the led in different places on different timers. For the same reason the pin number for the led was made variable to have easy use for multiple led’s.  
+The main goal of this feature is to give a signal when a RFID card is presented to the card reader. This signal is in the form of a led that turns on/off. During development the decision was made to have the time of the led be variable. This makes it easier to use the led in different places on different timers. For the same reason the pin number for the led was made variable to have easy use for multiple led’s.  
 
 
 ## Keypad
