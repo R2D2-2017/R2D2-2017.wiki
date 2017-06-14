@@ -22,7 +22,7 @@ Gives an alarm when any of the gasses reach a value that is to high
 - MQ-5 (LPG or propane and butane)
 - MQ-7 (CO)
 - SD card module (for saving the log file)
-- Sd card
+- Sd card : (Owner Paul)
 - LED
 - M-LSP-12 (speaker)
 
