@@ -36,6 +36,7 @@ For a more detailed explanation look further on the page for the [Current State]
 - [RAMPS shield 1.4](http://reprap.org/wiki/RAMPS_1.4#Where_to_buy_RAMPS_1.4.2) (optional)
 - 3 [A4983 motor drivers](http://reprap.org/wiki/Stepstick#Where_to_buy.3F)
 - [Power Supply] **ADD LINK/ADD SPECS**
+- [ESP8266](https://www.tinytronics.nl/shop/nl/communicatie/rf(id)-wifi-bt/esp8266-wifi-module-esp-12f-4mb)
 
 
 ## Setup
