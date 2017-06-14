@@ -52,6 +52,7 @@
 24. [ESP8266 Wifi Module](https://github.com/R2D2-2017/R2D2-2017/wiki/ESP8266-Wifi-module)
 25. [M-LSP-12 speaker](https://github.com/R2D2-2017/R2D2-2017/wiki/M-LSP-12)
 26. [Parallax 4x4 Matrix Membrane Keypad](https://github.com/R2D2-2017/R2D2-2017/wiki/Parallax-4x4-Matrix-Membrane-Keypad)
+27. [MCP23017 I/O Extender](https://github.com/R2D2-2017/R2D2-2017/wiki/MCP23017)
 
 *Software*
 1. [Restfull API's in cpp](https://github.com/R2D2-2017/R2D2-2017/wiki/restfull-Api's-in-cpp)
