@@ -27,6 +27,7 @@ The current state of the development of this module:
 - Touchscreen is functioning
 - Case made for the touchscreen with a 3D-printer
 - Protocol class created with commands to send between the client and server
+- Nodes, pathnodes and vertices can be send using a packet from sfml
 - Selecting node on touchscreen
 - Fullscreen on touchscreen
 - Selecting start and end node by touch input
