@@ -20,7 +20,7 @@ The current state of the development of this module:
 - Node class available
 - Graph class available
 - Vertices class available
-- coordinates class available
+- Coordinates class available
 - Implementation A* algorithm is done
 - Implementation graph storage is done
 - Implementation graph factory is done
