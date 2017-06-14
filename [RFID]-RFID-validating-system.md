@@ -139,3 +139,16 @@ The Keypad is used on this module as an extra security meassure. Normally with a
 
 ### Connecting the keypad  
 For increased compatibility with the Raspberry Pi 1, the pins used will be changed in the near future. The new pins will be, from RIGHT to LEFT looking at the front of the keypad, WiringPI pin 2, 7, 9, 8, 4, 1, 16, 15
+
+## E2E Tests
+RFID Card is presented:
+- If the system is waiting for an ID card: System detects the RFID Card and outputs ID to console
+- If the system is not waiting for an ID card: card is ignored, system does not react to it
+
+Key is pressed on the keypad:
+- If the system is not waiting for a keypress: keypress is ignored, system does not react to it
+- If the system is waiting for a keypress: The system reads the key pressed, shows the pressed key in the console, the system encrypts the ID using RSA, the system makes a connection to the database, the database is checked for the ID
+
+ID checking:
+- If there is a match the system sends debug output to the terminal to signify that it's recognized. The system waits for another RFID card
+- If there is no match the system sends debug output to the terminal to signify that it's not in the database. The system waits for another RFID card
