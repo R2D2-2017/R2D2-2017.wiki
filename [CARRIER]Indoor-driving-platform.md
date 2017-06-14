@@ -1,7 +1,21 @@
 # IDP (Indoor Driving Platform)
 _codename: INDRPLTF_
 [Trello Link](https://trello.com/c/LgQmqt7q/203-indrpltf-indoor-driving-platform)
-
+## Table of contents
+* [Description](#description)
+* [Functionalities](#functionalities)
+* [Required Hardware](#required-hardware)
+* [Current state](#current-state)
+* [Videos](#video)
+* [Available hardware](#available-hardware)
+* [Code](#code)
+* [Classes](#classes)
+* [Usage Guide](#usage-guide)
+* [Software decisions](#software-decisions)
+* [E2E tests](#e2e-tests)
+* [Handy Wikis](#wikis)
+* [Future tasks](#future-possibilities/aspirations)
+---
 ## Description
 A platform that can drive forward, backward and rotate.
 By using bluetooth serial as a communication
@@ -32,7 +46,7 @@ By using bluetooth serial as a communication
 ## The platform
 This is a Rosbee platform controlled with a Raspberry Pi zero w. We have made it possible to communicate to the Rosbee's motor controller via a raspberry pi. Now we can have a multitasking processor that controles the platform, can revise and process sensor data. Later in this project we can power the Raspberry Pi with the battery from the Rosbee. So it can drive without any cables attached to it. This is a proof of concept hopefully we can use bigger, stronger and preciser motors in the future. 
 
-The platfrom can be controlled by pairing your phone or any other bluetooth serial capable device. And using a bluetooth serial app to send commands like `FORWARD`, `BACKWARDS`, `LEFT`, `RIGHT`
+The platform can be controlled by pairing your phone or any other bluetooth serial capable device. And using a bluetooth serial app to send commands like `FORWARD`, `BACKWARDS`, `LEFT`, `RIGHT`
 
 ## Video
 [Link](https://www.youtube.com/watch?v=0I-G7ZGYIOo&feature=youtu.be), [second test](https://www.youtube.com/watch?v=Pdj00al9pRo&feature=youtu.be)
@@ -45,7 +59,7 @@ The platform, current motors and sonar sensor can be found in the epsilon cabite
 ![controller](http://i.imgur.com/8FOqEwJ.jpg)
 
 ## Code
-#### Old python implementation
+### Old python implementation
 This is Python code that is used to control the motors.
  
 Where (( serial = serial.Serial("/dev/ttyAMA0", 38400, timeout=0.5) ))
