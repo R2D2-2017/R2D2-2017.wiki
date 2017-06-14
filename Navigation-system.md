@@ -38,7 +38,7 @@ The following items are in progress:
  - The API is able to send a graph and a general message
  - Implementation of drawing the graph
 
-_Last updated on 08/06/2017_
+_Last updated on 14/06/2017_
 
 
 ## Future plans
