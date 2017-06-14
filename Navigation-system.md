@@ -314,10 +314,10 @@ Vertices:
 Steps That have to be taken (in order):
 1. Check if the file on the server with the nodes and vertices is correct.
 2. Start the server
-    - The terminal window with the server should now show "Starting server" as text
+    - The terminal window with the server should now show "Starting server"
 3. Start the client
-    - The terminal window with the server should now show "New client hype" as text
-    - The terminal window with the server should now show "Hooray, you received a package" as text twice
+    - The terminal window with the server should now show "New client hype"
+    - The terminal window with the server should now show "Hooray, you received a package" twice
     - A secondary window should open and show the full graph with nodes(circles), names and vertices(lines)
     - In the terminal window with the client the following line should appear "press Left to enter route information"
 4. While looking at the screen that is showing the graph and having it selected, press the arrow left key
