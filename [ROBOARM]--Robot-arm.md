@@ -3,12 +3,13 @@
 
 ## Table of contents
 1. [Description](#description)
-2. [Setup](#setup)
-3. [Functionalities](#functionalities)
-4. [Usage example](#current-usage-example)
-5. [E2E tests](#e2e-tests)
-6. [Module and Backlog-items](#module-and-backlog-Items)
-7. [Current State](#current-state)
+2. [Current State List](#current-state-list)
+3. [Setup](#setup)
+4. [Functionalities](#functionalities)
+5. [Usage example](#current-usage-example)
+6. [E2E tests](#e2e-tests)
+7. [Module and Backlog-items](#module-and-backlog-Items)
+8. [Current State](#current-state)
 
 ## Description
 A robotic arm that consists of 3d printed materials.
@@ -17,6 +18,13 @@ The robot arm uses 3 servo motors to rotate on the x,y,z axis.
 It will be controlled via commands send to a parser via wireless communication.
 The robot will have a modulair I/O extender with pwm pins for different servo's at the end of it's arm, this can be used for multiple purposes such as different grippers.
 
+## Current State List
+For a more detailed explanation look further on the page for the [Current State](#current-state).
+- IO Extender functionality
+- Wifi module sets up access point and detects connections
+
+**TODO:**
+- Proper TCP connection handling to receive commands
 
 ## Required hardware
 - [3 Stepper motors](https://www.hobbyelectronica.nl/product/nema-17-stappen-motor-wt42byghw811/?gclid=CjwKEAjw3pTJBRChgZ3e7s_YhAkSJAASG9VrX_Rxfr1OJ5I6H160vzOV55bamqj2N2P8ucvUACA-thoCdRDw_wcB)
