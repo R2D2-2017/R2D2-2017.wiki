@@ -26,10 +26,15 @@ The robot will have a modulair socket at the end of it's arm, this can be used f
 - [Microswitches] **ADDLINK**
 - [KY-010 Optical broken module **templink**](https://tkkrlab.nl/wiki/Arduino_KY-010_Optical_broken_module)
 - [RAMPS shield 1.4](http://reprap.org/wiki/RAMPS_1.4#Where_to_buy_RAMPS_1.4.2) (optional)
-- [A4983 motor drivers](http://reprap.org/wiki/Stepstick#Where_to_buy.3F)
+- 3 [A4983 motor drivers](http://reprap.org/wiki/Stepstick#Where_to_buy.3F)
 - [Power Supply] **ADD LINK/ADD SPECS**
 
 ## Setup
+##### With RAMPS shield
+Connect the RAMPS shield to the arduino due.
+Connect the 3 A4983 motor drivers to the bottom 3 slots
+Connect the motor labeled "motor-X" to the pins labeled "X" in the orientation with the openings in the header towards the A4983 motor driver. Do the same with Y and Z.
+
 **TODO NEW SETUP EXPLENATION**
 
 
