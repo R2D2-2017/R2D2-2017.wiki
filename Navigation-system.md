@@ -240,7 +240,7 @@ Vertices:
 (D)-(A)[1]  
 
 include:  
-- #include <iostream>  
+- #include "iostream" //With the normal arrow like brackets it disapears on the wiki  
 - #include "graph.hh"  
 - #include "graph-factory.hh  
 - #include "graph-input.hh"  
@@ -312,10 +312,10 @@ Vertices:
 
 
 Steps That have to be taken (in order):
-1. Load database of graph on the server.  
-2. Run server.  
-3. Run clients. 
-4. Request  graph from  the server.  
+1. Check if the file on the server with the nodes and vertices is correct.
+2. Start the server
+3. Start the client
+4. 
 5. Display requested graph on touchscreen of connected clients.  
 6. Select  two nodes from the graph and send them to the server.  
 7. Choose A and G.  
