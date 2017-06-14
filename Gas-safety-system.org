@@ -33,7 +33,7 @@ Due to the delayed delivery of the MQ3,4,5 sensors we used a potentiometer as a 
 
 ** Sprint 2
 The Alarm can turn on the speaker and led when the current gas measurement value is higher then the threshold gas value.
-[[https://i.imgur.com/7hcnEpw.jpg]]
+[[https://i.imgur.com/ANTH8kU.jpg]]
 
 
 ** Hardware setup
