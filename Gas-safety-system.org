@@ -128,6 +128,9 @@ List of e2e tests needed to complete the GAS safety system.
 ** Implementation details
 Expands upon the module, adding the mq4 and mq7 gass sensor, and implements data processing to a filesystem on the SD-card. The filesystem will contain a configuration file where settings as threshold, sample rate and log size can be defined. In addition to the LED, the alarm is expanded upon using a speaker to produce sound.
 
+** Classes
+Speaker: We made this class, because we needed a sound to be produced. When the gas measurement is higher than the threshold to alarm the users.
+
 ** Tests
 
 - The MQ-4 ppm value is the same as the Alcohol testing device.
