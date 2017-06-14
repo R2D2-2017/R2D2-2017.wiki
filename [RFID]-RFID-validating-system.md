@@ -5,7 +5,8 @@ The current state of the development of this module:
 - The Database connection can be established
 - Led blinks for 5 sec when RFID card detected
 - Basic encryption
-- Database can send a echo 
+- Database can send an echo
+- Program can read single inputs from the keypad and display the pressed key on screen
 
 _Last updated on 5/30/2017_
 
