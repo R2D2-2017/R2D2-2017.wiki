@@ -53,6 +53,82 @@ Connect the motor labeled "motor-X" to the pins labeled "X" in the orientation w
 
 ## Current Usage example
 
+```c++
+#include "ky101.hh"
+#include "parser.hh"
+#include "robot-arm.hh"
+#include "stepper.hh"
+#include "wrap-hwlib.hh"
+#include "robotarmtester.hh"
+
+int main() {
+    WDT->WDT_MR = WDT_MR_WDDIS;
+    hwlib::string<12> commandList[] = {
+            // Reset
+            "RESET 1",
+
+            // Z axis test
+            "WAIT_S 2", "Z 90", "WAIT_S 2", "Z -90", "WAIT_S 2",
+
+            // Y axis test
+            "Y 90", "WAIT_S 2", "Y -45", "WAIT_S 2",
+
+            // X axis test
+            "X 45", "WAIT_S 2", "X -45", "WAIT_S 2",
+
+            // Reset
+            "RESET 1",
+    };
+
+    auto ky101Pin = hwlib::target::pin_in(hwlib::target::pins::d14);
+
+    auto ENX = hwlib::target::pin_out(2, 6); //d38
+    auto stepX = hwlib::target::pin_out(hwlib::target::pins::a0);
+    auto dirX = hwlib::target::pin_out(hwlib::target::pins::a1);
+    auto ENY = hwlib::target::pin_out(hwlib::target::pins::a2);
+    auto stepY = hwlib::target::pin_out(hwlib::target::pins::a6);
+    auto dirY = hwlib::target::pin_out(hwlib::target::pins::a7);
+
+    auto ENZ = hwlib::target::pin_out(hwlib::target::pins::a8);
+    auto stepZ = hwlib::target::pin_out(hwlib::target::pins::d46);
+    auto dirZ = hwlib::target::pin_out(hwlib::target::pins::d48);
+
+    auto xLimitSwitch = hwlib::target::pin_in(hwlib::target::pins::d3);
+    auto yLimitSwitch = hwlib::target::pin_in(hwlib::target::pins::d2);
+
+    Ky101 ky101(ky101Pin);
+    Stepper x(dirX, stepX, ENX);
+    Stepper y(dirY, stepY, ENY);
+    Stepper z(dirZ, stepZ, ENZ);
+    RoboArm::RobotArmController robotarm(x, y, z, xLimitSwitch, yLimitSwitch, ky101);
+
+
+    hwlib::cout << "START SEQUENCE" << "\r\n";
+    robotarm.enable();
+
+    robotarm.startup(); // resets the robot position
+    hwlib::cout << "Position has been reset" << "\r\n";
+
+    using namespace RoboArm::Parser;
+    for (const auto &command : commandList) {
+        Status result = parseCommand(command, robotarm);
+
+        switch (result) {
+            case Status::SyntaxError:
+                hwlib::cout << "Syntax error" << "\r\n";
+                break;
+            case Status::Successful:
+                break;
+        }
+    }
+
+    robotarm.disable();
+    hwlib::cout << "END SEQUENCE" << "\r\n";
+
+    return 0;
+}
+```
+
 ## E2E tests 
 
 ```c++
