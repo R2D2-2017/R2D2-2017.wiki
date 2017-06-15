@@ -155,15 +155,15 @@ riotation of length2:
 
 Los daarvan: De positie van joint2 kan bepaald worden als volgt:
 
-Apart from that: The position of joint2 can be determined as the following:
+Apart from that the position of joint2 can be determined as the following:
 
-position Length 2:
+position Length 2
  `J2 = (A1 * cos(R1), A1 * sin(R1)) = (-9.6, 15.8)`
 
 
 Position of the end effector can be determined as the following: 
 
-Position end effector:
+Position end effector
  `P = (J2x + A2 * cos(R2), J2y + A2 * sin(R2)) = (10.0, 20.0)`
 
 
