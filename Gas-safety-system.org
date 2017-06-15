@@ -118,7 +118,7 @@ List of e2e tests needed to complete the GAS safety system.
 
 * Backlog Item 2
 ** Implementation details
-Expands upon the module, adding the mq4 and mq7 gass sensor, and implements data processing to a filesystem on the SD-card. The filesystem will contain a configuration file where settings as threshold, sample rate and log size can be defined. In addition to the LED, the alarm is expanded upon using a speaker to produce sound.
+Expands upon the module, changing the way data read with the mq-5 sensor is shown, and implements data processing to a filesystem on the SD-card. The filesystem will contain a data file named data.txt this will contain all read sensor data. And all read data is now in percentage instead of volt. Also in addition to the LED, the alarm is expanded upon using a speaker to produce sound.
 
 ** Classes
 Speaker: We made this class, because we needed a sound to be produced. When the gas measurement is higher than the threshold to alarm the users.
