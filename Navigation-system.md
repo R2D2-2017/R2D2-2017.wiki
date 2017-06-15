@@ -12,7 +12,6 @@ The graph database containing node information is stored on an SD card in the Ra
 When booted, the program requests an input. You can either request nodes, request vertices and request path.
 Request nodes and request vertices print respectively print the nodes or vertices, while request path requires further input in the start and goal node. Once the input has been received, the server returns the path from the start node to the goal node.
 
-
 ## Current State
 
 The current state of the development of this module:
@@ -34,12 +33,11 @@ The current state of the development of this module:
 
 The following items are in progress:
 - Implementation of the API
- - SFML network library will be used, i.e. the TCP socket functionality
- - The API is able to send a graph and a general message
- - Implementation of drawing the graph
+- SFML network library will be used, i.e. the TCP socket functionality
+- The API is able to send a graph and a general message
+- Implementation of drawing the graph
 
 _Last updated on 14/06/2017_
-
 
 ## Future plans
 
@@ -79,24 +77,19 @@ Possible error massage: Something went wrong please re-enter your path.
 6. Check: Something went wrong on the client side
 Possible error massage: Something went wrong please re-enter your path.
 
-
-
 ## Requirements
 - Maximum route calculation time: 2s
 - Minimum screen resolution: 320x240
 - Minimum screen diagonal: 5"
 
-
 ## Functionalities
 ### External functionalities
 - Plans a route between nodes
 - Take user input from a touchscreen (a list of nodes to visit)
-- Displaying calculated route based on user input
-
+- Display a calculated route based on user input
 
 ### Internal functionalities
 - Consults a local graph database for node connection info
-
 
 ## Required hardware
 - [HDMI 7 inch 800x480 display](https://www.kiwi-electronics.nl/7-inch-raspberry-pi-dsi-touchscreen-display)
@@ -114,13 +107,12 @@ Possible error massage: Something went wrong please re-enter your path.
 The factory creates nodes found in the node file by executing the runNodeFactory() function and adds them to a vector of nodes.
 After this process is finished the factory  runs through the vertices file.
 
-The proces of creating the vertices is done by  executing the runVerticeFactory() function. By matching the given names in the file  with the nodes already stored in the graph, the vertices are constructed with the matched nodes and added to a vector of vertices.
+The process of creating the vertices is done by  executing the runVerticeFactory() function. By matching the given names in the file  with the nodes already stored in the graph, the vertices are constructed with the matched nodes and added to a vector of vertices.
 
 The two functions described above return respectively a vector of nodes and a vector of vertices.
 The nodes and vertice vectors of the graph are set with the output of these function. After this process the empty graph passed too the function is filled with nodes and vertices.
 
-Until recently the graph was created by both the server and client. Now it is only done by the server. The client can then request the created graph from the server using the following two commands: command::requestNodes and command::requestVertices. This makes the server send the graph to the client so that the client can then put the nodes and vertices into a graph and save it. The way it was done previously was more cpu intensive. It was creating a string from the vertice and node information and sending that. This information was received by the client to be put into a file. Then the client would read that file again and create a graph using the filefactory. This required a lot of extra work to be done by the cpu.
-
+Until recently the graph was created by both the server and client. Now it is only done by the server. The client can then request the created graph from the server using the following two commands: command::requestNodes and command::requestVertices. This makes the server send the graph to the client so that the client can then put the nodes and vertices into a graph and save it. The way it was done previously was more cpu intensive. It was creating a string from the vertice and node information and sending that. This information was received by the client to be put into a file. Then the client would read that file again and create a graph using the filefactory. This required a lot of extra work to be done by the CPU.
 
 ## Design choices graph-factory
 
@@ -135,19 +127,16 @@ The graph factory takes care of creating the graph. This class contains the foll
 And the following private functions:
 - Param[in]nodeFilePath path to node file  
 - std::vector<Node>  RunNodeFactory(std::string nodeFilePath);  
- - This function takes care of initializing the nodes of a graph at runtime by filling them with data read from the specified node file.
+- This function takes care of initializing the nodes of a graph at runtime by filling them with data read from the specified node file.
 - Param[in]verticeFilePath path to vertice file,  
 - Param[in]nodes list of node,  
 - std::vector<Vertice> RunVerticeFactory(std::string verticeFilePath, std::vector<Node> nodes);  
- - This function takes care of initializing the vertices of a graph at runtime by filling them with data read from the specified vertice file.
+- This function takes care of initializing the vertices of a graph at runtime by filling them with data read from the specified vertice file.
 
+## Raspberry Pi
 
-
-## Raspberry pi
-
-In this module the Raspberry Pi is set-up with the PIXEL desktop environment. In the environment SFML is installed and modules can be build. The installation instructions for sfml can be found [here](https://www.sfml-dev.org/tutorials/2.4/start-linux.php) 
-The Rpi can be connected over SSH with an ethernet cable using the IP-adress of the Rpi. The raspberry pi will be paired with a [touch screen interface](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-pi-7%22-touch-screen). Information can be found on the wiki.
-
+In this module the Raspberry Pi is set-up with the PIXEL desktop environment. SFML had been installed as a package. The installation instructions for SFML can be found [here](https://www.sfml-dev.org/tutorials/2.4/start-linux.php) 
+The RPi can be connected over SSH with an ethernet cable using the IP-adress of the RPi. The Raspberry Pi has been paired with a [touch screen interface](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-pi-7%22-touch-screen). Information can be found on the wiki.
 
 ## Storage format
 
@@ -156,27 +145,25 @@ There are two files. One for nodes and one for vertices.
 The format for storing a node is	 (Name)[x,y]
 The format for storing a vertice is (name)-(name)[weight]
 
-If the entries are entered manual (this means not by the dumpGraphToDisk() function) make sure not to end the files with a newline.
-
+If the entries are entered manual (this means not by utilizing the dumpGraphToDisk() function) make sure not to end the files with a newline.
 
 ## The process of storing a graph
 
 The function dumpGraphToDisk(nodeFilePath, verticeFilePath) in the graph-class can be used to save the graph to the specified files 
-This function will iterate over all the nodes and vertices contained in the vectors of the graph. For each element a formatted string will be made containing the necessary data to rebuild the graph on next start up. Depending on the type of  data(node or vertice) the data  will be written to the nodes or the vertices file.
-
+This function will iterate over all the nodes and vertices contained in the vectors of the graph. For each element a formatted string will be made containing the necessary data to rebuild the graph on next start up. Depending on the type of data (node or vertice) the data will be written to the nodes or the vertices file.
 
 ## Design choices graph-input
 
-The graph input takes care of handling user input to  the graph.
+The graph input takes care of handling user input to the graph.
 This class contains the following public functions:
 
-param[in] graph&  
-void getNodeEntryFromScreen(Graph & graph);  
+    param[in] graph&  
+    void getNodeEntryFromScreen(Graph & graph);  
 
 This functions handles node input from the terminal.
 
-param[in] graph&  
-void getVerticeEntryFromScreen(Graph & graph);
+    param[in] graph&  
+    void getVerticeEntryFromScreen(Graph & graph);
   
 This functions handles vertice input from the terminal.
 
@@ -196,26 +183,26 @@ So far the newly implemented protocol has the following commands:
 - requestPath
 - responsePath
 
-The none command was created for the compiler. It gave warnings about initialization if a command was created but not initialized. Every request or response send to a server or client should contain one of these commands to make sure the system knows what data to send or receive.
+The none command was created for the compiler. It gave warnings about initialization if a command was created but not initialized. Every request or response sent to a server or client must contain one of these commands to make sure the system knows what kind of data to send or receive.
 
-These enum type names have ben chosen because they indicate what information is being send with ease. Using numbers or a string might not make it as clear what is asked of the client or server. Seeing command::requestVertices in the code makes it very easy to see that it is checking for a command that indicates that (in this case) a client wants the vertices of a graph.
+These enum type names have been chosen because they indicate what information is being send with ease. Using numbers or a string might not make it as clear what is asked of the client or server. Seeing command::requestVertices in the code makes it very easy to see that it is checking for a command that indicates that (in this case) a client wants the vertices of a graph.
 
 ## Using packets
 
-In sfml the `sf::Packet` can be used to create packets to send back and forth over the network between server and clients. These packets can be filled with information using the `operator<<` for a `sf::Packet` and the item you are trying send. The `operator<<` has been created for the following classes: Node, PathNode, Coordinate, (struct) StartEndNoteData, (enum class) command and Vertice. They can be used to fill the packet with data.
+In SFML the `sf::Packet` can be used to create packets to send back and forth over the network between server and clients. These packets can be filled with information using the `operator<<` for a `sf::Packet` and the item you are trying send. The `operator<<` has been overloaded for the following classes: Node, PathNode, Coordinate, (struct) StartEndNoteData, (enum class) command and Vertice. They can be used to fill the packet with data.
 
-The same can be done to get data from a packet. In that case the `operator>>` should be used. This has been created for the classes mentioned above. The operators can be created for other data types as well if needed. Another `operator>>` that has been implemented is one for sending vectors. The so far implemented types of vectors are: PathNode, Node and Vertice. This has been done to make sending the vertices and nodes for a graph using a packet very easy to do. The `operator<<` for those vectors has also been implemented.
+The same can be done to get data from a packet. In that case the `operator>>` should be used. These operators have also been overloaded for the classes mentioned above. The operators can be created for other data types as well if needed. Another `operator>>` that has been implemented is one for sending vectors. The so far implemented types of vectors are: PathNode, Node and Vertice. This has been done to make sending the vertices and nodes for a graph using a packet very easy to do. The `operator<<` for those vectors has also been implemented.
 
-This way of communicating between client and server has been chosen because it makes sure that both systems have the exact same data to work with. This gives the system all the options the classes have. Using a string or something else to give data means you would need to construct the string and take it apart again to put it in the correct data format. This costs extra cpu time and is totally not necessary. 
+This way of communicating between client and server has been chosen because it makes sure that both systems have the exact same data to work with. This gives the system all the options the classes have. Using a string or something else to give data means you would need to construct the string and take it apart again to put it in the correct data format. This costs extra CPU time and is totally not necessary. 
 
 ## Selecting node
 
-A node can be selected by using the touch screen or the mouse. When a node is selected it will turn yellow. Under a selected node 2 buttons will appear. The user can use these buttons to select whether the selected node is the start or the end of the rout that the server needs to calculate. 
+A node can be selected by using the touch screen or the mouse. When a node is selected it will turn yellow. When a node has been selected, 2 buttons will appear under the node. The user can use these buttons to select whether the selected node is the start or the end of the route that the server needs to calculate. 
 
-To deselect the node the user can select a other node (this wil make this the new selected node and deselect the previous node) or you can press a empty space on the screen to have noting selected. When noting is selected the buttons to select the start or end node will be transparent(invisible). When a node is selected the buttons will move to be under this selected node and they will turn visible again. When the button is invisible they will not work.
+To deselect the node, the user can select another node (this will make this the new selected node and deselect the previous node) or you can press a empty space on the screen to have nothing selected. When noting is selected the buttons to select the start or end node will be transparent (invisible). When a node is selected the buttons will move to be under this selected node and they will turn visible again. When the button is invisible they will not work.
   
 ## Touchscreen
-The onscreen graph can be moved around using the touch capabilities of the touchscreen or using the mouse, though using touch is not working as intended yet. When touch is used and a finger is put on the touchscreen, the touchscreen will firstly detected a click and only then move the mouse around. This is a problem for how the view port works at the moment. This might be fixed by using the Touch library provided in the sfml library but this has not been tested yet. Also the package manager of Raspbian does only support sfml version 2.1.0 which does not support touch yet. So the newest version of sfml should be downloaded form the site.
+The on-screen graph can be moved around using the touch capabilities of the touchscreen or using the mouse, though using touch is not working as intended yet. When touch is used and a finger is put on the touchscreen, the touchscreen will firstly detected a click and only then move the mouse around. This is a problem for how the view port works at the moment. This could be fixed by using the Touch library provided in the SFML library but this has not been tested yet. Also the package manager of Raspbian does only support SFML version 2.1.0 which does not support touch yet. So the newest version of SFML should be downloaded from the site.
 
 ## Unit test 1 adding and saving nodes and vertices
 
@@ -271,7 +258,7 @@ The following sections will explain the e2e tests for the backlog items. First h
 ### Graph
 
 Before  running the test make sure the database contains the following graph:  
-This is done by pasting the following nodes and verticess' in their corresponding  files. 
+This is done by pasting the following nodes and vertices in their corresponding  files. 
 (make sure to not end the files with a newline)  
 
 Nodes:  
@@ -316,7 +303,7 @@ Vertices:
 
 ### NAVSYS-01
 
-Steps That have to be taken (in order):
+Steps that have to be taken (in order):
 1. Check if the file on the server with the nodes and vertices is correct.
 2. Start the server
     - The terminal window with the server should now show "Starting server"
