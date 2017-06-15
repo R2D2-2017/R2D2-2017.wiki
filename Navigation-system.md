@@ -371,22 +371,22 @@ These tests use the same graph as specified in the e2e tests for NAVSYS-01. Make
 Following will be the E2E tests for the 3rd backlog-item of the navsys module.
 
 1. If the system is plugged in:
- - A database connection is made and an echo will appear in a messagebox on the SFML window.
+    - A database connection is made and an echo will appear in a messagebox on the SFML window.
 2. If the connection with the database can not be made:
- - Every 5 seconds the system will try to connect again and an echo will appear in the messagebox on the SFML window.	
+    - Every 5 seconds the system will try to connect again and an echo will appear in the messagebox on the SFML window.
 3. If you select a node on the touchscreen:
- - The node will be turned yellow untill anywhere on the screen (other than the selected node) is pressed.
- - A option window will appear if the node has to be a start or end node.
+    - The node will be turned yellow untill anywhere on the screen (other than the selected node) is pressed.
+    - A option window will appear if the node has to be a start or end node.
 4. If you deselect a node:
- - The selected node will turn to it's original color.
- - The option buttons will become invisable.
+    - The selected node will turn to it's original color.
+    - The option buttons will become invisable.
 5. If you select that the node has to be a start destination:
- - The selected node will turn green.
+    - The selected node will turn green.
 6. If you select that the node has to be a end destination:
- - The selected node will turn red.
+    - The selected node will turn red.
 7. If you selected a start and end node:
- - The path between the two nodes will turn blue.
+    - The path between the two nodes will turn blue.
 8. If you click and hold on the screen and move your finger on the window:
- - The view of the window will move in the direction your finger is moving
+    - The view of the window will move in the direction your finger is moving
 9. If you press the shutdown button:
- - The program will close.
+    - The program will close.
