@@ -160,6 +160,39 @@ This class is used to send commands and opens a serial port at given portname an
 #### sendCommand(char hexCommand, int speed)
 Sends command to Qik in startbit-deviceId-hexCommand-speed order.  
 
+### CarrierController
+This class is used to control autonomous and non-autonomous motion.
+
+#### forward(float distance)
+Starts moving the robot forwards.
+
+#### backward(float distance)
+Starts moving the robot backwards.
+
+#### left(float degrees)
+Starts rotating around its axis counter-clockwise.
+
+#### right(float degrees)
+Starts rotating around its axis clockwise.
+
+#### stop()
+Stops the motors.
+
+#### setSpeed(float speed)
+Sets the speed.
+
+#### update()
+Update tick for the controller. Allows the controller to perform the actions for the current state, during which the controller may change state.
+
+#### currentState()
+Returns the current state
+
+#### timeUntilDestination(float dist)
+Calculates the time needed to travel the given distance (meters) in nanoseconds
+
+#### distanceTraveled(time_point elapsedTime)
+Calculates the traveled distance based on the elapsed time
+
 (TODO: Write the classes and what they do/why they are there (doxygen))
 
 ### Hc-sr04
@@ -212,11 +245,15 @@ int main() {
 ### Software Decisions
 (TODO: Write the choices we made in the code and why)
 
+
 #### SerialCom
 We chose to use a class for serial communication instead of only using the methods WiringSerial.h gives us. The reason why we made a class is to scope the wiringSerial methods to our needs like reading commands and writing strings.
 
 #### MotorController and Motor 
 For these classes is decided to use wiringSerial. After research this seemed to be the only way to open a serial port on the Raspberry Pi zero W with gpio support. 
+
+#### CarrierController
+CarrierController was created as a state machine given that it always will be in one state, and so that additional functionality could easily be added. It transitions into a different state with public functions.
 
 #### Hc-sr04 
 For this class it was decided to return the distance in centimeters, after all it's probably going to be used in a collision detection kinda way, so centimeters makes more sense. 
