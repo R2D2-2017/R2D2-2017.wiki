@@ -262,7 +262,7 @@ For this class it was decided to return the distance in centimeters, after all i
 
 ### E2E tests
 * [Bluetooth movement tests](https://docs.google.com/document/d/1mPvXSGTNVoaO7fpK_GR6OcejiMRP_B-D-TmpmeKg6lA/edit)
-* [SonarSensor test] ![Sonartest](http://i.imgur.com/KFzSX7z.jpg) [SonarSensor Test]()
+* [SonarSensor test] ![Sonartest](http://i.imgur.com/KFzSX7z.jpg) [SonarSensor Test](https://docs.google.com/document/d/1B9O1eGsQ8w7l2xth8HnM-MNH0SwHqzJ5q9ofwDg64b4/edit)
 
 ## Wikis
 - [12v DC Motor](https://github.com/R2D2-2017/R2D2-2017/wiki/ET-SGM51-B-Gear--Motor)
