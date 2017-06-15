@@ -34,6 +34,8 @@ Due to the delayed delivery of the MQ3,4,5 sensors we used a potentiometer as a 
 ** Sprint 2
 The mq-5 gas sensor can read, returning a value in percentage, this percentage shows if the gas value has increased or decreased compared to the first calibration measured value on start-up. 100% means the (last) read value is equal to the start-up calibrated value. The Alarm can turn on the speaker and led when the current gas measurement value is higher then the threshold gas value. All the values will be saved on the SD card. Before every measurement there is a line that separates it from the last measurement.
 [[https://i.imgur.com/LqBQy7V.jpg]]
+
+This is a representation of ... <<<PLACEHOLDER>>>
 [[https://www.draw.io/#HR2D2-2017%2FR2D2-2017%2Ffeat-gas%2Fmodules%2FGAS%2Fdocs%2FClassDiagram.xml][Class diagram]]
 
 ** Hardware setup
