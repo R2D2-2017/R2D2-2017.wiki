@@ -1,5 +1,7 @@
 # *Robot arm*
 
+![Ramps shield](http://imgur.com/tA40GPK)
+![Arm](http://imgur.com/nrGOAAI)
 
 ## Table of contents
 1. [Description](#description)
