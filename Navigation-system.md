@@ -89,7 +89,7 @@ Possible error message: Something went wrong please re-enter your path.
 ### Internal functionalities
 - Consults a local graph database for node connection info
 
-## Required hardware
+## Hardware
 - [HDMI 7 inch 800x480 display](https://www.kiwi-electronics.nl/7-inch-raspberry-pi-dsi-touchscreen-display)
 - [Raspberry Pi 3](https://www.kiwi-electronics.nl/raspberry-pi/raspberry-pi-3-model-b)
 - [Raspberry Pi adapter](https://www.kiwi-electronics.nl/rpi-psu-5-1v-2-5a--eu-uk)
