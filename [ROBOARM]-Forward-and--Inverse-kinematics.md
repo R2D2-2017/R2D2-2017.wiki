@@ -106,6 +106,7 @@ and j2 = sqrt(1 - c2^2);
 
 
 -- begin block of translated chris part--
+
 De draaiingen van joint1 en joint2 (welke rechtstreeks naar rotaties van motor1
 en motor2 kunnen worden vertaald) kunnen als volgt bepaald worden met een
 gegeven positie op het XY-vlak:
