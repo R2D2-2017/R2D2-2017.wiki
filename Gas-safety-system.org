@@ -37,6 +37,9 @@ This is a representation of all the classes in this module:
 
 [[https://www.draw.io/#HR2D2-2017%2FR2D2-2017%2Ffeat-gas%2Fmodules%2FGAS%2Fdocs%2FClassDiagram.xml][Class diagram]]
 
+** Sprint 3
+Alarm will contain a green, yellow and red LED and 2 speakers. If the current value of the gas measurement is between the warning and danger threshold, only the yellow LED will be turned on and the speaker with minimum sound will play some sound. When the current gas value of the measurement is higher then the danger threshold, only the red LED wil be on and the speaker will play with the higher volume. Only the green LED is turned on when the current gas value measurement is below the warning threshold.
+
 ** Hardware setup
 *** SD card reader
 
