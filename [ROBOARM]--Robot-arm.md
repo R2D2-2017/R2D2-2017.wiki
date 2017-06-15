@@ -166,7 +166,7 @@ int main() {
 
     robotarmtester tester(r);
 
-    tester.run();
+    tester.run(1);
 
     return 0;
 }
