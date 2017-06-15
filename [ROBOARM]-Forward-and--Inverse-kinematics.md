@@ -10,14 +10,14 @@ Degrees of freedom is in mechanics the number of parameters that determine the p
 ## The Robot  
 A free body diagram was used with Denavit-Hartenberg convention. The diagram visually represents different types of degrees of freedom, end effector and branches connected between important robots parameters. The picture below is a result of a free body diagrams with determined params with different angles. 
 
-![free body diagram view 1](http://imgur.com/a/OlHid)
-![free body diagram view 2](http://imgur.com/a/LpLAD)
-![free body diagram used terms](http://imgur.com/WxABIpn)
-![free body diagram with added parms + forward kinematics method](http://imgur.com/a/OSnjn)
+![free body diagram view 1](http://i.imgur.com/NIbit05.png)
+![free body diagram view 2](http://i.imgur.com/1cJ7yV8.png)
+![free body diagram used terms](http://i.imgur.com/WxABIpn.png)
+![free body diagram with added parms + forward kinematics method](http://i.imgur.com/bM2tNY8.png)
 
 
 
--- translated chris part --
+-- begin block of translated chris part --
 
 The robot has two branches. The branch near ground level and one on top of the robot 
 is called `Length 1 : L1` (branch 1). The one on top of the robot is  `Lenght 2 : L2 (branch 2).
@@ -80,7 +80,7 @@ The effect of motor 2 movement:
   |<0>|                  |<0>|          
  ___^___                ___^___
 ```
--- translated chris part end--
+-- end of chris translated block--
 
 ## Forward Kinematics 
 
@@ -97,7 +97,7 @@ where j1 rotation = (x^2 + y^2 - L1^2 - L2^2) / (2 * L1 * L2);
 and j2 = sqrt(1 - c2^2);
 
 
--- translated chris part--
+-- begin block of translated chris part--
 De draaiingen van joint1 en joint2 (welke rechtstreeks naar rotaties van motor1
 en motor2 kunnen worden vertaald) kunnen als volgt bepaald worden met een
 gegeven positie op het XY-vlak:
@@ -179,4 +179,4 @@ P = (J2[0] + A2 * cos(R2), J2[1] + A2 * sin(R2))
 ```
 
 -> P is now equals to  P Which was initially set.
--- translated chris part end --
+-- end of chris translated block --
