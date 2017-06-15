@@ -55,37 +55,34 @@ Need to implement The following checks/error handles
 
 User input:
 
-1. Check: Start and end node cannot bet the same. 
-Possible error massage: Start node cannot be the same as the end node. Please select a different end node.
+1. Check: Start and end node cannot be the same. 
+Possible error message: Start node cannot be the same as the end node. Please select a different end node.
 
 Server input:
 
 2. Check: path between nodes not possible.
-Possible error massage: Path is not possible because end node is outside grit of start node.
+Possible error message: Path is not possible because end node is outside grit of start node.
 
 Communication error:
 
 3. Check: no communication with server
-Possible error massage: Cannot connect to server.
+Possible error message: Cannot connect to server.
 
 4. Check: No internet connection 
-Possible error massage: No internet available.
+Possible error message: No internet available.
 
 Generic errors/checks
 
 5. Check: Something went wrong on the server side
-Possible error massage: Something went wrong please re-enter your path.
+Possible error message: Something went wrong please re-enter your path.
 
 6. Check: Something went wrong on the client side
-Possible error massage: Something went wrong please re-enter your path.
-
-
+Possible error message: Something went wrong please re-enter your path.
 
 ## Requirements
 - Maximum route calculation time: 2s
 - Minimum screen resolution: 320x240
 - Minimum screen diagonal: 5"
-
 
 ## Functionalities
 ### External functionalities
@@ -93,10 +90,8 @@ Possible error massage: Something went wrong please re-enter your path.
 - Take user input from a touchscreen (a list of nodes to visit)
 - Displaying calculated route based on user input
 
-
 ### Internal functionalities
 - Consults a local graph database for node connection info
-
 
 ## Required hardware
 - [HDMI 7 inch 800x480 display](https://www.kiwi-electronics.nl/7-inch-raspberry-pi-dsi-touchscreen-display)
@@ -107,7 +102,6 @@ Possible error massage: Something went wrong please re-enter your path.
 ## Backlog-items
 - [NAVSYS-01](https://trello.com/c/SAQKFB9a)
 - [NAVSYS-02](https://trello.com/c/Txmw31te)
-
 
 ## The process of creating a graph
 
@@ -120,7 +114,6 @@ The two functions described above return respectively a vector of nodes and a ve
 The nodes and vertice vectors of the graph are set with the output of these function. After this process the empty graph passed too the function is filled with nodes and vertices.
 
 Until recently the graph was created by both the server and client. Now it is only done by the server. The client can then request the created graph from the server using the following two commands: command::requestNodes and command::requestVertices. This makes the server send the graph to the client so that the client can then put the nodes and vertices into a graph and save it. The way it was done previously was more cpu intensive. It was creating a string from the vertice and node information and sending that. This information was received by the client to be put into a file. Then the client would read that file again and create a graph using the filefactory. This required a lot of extra work to be done by the cpu.
-
 
 ## Design choices graph-factory
 
@@ -141,13 +134,10 @@ And the following private functions:
 - std::vector<Vertice> RunVerticeFactory(std::string verticeFilePath, std::vector<Node> nodes);  
  - This function takes care of initializing the vertices of a graph at runtime by filling them with data read from the specified vertice file.
 
-
-
 ## Raspberry pi
 
 In this module the Raspberry Pi is set-up with the PIXEL desktop environment. In the environment SFML is installed and modules can be build. The installation instructions for sfml can be found [here](https://www.sfml-dev.org/tutorials/2.4/start-linux.php) 
 The Rpi can be connected over SSH with an ethernet cable using the IP-adress of the Rpi. The raspberry pi will be paired with a [toch sceen interface](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-pi-7%22-touch-screen). Information can be found on the wiki.
-
 
 ## Storage format
 
@@ -157,7 +147,6 @@ The format for storing a node is	 (Name)[x,y]
 The format for storing a vertice is (name)-(name)[weight]
 
 If the entries are entered manual (this means not by the dumpGraphToDisk() function) make sure not to end the files with a newline.
-
 
 ## The process of storing a graph
 
@@ -227,9 +216,6 @@ Nodes:
 (C)[4,0]  
 (D)[0,2]  
 
-Add the following nodes to the node file.   
-(Make sure to not end the file with a newline)  
-
 Vertices:  
 (A)-(B)[3]  
 (A)-(C)[7]  
@@ -240,21 +226,20 @@ Vertices:
 (D)-(C)[3]  
 (D)-(A)[1]  
 
-include:  
-- #include "iostream" //With the normal arrow like brackets it disapears on the wiki  
-- #include "graph.hh"  
-- #include "graph-factory.hh  
-- #include "graph-input.hh"  
-
-execute the following code:  
-GraphInput input = GraphInput();  
-GraphFactory factory = GraphFactory();  
-Graph g = Graph();  
-factory.createGraph(“nodeFilePath”,”verticeFilePath”, g);  
-input.getNodeEntryFromScreen(g);  
-input.getVerticeEntryFromScreen(g);  
-g.dumpGraphToDisk(nodeFilePath,verticeFilePath);  
-
+Execute the following code:
+ 
+    #include "iostream" 
+    #include "graph.hh"  
+    #include "graph-factory.hh  
+    #include "graph-input.hh"  
+ 
+    GraphInput input = GraphInput();  
+    GraphFactory factory = GraphFactory();  
+    Graph g = Graph();  
+    factory.createGraph(“nodeFilePath”,”verticeFilePath”, g);  
+    input.getNodeEntryFromScreen(g);  
+    input.getVerticeEntryFromScreen(g);  
+    g.dumpGraphToDisk(nodeFilePath,verticeFilePath);  
 
 Test conditions:  
 After the user has booted the RPi, the client can be launched from the commandline.
@@ -316,7 +301,7 @@ Vertices:
 
 ### NAVSYS-01
 
-Steps That have to be taken (in order):
+Steps that have to be taken (in order):
 1. Check if the file on the server with the nodes and vertices is correct.
 2. Start the server
     - The terminal window with the server should now show "Starting server"
