@@ -123,6 +123,8 @@ Expands upon the module, changing the way data read with the mq-5 sensor is show
 ** Classes
 Speaker: We made this class, because we needed a sound to be produced. When the gas measurement is higher than the threshold to alarm the users.
 
+Mq5: We made this class, because the amount of methodes used for reading and converting the read data from the mq-5 sensor where becoming to much to keep in the main.
+
 ** Monkeytest
 - Connect every wire as shown below.
 [[https://i.imgur.com/LqBQy7V.jpg]]
