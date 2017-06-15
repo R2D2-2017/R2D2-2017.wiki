@@ -14,7 +14,7 @@ Things this modules can't do (yet):
 - Authenticate tags
 - A correct implementation of CRC
 
-_Last updated on 14/06/2017_
+_Last updated on 15/06/2017_
 
 ## Required hardware  
 - RFID Reader [MFRC522](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor)
