@@ -29,7 +29,7 @@ For a more detailed explanation look further on the page for the [Current State]
 - Proper TCP connection handling to receive commands.
 - Making the end-stops work.
 
-## Required hardware
+## Hardware
 - [3 Stepper motors](https://www.hobbyelectronica.nl/product/nema-17-stappen-motor-wt42byghw811/?gclid=CjwKEAjw3pTJBRChgZ3e7s_YhAkSJAASG9VrX_Rxfr1OJ5I6H160vzOV55bamqj2N2P8ucvUACA-thoCdRDw_wcB)
 - 3D printed parts based on the [ustepper](https://www.thingiverse.com/thing:1774473)
 - [Arduino Due] (Currently using the arduino of David D, next group will have to provide itś own)
