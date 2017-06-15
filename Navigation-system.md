@@ -95,6 +95,17 @@ Possible error message: Something went wrong please re-enter your path.
 - [Raspberry Pi adapter](https://www.kiwi-electronics.nl/rpi-psu-5-1v-2-5a--eu-uk)
 - [MicroSD card](https://tweakers.net/pricewatch/450789/samsung-evo-plus-32gb-microsdhc-card-+-sd-adapter.html)
 
+## Software
+For the creation of this module we needed a couple software tools, 
+next to the standard software tools that are used in all modules of R2D2. 
+On the given download pages the install notes are given for the specific software.
+The following software is used:
+- pthread
+ - https://www.sourceware.org/pthreads-win32/index.html
+- SFML-2.1
+ - https://www.sfml-dev.org/download/sfml/2.1/
+
+
 ## Backlog-items
 - [NAVSYS-01](https://trello.com/c/SAQKFB9a)
 - [NAVSYS-02](https://trello.com/c/Txmw31te)
