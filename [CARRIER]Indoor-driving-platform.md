@@ -58,6 +58,8 @@ The platform, current motors and sonar sensor can be found in the epsilon cabite
 
 ![controller](http://i.imgur.com/8FOqEwJ.jpg)
 
+![sonarsensor](http://i.imgur.com/KFzSX7z.jpg)
+
 ## Code
 ### Old python implementation
 This is Python code that is used to control the motors.
@@ -221,6 +223,7 @@ For this class it was decided to return the distance in centimeters, after all i
 
 ### E2E tests
 * [Bluetooth movement tests](https://docs.google.com/document/d/1mPvXSGTNVoaO7fpK_GR6OcejiMRP_B-D-TmpmeKg6lA/edit)
+* [SonarSensor test] ![Sonartest](http://i.imgur.com/KFzSX7z.jpg) [SonarSensor Test]()
 
 ## Wikis
 - [12v DC Motor](https://github.com/R2D2-2017/R2D2-2017/wiki/ET-SGM51-B-Gear--Motor)
