@@ -17,19 +17,21 @@ four columns (pins 1-4) either low or high one at a time, and then poll the stat
 (pins 5-8). Depending on the states of the columns, the microcontroller can tell which button is pressed.
 
 ### Example code
-First the program sets the first column low. Then it loops through all rows to check which row outputs a low signal. This row is set as the activeRow.
+The program loops through all columns and sets their value to 0. It also loops through all rows to check which row outputs a low signal. This row is set as the activeRow.
 
-    pinMode(column[0], OUTPUT);
-    digitalWrite(column[0], 0);
-    for (int currentRow = 0; currentRow < rowSize; currentRow++) {
-        pinMode(row[currentRow], INPUT);
-        pullUpDnControl(row[currentRow], PUD_UP);
-        if (digitalRead(row[currentRow]) == 0) {
-            activeRow = currentRow;
+    for (int currentCol = 0; currentCol < colSize; currentCol++) {
+        pinMode(column[currentCol], OUTPUT);
+        digitalWrite(column[currentCol], 0);
+        for (int currentRow = 0; currentRow < rowSize; currentRow++) {
+            pinMode(row[currentRow], INPUT);
+            pullUpDnControl(row[currentRow], PUD_UP);
+            if (digitalRead(row[currentRow]) == 0) {
+                activeRow = currentRow;
+            }
         }
     }
 
-Then it does the same thing to check the active column, but instead of just setting the activeColumn it immediately returns the given key by calling keypad with the activeRow and the currentRow in the loop. With this return statement it jumps out of the loop to avoid unnecessary loops.
+Knowing which row is the active one, it doesn't have to loop through all of them. It just loops through the columns, but instead of just setting the activeColumn, it immediately returns the given key by calling keypad with the activeRow and the currentRow in the loop. With this return statement it jumps out of the loop to avoid unnecessary loops.
 
     pinMode(row[activeRow], OUTPUT);
     digitalWrite(row[activeRow], 0);
