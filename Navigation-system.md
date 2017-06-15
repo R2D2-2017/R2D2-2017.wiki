@@ -100,10 +100,8 @@ For the creation of this module we needed a couple software tools,
 next to the standard software tools that are used in all modules of R2D2. 
 On the given download pages the install notes are given for the specific software.
 The following software is used:
-- pthread
- - https://www.sourceware.org/pthreads-win32/index.html
-- SFML-2.1
- - https://www.sfml-dev.org/download/sfml/2.1/
+- pthread (https://www.sourceware.org/pthreads-win32/index.html)
+- SFML-2.1 (https://www.sfml-dev.org/download/sfml/2.1/)
 
 
 ## Backlog-items
