@@ -35,7 +35,9 @@ By using bluetooth serial as a communication
 ## Required hardware
 * [Platform that can carry up to 500 kg](http://www.directindustry.com/prod/zallys-srl/product-39519-1814678.html)
 * [Swivel wheel](https://www.zwenkwielen.net/Zwenkwiel-160-mm)
-* [Arduino Uno](https://www.kiwi-electronics.nl/arduino-uno-rev3-atmega328)
+* [Raspberry pi zero w](https://www.kiwi-electronics.nl/raspberry-pi/raspberry-pi-zero/raspberry-pi-zero-w) Currently using @bob-thomas his rpi zero w.
+* [8 gig micro sd](https://www.kiwi-electronics.nl/Transcend-8GB-Class-10-MicroSDHC-UHS-1?search=microsd) Currently using @bob-thomas his micro sd
+* [powerbank](https://www.bol.com/nl/p/powerbank-5600-mah-perfect-voor-pokemon-go-wit/9200000074368926/?suggestionType=browse)
 * [2 x 12v dc motor heavy load 51mm](https://etonm.en.alibaba.com/product/60608462874-803642344/12v_dc_motor_heavy_load_51mm.html#)
 * [Motor driver/encoder](http://www.robotshop.com/en/10a-5-30v-dual-channel-dc-motor-driver.html)
 * [2 hallsensors](https://github.com/R2D2-2017/R2D2-2017/wiki/Keyes-KY-024-Hall-Sensor)
