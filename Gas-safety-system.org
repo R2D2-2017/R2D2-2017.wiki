@@ -144,3 +144,12 @@ Mq5: We made this class, because the amount of methodes used for reading and con
 - Blow into the MQ5 sensor.
 - [[https://youtu.be/clth4OVmBYg?t=1m15s][Do a rain dance]]
 If the speaker produces sound and the led flashes the test is a succes.
+
+
+* Backlog Item 3
+** Implementation details
+
+** Classes
+
+
+** Monkeytest
