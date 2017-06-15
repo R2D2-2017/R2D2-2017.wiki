@@ -1,3 +1,4 @@
+> Reviewed by Phillipe Zwietering on 15-6-2017
 # *Robot arm*
 
 
@@ -188,7 +189,7 @@ int main() {
 
 
 ## Current State
-
+### SPRINT 2
 **14-06-2017**
 TODO, Paul -> wifi, David arm, Matthijs i2c ,Chris/Anas 3dmap,jeroen switches(?)
 
@@ -219,7 +220,7 @@ The whole circuit will be rewired to avoid further disconnection problems.
 (Any further information will be available on the Trello board : (link) )
 
 
-
+### SPRINT 1
 **06-06-2017**
 
 The motor controller interface has been made and can be used to control 3 different stepper motors.
