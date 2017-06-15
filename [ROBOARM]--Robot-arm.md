@@ -192,6 +192,8 @@ TODO, Paul -> wifi, David arm, Matthijs i2c ,Chris/Annes 3dmap,jeroen switches(?
 
 The wifi module can setup an access point that can be connected to. Opening a TCP socket to the arduino on port 333 works and is detected by the arduino. Receiving data currently returns an error from the ESP8266 however. This problem still needs to be researched to get fixed. To get the output of `hwlib::cout` on the wifi branch the baudrate is changed to 9600 to be able to work with the baudrate of the ESP8266.
 
+2 of the 3 stop-switches are bad. Of the 2 switches connected to the pink T-piece, the lower one works as for signalling, but the white button is misaligned by a few mm and should be moved more to the middle. The top switch simply doesn't work, probably because of bad soldering. The 3th switch which is supposedly to be used on the rotating platform is otherwise undocumented. Suspected to be a KY-010 broken[sic?] optical sensor. It doesn't seem to work however.
+
 **08-06-2017**
 
 The project has been passed on to the next group. The first task will be the cleaning and ordering of the available hardware, this list wasn't complete. During this sprint the group will focus on optimisation and functionality. Adding wireless communication to control the robot, fixing the microswitches to optimize positioning and adding a modulair socket. 
