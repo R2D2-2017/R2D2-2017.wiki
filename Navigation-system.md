@@ -27,7 +27,7 @@ The current state of the development of this module:
 - Touchscreen is functioning
 - Case made for the touchscreen with a 3D-printer
 - Protocol class created with commands to send between the client and server
-- Nodes, pathnodes and vertices can be send using a packet from sfml
+- Nodes, path nodes and vertices can be send using a packet from SFML
 - Selecting node on touchscreen
 - Fullscreen on touchscreen
 - Selecting start and end node by touch input
@@ -55,34 +55,37 @@ Need to implement The following checks/error handles
 
 User input:
 
-1. Check: Start and end node cannot be the same. 
-Possible error message: Start node cannot be the same as the end node. Please select a different end node.
+1. Check: Start and end node cannot bet the same. 
+Possible error massage: Start node cannot be the same as the end node. Please select a different end node.
 
 Server input:
 
 2. Check: path between nodes not possible.
-Possible error message: Path is not possible because end node is outside grit of start node.
+Possible error massage: Path is not possible because end node is outside grit of start node.
 
 Communication error:
 
 3. Check: no communication with server
-Possible error message: Cannot connect to server.
+Possible error massage: Cannot connect to server.
 
 4. Check: No internet connection 
-Possible error message: No internet available.
+Possible error massage: No internet available.
 
 Generic errors/checks
 
 5. Check: Something went wrong on the server side
-Possible error message: Something went wrong please re-enter your path.
+Possible error massage: Something went wrong please re-enter your path.
 
 6. Check: Something went wrong on the client side
-Possible error message: Something went wrong please re-enter your path.
+Possible error massage: Something went wrong please re-enter your path.
+
+
 
 ## Requirements
 - Maximum route calculation time: 2s
 - Minimum screen resolution: 320x240
 - Minimum screen diagonal: 5"
+
 
 ## Functionalities
 ### External functionalities
@@ -90,8 +93,10 @@ Possible error message: Something went wrong please re-enter your path.
 - Take user input from a touchscreen (a list of nodes to visit)
 - Displaying calculated route based on user input
 
+
 ### Internal functionalities
 - Consults a local graph database for node connection info
+
 
 ## Required hardware
 - [HDMI 7 inch 800x480 display](https://www.kiwi-electronics.nl/7-inch-raspberry-pi-dsi-touchscreen-display)
@@ -103,10 +108,11 @@ Possible error message: Something went wrong please re-enter your path.
 - [NAVSYS-01](https://trello.com/c/SAQKFB9a)
 - [NAVSYS-02](https://trello.com/c/Txmw31te)
 
+
 ## The process of creating a graph
 
-The factory creates nodes found in the node file by executing the runNodeFactory() function and addes them to a vector of nodes.
-After this process is finished the factory  runs through the vertice file.
+The factory creates nodes found in the node file by executing the runNodeFactory() function and adds them to a vector of nodes.
+After this process is finished the factory  runs through the vertices file.
 
 The proces of creating the vertices is done by  executing the runVerticeFactory() function. By matching the given names in the file  with the nodes already stored in the graph, the vertices are constructed with the matched nodes and added to a vector of vertices.
 
@@ -114,6 +120,7 @@ The two functions described above return respectively a vector of nodes and a ve
 The nodes and vertice vectors of the graph are set with the output of these function. After this process the empty graph passed too the function is filled with nodes and vertices.
 
 Until recently the graph was created by both the server and client. Now it is only done by the server. The client can then request the created graph from the server using the following two commands: command::requestNodes and command::requestVertices. This makes the server send the graph to the client so that the client can then put the nodes and vertices into a graph and save it. The way it was done previously was more cpu intensive. It was creating a string from the vertice and node information and sending that. This information was received by the client to be put into a file. Then the client would read that file again and create a graph using the filefactory. This required a lot of extra work to be done by the cpu.
+
 
 ## Design choices graph-factory
 
@@ -134,10 +141,13 @@ And the following private functions:
 - std::vector<Vertice> RunVerticeFactory(std::string verticeFilePath, std::vector<Node> nodes);  
  - This function takes care of initializing the vertices of a graph at runtime by filling them with data read from the specified vertice file.
 
+
+
 ## Raspberry pi
 
 In this module the Raspberry Pi is set-up with the PIXEL desktop environment. In the environment SFML is installed and modules can be build. The installation instructions for sfml can be found [here](https://www.sfml-dev.org/tutorials/2.4/start-linux.php) 
-The Rpi can be connected over SSH with an ethernet cable using the IP-adress of the Rpi. The raspberry pi will be paired with a [toch sceen interface](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-pi-7%22-touch-screen). Information can be found on the wiki.
+The Rpi can be connected over SSH with an ethernet cable using the IP-adress of the Rpi. The raspberry pi will be paired with a [touch screen interface](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-pi-7%22-touch-screen). Information can be found on the wiki.
+
 
 ## Storage format
 
@@ -147,6 +157,7 @@ The format for storing a node is	 (Name)[x,y]
 The format for storing a vertice is (name)-(name)[weight]
 
 If the entries are entered manual (this means not by the dumpGraphToDisk() function) make sure not to end the files with a newline.
+
 
 ## The process of storing a graph
 
@@ -187,7 +198,7 @@ So far the newly implemented protocol has the following commands:
 
 The none command was created for the compiler. It gave warnings about initialization if a command was created but not initialized. Every request or response send to a server or client should contain one of these commands to make sure the system knows what data to send or receive.
 
-These enum type names have ben chosen because they indicate what information is beeing send with ease. Using numbers or a string might not make it as clear what is asked of the client or server. Seeing command::requestVertices in the code makes it very easy to see that it is checking for a command that indicates that (in this case) a client wants the vertices of a graph.
+These enum type names have ben chosen because they indicate what information is being send with ease. Using numbers or a string might not make it as clear what is asked of the client or server. Seeing command::requestVertices in the code makes it very easy to see that it is checking for a command that indicates that (in this case) a client wants the vertices of a graph.
 
 ## Using packets
 
@@ -201,10 +212,10 @@ This way of communicating between client and server has been chosen because it m
 
 A node can be selected by using the touch screen or the mouse. When a node is selected it will turn yellow. Under a selected node 2 buttons will appear. The user can use these buttons to select whether the selected node is the start or the end of the rout that the server needs to calculate. 
 
-To deselect the node the user can select a other node (this wil make this the new selected node and deselect the previous node) or you can pres a empty space on the screen to have noting selected. When noting is selected the buttons to select the start or end node will be transparent(invisible). When a node is selected the buttons will move to be under this selected node and they will turn visible again. When the button is invisible they will not work.
+To deselect the node the user can select a other node (this wil make this the new selected node and deselect the previous node) or you can press a empty space on the screen to have noting selected. When noting is selected the buttons to select the start or end node will be transparent(invisible). When a node is selected the buttons will move to be under this selected node and they will turn visible again. When the button is invisible they will not work.
   
 ## Touchscreen
-The onscreen graph can be moved around using the touch capabilities of the touchscreen or using the mouse, though using touch is not working as intended yet. When touch is used and a finger is put on the touchscreen, the touchscreen will firstly detected a click and only then move the mouse around. This is a problem for how the view port works at the moment. This might be fixed by using the Touch library provided in the sfml library but this has not been tested yet. Also the package manager of raspian does only support sfml version 2.1.0 which does not support touch yet. So the newest version of sfml should be downloaded form the site.
+The onscreen graph can be moved around using the touch capabilities of the touchscreen or using the mouse, though using touch is not working as intended yet. When touch is used and a finger is put on the touchscreen, the touchscreen will firstly detected a click and only then move the mouse around. This is a problem for how the view port works at the moment. This might be fixed by using the Touch library provided in the sfml library but this has not been tested yet. Also the package manager of Raspbian does only support sfml version 2.1.0 which does not support touch yet. So the newest version of sfml should be downloaded form the site.
 
 ## Unit test 1 adding and saving nodes and vertices
 
@@ -216,6 +227,9 @@ Nodes:
 (C)[4,0]  
 (D)[0,2]  
 
+Add the following nodes to the node file.   
+(Make sure to not end the file with a newline)  
+
 Vertices:  
 (A)-(B)[3]  
 (A)-(C)[7]  
@@ -226,23 +240,24 @@ Vertices:
 (D)-(C)[3]  
 (D)-(A)[1]  
 
-Execute the following code:
- 
-    #include "iostream" 
-    #include "graph.hh"  
-    #include "graph-factory.hh  
-    #include "graph-input.hh"  
- 
-    GraphInput input = GraphInput();  
-    GraphFactory factory = GraphFactory();  
-    Graph g = Graph();  
-    factory.createGraph(“nodeFilePath”,”verticeFilePath”, g);  
-    input.getNodeEntryFromScreen(g);  
-    input.getVerticeEntryFromScreen(g);  
-    g.dumpGraphToDisk(nodeFilePath,verticeFilePath);  
+include:  
+- #include "iostream" //With the normal arrow like brackets it disapears on the wiki  
+- #include "graph.hh"  
+- #include "graph-factory.hh  
+- #include "graph-input.hh"  
+
+execute the following code:  
+GraphInput input = GraphInput();  
+GraphFactory factory = GraphFactory();  
+Graph g = Graph();  
+factory.createGraph(“nodeFilePath”,”verticeFilePath”, g);  
+input.getNodeEntryFromScreen(g);  
+input.getVerticeEntryFromScreen(g);  
+g.dumpGraphToDisk(nodeFilePath,verticeFilePath);  
+
 
 Test conditions:  
-After the user has booted the RPi, the client can be launched from the commandline.
+After the user has booted the RPi, the client can be launched from the command line.
 When the user enters a number to select a starting node, the system shows a message that says the user needs to select an end node
 When the user enters a number to select an end node, the system lists all nodes it passes through to get from the start to the end
 When the user enters invalid numbers to select a node, it will return a message saying that that node doesn't exist.
@@ -256,7 +271,7 @@ The following sections will explain the e2e tests for the backlog items. First h
 ### Graph
 
 Before  running the test make sure the database contains the following graph:  
-This is done by pasting the following nodes and vertices's in their corresponding  files. 
+This is done by pasting the following nodes and verticess' in their corresponding  files. 
 (make sure to not end the files with a newline)  
 
 Nodes:  
@@ -301,7 +316,7 @@ Vertices:
 
 ### NAVSYS-01
 
-Steps that have to be taken (in order):
+Steps That have to be taken (in order):
 1. Check if the file on the server with the nodes and vertices is correct.
 2. Start the server
     - The terminal window with the server should now show "Starting server"
@@ -327,16 +342,16 @@ These tests use the same graph as specified in the e2e tests for NAVSYS-01. Make
 2. If the connection with the database can not be made:
     - The program is stopped
 3. If you select a node on the touchscreen:
-    - The node will be turned yellow untill anywhere on the screen (other than the selected node) is pressed.
+    - The node will be turned yellow until anywhere on the screen (other than the selected node) is pressed.
     - Next to the node 2 pieces of text should appear. The first reads "Start Node" and the second "End Node".
 4. If you deselect a node:
-    - The selected node will turn to it's original color(white with a red edge).
+    - The selected node will turn to it's original colour(white with a red edge).
     - The option window will be disappear.
 5. If you select that the node has to be a start destination:
     - The highlighted node will turn red.
 6. If you select that the node has to be a end destination:
     - The highlighted node will turn green.
 7. If you selected a start and end node:
-    - Vertices between the nodes will be colored blue to show the shortest path from the start node to the end node.
+    - Vertices between the nodes will be coloured blue to show the shortest path from the start node to the end node.
 8. If you click the left mouse button or touch the touchscreen and move the cursor in a direction: 
     - The screen should move in that direction
