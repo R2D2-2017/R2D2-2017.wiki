@@ -188,18 +188,21 @@ int main() {
 ## Current State
 
 **14-06-2017**
-TODO, Paul -> wifi, David arm, Matthijs i2c ,Chris/Annes 3dmap,jeroen switches(?)
+TODO, Paul -> wifi, David arm, Matthijs i2c ,Chris/Anas 3dmap,jeroen switches(?)
 
-**Wifi module**
+--Wifi module--
 The wifi module can setup an access point that can be connected to. Opening a TCP socket to the arduino on port 333 works and is detected by the arduino. Receiving data currently returns an error from the ESP8266 however. This problem still needs to be researched to get fixed. To get the output of `hwlib::cout` on the wifi branch the baudrate is changed to 9600 to be able to work with the baudrate of the ESP8266.
 
-**Switches**
+--Switches--
 2 of the 3 stop-switches are bad. Of the 2 switches connected to the pink T-piece, the lower one works as for signalling, but the white button is misaligned by a few mm and should be moved more to the middle. The top switch simply doesn't work, probably because of bad soldering. The 3th switch which is supposedly to be used on the rotating platform is otherwise undocumented. Suspected to be a KY-010 broken[sic?] optical sensor. It doesn't seem to work however.
 
-**I/O Extender**
+--I/O Extender--
 To acuire a modular arm socket we applied an i/o extender, research is available on this wiki page, It was quite a hassle getting it to work through the shield and finding out too late about the lack of a pwn pin on the extender, although the i2c class gives a small example on how the new extender would be applied on the next sprint
 
-**WIRING OF CURRENT STATE**
+--Moving robot arm in 3d space coordinates--
+A research report is available for Moving robot arm in 3d space coordinates. Inverse and forward kinematics methods used to determine to determene degrees of freedom parameters for desired end effectors coordinates and to determene end effectors coordinates from joint parameters with the help of inverse and forward kenimetics. We never got the oppurtunity to test it on the robot itself because robot was occupied and used in circuit clean up task. Also because of the large scope of this task. However intead there is a prototype written in perl that animates the movement in space in 2D.
+
+--WIRING OF CURRENT STATE--
 ![Ramps shield](http://i.imgur.com/tA40GPK.jpg)
 ![Arm](http://i.imgur.com/nrGOAAI.jpg)
 **08-06-2017**
