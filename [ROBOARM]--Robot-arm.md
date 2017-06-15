@@ -189,35 +189,7 @@ int main() {
 
 
 ## Current State
-### SPRINT 2
-**14-06-2017**
-TODO, Paul -> wifi, David arm, Matthijs i2c ,Chris/Anas 3dmap,jeroen switches(?)
 
---Wifi module--
-The wifi module can setup an access point that can be connected to. Opening a TCP socket to the arduino on port 333 works and is detected by the arduino. Receiving data currently returns an error from the ESP8266 however. This problem still needs to be researched to get fixed. To get the output of `hwlib::cout` on the wifi branch the baudrate is changed to 9600 to be able to work with the baudrate of the ESP8266.
-
---Switches--
-2 of the 3 stop-switches are bad. Of the 2 switches connected to the pink T-piece, the lower one works as for signalling, but the white button is misaligned by a few mm and should be moved more to the middle. The top switch simply doesn't work, probably because of bad soldering. The 3th switch which is supposedly to be used on the rotating platform is otherwise undocumented. Suspected to be a KY-010 broken[sic?] optical sensor. It doesn't seem to work however.
-
---Arm--
-The arm runs it's tests, but is unstable and measures does not seam to be correct. 
-
---I/O Extender--
-To acuire a modular arm socket we applied an i/o extender, research is available on this wiki page, It was quite a hassle getting it to work through the shield and finding out too late about the lack of a pwn pin on the extender, although the i2c class gives a small example on how the new extender would be applied on the next sprint
-
---Moving robot arm in 3d space coordinates--
-A research report is available for Moving robot arm in 3d space coordinates. Inverse and forward kinematics methods used to determine to determene degrees of freedom parameters for desired end effectors coordinates and to determene end effectors coordinates from joint parameters with the help of inverse and forward kenimetics. We never got the oppurtunity to test it on the robot itself because robot was occupied and used in circuit clean up task. Also because of the large scope of this task. However intead there is a prototype written in perl that animates the movement in space in 2D.
-
---WIRING OF CURRENT STATE--
-![Ramps shield](http://i.imgur.com/tA40GPK.jpg)
-![Arm](http://i.imgur.com/nrGOAAI.jpg)
-**08-06-2017**
-
-The project has been passed on to the next group. The first task will be the cleaning and ordering of the available hardware, this list wasn't complete. During this sprint the group will focus on optimisation and functionality. Adding wireless communication to control the robot, fixing the microswitches to optimize positioning and adding a modulair socket. 
-
-The movement will be updated to move in a 3D space with servo's working together instead of seperate commands to each servo. 
-The whole circuit will be rewired to avoid further disconnection problems.
-(Any further information will be available on the Trello board : (link) )
 
 
 ### SPRINT 1
@@ -269,3 +241,34 @@ We are still working on limiting the motors so they don't spin into the arm it's
 ![Wiring](http://i.imgur.com/x0CKy42.png)
 ![MicroSwitches](http://i.imgur.com/aDbvs34.png)
 ![Current robotic arm](http://i.imgur.com/b5iVYaZ.png)
+
+
+### SPRINT 2
+**14-06-2017**
+TODO, Paul -> wifi, David arm, Matthijs i2c ,Chris/Anas 3dmap,jeroen switches(?)
+
+--Wifi module--
+The wifi module can setup an access point that can be connected to. Opening a TCP socket to the arduino on port 333 works and is detected by the arduino. Receiving data currently returns an error from the ESP8266 however. This problem still needs to be researched to get fixed. To get the output of `hwlib::cout` on the wifi branch the baudrate is changed to 9600 to be able to work with the baudrate of the ESP8266.
+
+--Switches--
+2 of the 3 stop-switches are bad. Of the 2 switches connected to the pink T-piece, the lower one works as for signalling, but the white button is misaligned by a few mm and should be moved more to the middle. The top switch simply doesn't work, probably because of bad soldering. The 3th switch which is supposedly to be used on the rotating platform is otherwise undocumented. Suspected to be a KY-010 broken[sic?] optical sensor. It doesn't seem to work however.
+
+--Arm--
+The arm runs it's tests, but is unstable and measures does not seam to be correct. 
+
+--I/O Extender--
+To acuire a modular arm socket we applied an i/o extender, research is available on this wiki page, It was quite a hassle getting it to work through the shield and finding out too late about the lack of a pwn pin on the extender, although the i2c class gives a small example on how the new extender would be applied on the next sprint
+
+--Moving robot arm in 3d space coordinates--
+A research report is available for Moving robot arm in 3d space coordinates. Inverse and forward kinematics methods used to determine to determene degrees of freedom parameters for desired end effectors coordinates and to determene end effectors coordinates from joint parameters with the help of inverse and forward kenimetics. We never got the oppurtunity to test it on the robot itself because robot was occupied and used in circuit clean up task. Also because of the large scope of this task. However intead there is a prototype written in perl that animates the movement in space in 2D.
+
+--WIRING OF CURRENT STATE--
+![Ramps shield](http://i.imgur.com/tA40GPK.jpg)
+![Arm](http://i.imgur.com/nrGOAAI.jpg)
+**08-06-2017**
+
+The project has been passed on to the next group. The first task will be the cleaning and ordering of the available hardware, this list wasn't complete. During this sprint the group will focus on optimisation and functionality. Adding wireless communication to control the robot, fixing the microswitches to optimize positioning and adding a modulair socket. 
+
+The movement will be updated to move in a 3D space with servo's working together instead of seperate commands to each servo. 
+The whole circuit will be rewired to avoid further disconnection problems.
+(Any further information will be available on the Trello board : (link) )
