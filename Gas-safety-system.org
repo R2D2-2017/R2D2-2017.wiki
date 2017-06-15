@@ -38,6 +38,9 @@ The Alarm can turn on the speaker and led when the current gas measurement value
 
 
 ** Hardware setup
+*** SD card reader
+[[https://github.com/R2D2-2017/R2D2-2017/wiki/SD-card-reader][SD card reader]]
+
 *** Gas sensor
 Connect the VCC of the gas sensor to 3.3v, GND to ground and AO to A0. The tested gas sensor is the MQ-5. 
 More info can be found [[https://github.com/R2D2-2017/R2D2-2017/wiki/MQ-5-gas-sensor][here]].
