@@ -38,7 +38,7 @@ The mq-5 gas sensor can read, returning a value in percentage, this percentage s
 
 ** Hardware setup
 *** SD card reader
-needs text
+>>>PLACEHOLDER>>> needs text
 
 More info can be found [[https://github.com/R2D2-2017/R2D2-2017/wiki/SD-card-reader][here]].
 
