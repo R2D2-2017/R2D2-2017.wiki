@@ -196,6 +196,9 @@ The wifi module can setup an access point that can be connected to. Opening a TC
 --Switches--
 2 of the 3 stop-switches are bad. Of the 2 switches connected to the pink T-piece, the lower one works as for signalling, but the white button is misaligned by a few mm and should be moved more to the middle. The top switch simply doesn't work, probably because of bad soldering. The 3th switch which is supposedly to be used on the rotating platform is otherwise undocumented. Suspected to be a KY-010 broken[sic?] optical sensor. It doesn't seem to work however.
 
+--Arm--
+The arm runs it's tests, but is unstable and measures does not seam to be correct. 
+
 --I/O Extender--
 To acuire a modular arm socket we applied an i/o extender, research is available on this wiki page, It was quite a hassle getting it to work through the shield and finding out too late about the lack of a pwn pin on the extender, although the i2c class gives a small example on how the new extender would be applied on the next sprint
 
