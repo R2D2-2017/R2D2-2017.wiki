@@ -160,6 +160,18 @@ Sends command to Qik in startbit-deviceId-hexCommand-speed order.
 
 (TODO: Write the classes and what they do/why they are there (doxygen))
 
+### Hc-sr04
+This class is used to measure distance in CM using the Hc-sr04 sonar sensor.
+
+#### getDistance()
+Returns distance in centimeter. 
+### HallSensor
+This class is used to implement a hall sensor. It's not very exciting
+
+####get()
+This returns the state of the hallsensor. 1 means magnetic field is detected and 0 means nothing is happening. 
+
+
 ### Usage guide
 #### SerialCom
 ```
@@ -203,6 +215,9 @@ We chose to use a class for serial communication instead of only using the metho
 
 #### MotorController and Motor 
 For these classes is decided to use wiringSerial. After research this seemed to be the only way to open a serial port on the Raspberry Pi zero W with gpio support. 
+
+#### Hc-sr04 
+For this class it was decided to return the distance in centimeters, after all it's probably going to be used in a collision detection kinda way, so centimeters makes more sense. 
 
 ### E2E tests
 * [Bluetooth movement tests](https://docs.google.com/document/d/1mPvXSGTNVoaO7fpK_GR6OcejiMRP_B-D-TmpmeKg6lA/edit)
