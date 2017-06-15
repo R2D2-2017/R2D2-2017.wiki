@@ -32,6 +32,7 @@ Gives an alarm when any of the gasses reach a value that is to high
 Due to the delayed delivery of the MQ3,4,5 sensors we used a potentiometer as a replacement for the actual sensor, this will deliver the same analog value and will simulate the sensor. When we received the sensors a final test was recorded for the MQ5 Sensor with the use of an alcoholic beverage. [[https://www.youtube.com/watch?v=spk11DO-e80&feature=youtu.be]]
 
 ** Sprint 2
+The mq-5 gas sensor can 
 The Alarm can turn on the speaker and led when the current gas measurement value is higher then the threshold gas value.
 [[https://i.imgur.com/ANTH8kU.jpg]]
 [[https://www.draw.io/#HR2D2-2017%2FR2D2-2017%2Ffeat-gas%2Fmodules%2FGAS%2Fdocs%2FClassDiagram.xml][Class diagram]]
@@ -39,7 +40,7 @@ The Alarm can turn on the speaker and led when the current gas measurement value
 
 ** Hardware setup
 *** SD card reader
-[[https://github.com/R2D2-2017/R2D2-2017/wiki/SD-card-reader][SD card reader]]
+More info can be found [[https://github.com/R2D2-2017/R2D2-2017/wiki/SD-card-reader][here]].
 
 *** Gas sensor
 Connect the VCC of the gas sensor to 3.3v, GND to ground and AO to A0. The tested gas sensor is the MQ-5. 
