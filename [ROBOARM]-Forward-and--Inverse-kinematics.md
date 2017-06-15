@@ -10,9 +10,9 @@ Degrees of freedom is in mechanics the number of parameters that determine the p
 ## The Robot  
 A free body diagram was used with Denavit-Hartenberg convention. The diagram visually represents different types of degrees of freedom, end effector and branches connected between important robots parameters. The picture below is a result of a free body diagrams with determined params with different angles. 
 
-![free body diagram view 1](http://i.imgur.com/NIbit05.png = 250x250)
-![free body diagram view 2](http://i.imgur.com/1cJ7yV8.png = 250x250)
-![free body diagram used terms](http://i.imgur.com/WxABIpn.png = 250x250)
+![free body diagram view 1](http://i.imgur.com/NIbit05.png = 250x)
+![free body diagram view 2](http://i.imgur.com/1cJ7yV8.png = 250x)
+![free body diagram used terms](http://i.imgur.com/WxABIpn.png = 250x)
 ![free body diagram with added parms + forward kinematics method](http://i.imgur.com/bM2tNY8.png)
 
 
