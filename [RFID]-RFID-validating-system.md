@@ -8,6 +8,12 @@ The current state of the development of this module:
 - Database can send an echo
 - Program can read single inputs from the keypad and display the pressed key on screen
 
+Things this modules can't do (yet):
+- Read ID's from tags
+- Send data to tags for storage
+- Authenticate tags
+- A correct implementation of CRC
+
 _Last updated on 14/06/2017_
 
 ## Required hardware  
