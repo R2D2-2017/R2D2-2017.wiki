@@ -1,4 +1,4 @@
-##Introduction
+## Introduction
 The movement of the robot’s arm is accomplished by using actuators. The current robot arm the “uStepper Robot Arm Rev. 3” uses 3 servo motors to rotate on the x,y and z axis. The goal of this research report is to find a method to be able to determine the robots arm grippers position from joint parameters. And to determine the joint’s parameters to get the desired position of the robot’s gripper. The aforementioned goals are related to a subject in mechanics titled kinematics. Kinematics is an in-depth mathematically complex subject. In this module only relevant micro parts of Kinematics will be treated to be able to reach the goals of this module.
 
 ## Concepts  
