@@ -25,7 +25,8 @@ For a more detailed explanation look further on the page for the [Current State]
 
 **TODO:**
 - Get an extender with pwm like [this one](https://www.adafruit.com/product/815) and add servo movement.
-- Proper TCP connection handling to receive commands
+- Proper TCP connection handling to receive commands.
+- Making the end-stops work.
 
 ## Required hardware
 - [3 Stepper motors](https://www.hobbyelectronica.nl/product/nema-17-stappen-motor-wt42byghw811/?gclid=CjwKEAjw3pTJBRChgZ3e7s_YhAkSJAASG9VrX_Rxfr1OJ5I6H160vzOV55bamqj2N2P8ucvUACA-thoCdRDw_wcB)
@@ -36,7 +37,7 @@ For a more detailed explanation look further on the page for the [Current State]
 - [KY-010 Optical broken module **templink**](https://tkkrlab.nl/wiki/Arduino_KY-010_Optical_broken_module)
 - [RAMPS shield 1.4](http://reprap.org/wiki/RAMPS_1.4#Where_to_buy_RAMPS_1.4.2) (optional)
 - 3 [A4983 motor drivers](http://reprap.org/wiki/Stepstick#Where_to_buy.3F)
-- [Power Supply] **ADD LINK/ADD SPECS**
+- [Power Supply](https://www.tinytronics.nl/shop/nl/voedingen/12v/12v-2a-adapter-met-dc-jack)
 - [ESP8266](https://www.tinytronics.nl/shop/nl/communicatie/rf(id)-wifi-bt/esp8266-wifi-module-esp-12f-4mb)
 - [MCP23017](http://www.microchip.com/wwwproducts/en/mcp23017) **this is a temporary solution, will be replaced with an [adafruit with pwn](https://www.adafruit.com/product/815)
 
