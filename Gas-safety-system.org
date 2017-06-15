@@ -126,6 +126,8 @@ Speaker: We made this class, because we needed a sound to be produced. When the 
 [[https://i.imgur.com/gdnpelW.jpg]]
 - The resistors used are 10ohm(speaker) and 20komh(MQ5)
 - Connect the Arduino due to your pc via USB.
+- Make sure there is at least 1 character written in the data.txt file on the sd card.
+- Insert sd card in the sd card reader connected to the Arduino due.
 - Open a terminal in the build folder.
 - Run make to build the project.
 - Run the executable or run make flash to upload to the Arduino Due.
