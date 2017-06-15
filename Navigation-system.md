@@ -107,9 +107,9 @@ After this process is finished the factory runs through the vertices file.
 The process of creating the vertices is done by  executing the runVerticeFactory() function. By matching the given names in the file  with the nodes already stored in the graph, the vertices are constructed with the matched nodes and added to a vector of vertices.
 
 The two functions described above return respectively a vector of nodes and a vector of vertices.
-The nodes and vertice vectors of the graph are set with the output of these function. After this process the empty graph passed to the function is filled with nodes and vertices.
+The nodes and vertices vectors of the graph are set with the output of these function. After this process the empty graph passed to the function is filled with nodes and vertices.
 
-Until recently the graph was created by both the server and client. Now it is only done by the server. The client can then request the created graph from the server using the following two commands: command::requestNodes and command::requestVertices. This makes the server send the graph to the client so that the client can then put the nodes and vertices into a graph and save it. The way it was done previously was more CPU intensive, which is why it has been changed. It was creating a string from the vertice and node information and sending that. This information was received by the client to be put into a file. Then the client would read that file again and create a graph using the filefactory. This required a lot of extra work to be done by the CPU.
+Until recently the graph was created by both the server and client. Now it is only done by the server. The client can then request the created graph from the server using the following two commands: command::requestNodes and command::requestVertices. This makes the server send the graph to the client so that the client can then put the nodes and vertices into a graph and save it. The way it was done previously was more CPU intensive, which is why it has been changed. It was creating a string from the vertices and node information and sending that. This information was received by the client to be put into a file. Then the client would read that file again and create a graph using the filefactory. This required a lot of extra work to be done by the CPU.
 
 ## Design choices graph-factory
 
@@ -137,7 +137,7 @@ This function takes care of initializing the nodes of a graph at runtime by fill
 
     std::vector<Vertice> RunVerticeFactory(std::string verticeFilePath, std::vector<Node> nodes);  
 
-This function takes care of initializing the vertices of a graph at runtime by filling them with data read from the specified vertice file.
+This function takes care of initializing the vertices of a graph at runtime by filling them with data read from the specified vertices file.
 
 ## Raspberry Pi
 
@@ -150,14 +150,14 @@ There are two files. One for nodes and one for vertices.
 
 The format for storing a node is: (Name)[x,y]
 
-The format for storing a vertice is: (name)-(name)[weight]
+The format for storing a vertices is: (name)-(name)[weight]
 
 If the entries are entered manual (this means not by utilizing the dumpGraphToDisk() function) make sure not to end the files with a newline.
 
 ## The process of storing a graph
 
 The function dumpGraphToDisk(nodeFilePath, verticeFilePath) in the graph class can be used to save the graph to the file specified in the class.
-This function will iterate over all the nodes and vertices contained in the vectors of the graph. For each element a formatted string will be made containing relevant data. Depending on the type of data (node or vertice) the data will be written to the nodes or the vertices file.
+This function will iterate over all the nodes and vertices contained in the vectors of the graph. For each element a formatted string will be made containing relevant data. Depending on the type of data (node or vertices) the data will be written to the nodes or the vertices file.
 
 ## Design choices graph-input
 
@@ -172,12 +172,12 @@ This functions handles node input from the terminal.
     // param[in] graph&  
     void getVerticeEntryFromScreen(Graph & graph);
   
-This functions handles vertice input from the terminal.
+This functions handles vertices input from the terminal.
 
-## The process of adding a node or vertice entry
+## The process of adding a node or vertices entry
 
 The user is asked to enter specific data into the terminal.
-This data is then used the create the corresponding node or vertice which is then added to the graph passed to the function.
+This data is then used the create the corresponding node or vertices which is then added to the graph passed to the function.
 
 ## Available commands
 
