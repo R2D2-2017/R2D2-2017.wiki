@@ -41,6 +41,8 @@ This is a representation of all the classes in this module:
 Alarm will contain a green, yellow and red LED and 2 speakers. If the current value of the gas measurement is between the warning and danger threshold, only the yellow LED will be turned on and the speaker with minimum sound will play some sound. When the current gas value of the measurement is higher then the danger threshold, only the red LED wil be on and the speaker will play with the higher volume. Only the green LED is turned on when the current gas value measurement is below the warning threshold.
 
 ** Hardware setup
+*** Hardware Schematic
+[[http://imgur.com/a/QOaVW]]
 *** SD card reader
 
 The SD card reader makes use of the mustore library. This library the Arduino to write data to files on the sd card. However this also comes with some prerequisites: The card is not allowed to have partitions, The card has to be formatted with a fat file system. The has to be put onto the card before it is accessed on the arduino because mustore does not make new file and there has to be atleast one character present in the file for mustore to be able to write data to the file.
