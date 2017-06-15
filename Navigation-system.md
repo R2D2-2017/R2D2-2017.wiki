@@ -115,10 +115,11 @@ Until recently the graph was created by both the server and client. Now it is on
 
 The graph factory takes care of creating the graph. This class contains the following public function:
 
-    // Param[in]nodeFilePath path to node file,  
-    // Param[in]verticeFilePath path to vertice file,  
-    // Param[in]graph reference to the graph to be filled by the factory,  
-    // Param [out] graph g reference to the filled graph,  
+    // Param[in]nodeFilePath path to node file 
+    // Param[in]verticeFilePath path to vertice file
+    // Param[in]graph reference to the graph to be filled by the factory 
+    // Param [out] graph g reference to the filled graph
+
     void createGraph(std::string nodeFilePath,std::string verticeFilePath,Graph & graph);
 
 This function creates a graph as described above.
@@ -126,12 +127,14 @@ This function creates a graph as described above.
 And the following private functions:
 
     // Param[in]nodeFilePath path to node file  
+
     std::vector<Node>  RunNodeFactory(std::string nodeFilePath);  
 
 This function takes care of initializing the nodes of a graph at runtime by filling them with data read from the specified node file.
 
-    // Param[in]verticeFilePath path to vertice file,  
-    // Param[in]nodes list of node,  
+    // Param[in]verticeFilePath path to vertice file 
+    // Param[in]nodes list of node
+
     std::vector<Vertice> RunVerticeFactory(std::string verticeFilePath, std::vector<Node> nodes);  
 
 This function takes care of initializing the vertices of a graph at runtime by filling them with data read from the specified vertice file.
@@ -146,6 +149,7 @@ The RPi can be connected over SSH with an ethernet cable using the IP-adress of 
 There are two files. One for nodes and one for vertices.
 
 The format for storing a node is: (Name)[x,y]
+
 The format for storing a vertice is: (name)-(name)[weight]
 
 If the entries are entered manual (this means not by utilizing the dumpGraphToDisk() function) make sure not to end the files with a newline.
