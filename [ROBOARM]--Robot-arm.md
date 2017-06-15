@@ -178,7 +178,8 @@ int main() {
 5. after the sequence has been completed it will return it's x and Y position back to where it started 
 
 *[Test sequence result](https://www.youtube.com/watch?v=pghwUvsY8FM&feature=youtu.be)*
-*[Test sequence result sprint 2](https://www.youtube.com/watch?v=UrEbW9myI1Y)
+
+*[Test sequence result sprint 2](https://www.youtube.com/watch?v=UrEbW9myI1Y)*
 
 ## Module and Backlog-items
 - [MODULE](https://trello.com/c/IqMnRQfb/11-roboarm-robot-arm)
