@@ -42,7 +42,8 @@ Alarm will contain a green, yellow and red LED and 2 speakers. If the current va
 
 ** Hardware setup
 *** Hardware Schematic
-[[http://imgur.com/a/QOaVW]]
+[[http://i.imgur.com/t6E4a7w.png]]
+
 *** SD card reader
 
 The SD card reader makes use of the mustore library. This library the Arduino to write data to files on the sd card. However this also comes with some prerequisites: The card is not allowed to have partitions, The card has to be formatted with a fat file system. The has to be put onto the card before it is accessed on the arduino because mustore does not make new file and there has to be atleast one character present in the file for mustore to be able to write data to the file.
