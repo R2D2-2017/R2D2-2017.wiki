@@ -4,18 +4,16 @@ Trello link: [[https://trello.com/c/etqKmerH/93-detection-of-combustable-gasses]
 
 ** Description
 Detection of certain gasses. The system has to turn the analog values, received from a number of gas sensors, into a ppm values. These ppm values will be saved in a logfile. Any logfile information that is older than 2 days gets deleted. If the detected concentrations are to high, an alarm will sound. The gasses detected will be: Methane, LPG (or propane and butane), CO.
-
-** Requirements
-5 seconds between measurements, so that the SD-card wound fill-up to quickly. 
+There is 5 seconds between measurements, so that the SD-card wound fill-up to quickly. 
 The alarm has to be hearable within 15 meters unobstructed. 
 For every 3 m3 there has to be a gas sensor.
 
 ** Functionalities
-Can calculate the ppm value from an analog signal for each seperate sensor
-Can log the calculated information on a SD card
-Deletes log information older than 2 days
-Detects: Methane, LPG (propane and butane) and CO
-Gives an alarm when any of the gasses reach a value that is to high
+- Can calculate the ppm value from an analog signal for each seperate sensor
+- Can log the calculated information on a SD card
+- Deletes log information older than 2 days
+- Detects: Methane, LPG (propane and butane) and CO
+- Gives an alarm when any of the gasses reach a value that is to high
 ** Required hardware
 - Arduino due (microcontroller)
 - MQ-4 (Methane)
