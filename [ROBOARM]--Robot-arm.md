@@ -144,51 +144,52 @@ Connect the motor labeled "motor-X" to the pins labeled "X" in the orientation w
 ```
 
 ## E2E tests 
-TODO ADD NEW E2E TEST**
 
-### AXIS-test
 ```c++
-//TODO parser requires this hwlib fix - https://github.com/wovo/hwlib/pull/6
-    hwlib::string<12> commandList[23] = {
-            // Z axis test
-            "Z 90",
-            "WAIT_S 2",
-            "Z -90",
-            "WAIT_S 2",
-            "Z 180",
-            "WAIT_S 2",
-            "Z -180",
-            "WAIT_S 2",
-            
-            //Y axis test
-            "Y 90",
-            "WAIT_S 2",
-            "Y -90",
-            "WAIT_S 2",
-            "Y 180",
-            "WAIT_S 2",
-            "Y -180",
-            "WAIT_S 2",
+#include "ky101.hh"
+#include "parser.hh"
+#include "robot-arm.hh"
+#include "stepper.hh"
+#include "wrap-hwlib.hh"
+#include "robotarmtester.hh"
 
-            //X axis test
-            "X 90",
-            "WAIT_S 2",
-            "X -90",
-            "WAIT_S 2",
-            "X 180",
-            "WAIT_S 2",
-            "X -240"
-    };
+int main() {
+    WDT->WDT_MR = WDT_MR_WDDIS;
+
+    auto ky101Pin = hwlib::target::pin_in(hwlib::target::pins::d14);
+
+    auto ENX = hwlib::target::pin_out(2, 6); //d38
+    auto stepX = hwlib::target::pin_out(hwlib::target::pins::a0);
+    auto dirX = hwlib::target::pin_out(hwlib::target::pins::a1);
+    auto ENY = hwlib::target::pin_out(hwlib::target::pins::a2);
+    auto stepY = hwlib::target::pin_out(hwlib::target::pins::a6);
+    auto dirY = hwlib::target::pin_out(hwlib::target::pins::a7);
+
+    auto ENZ = hwlib::target::pin_out(hwlib::target::pins::a8);
+    auto stepZ = hwlib::target::pin_out(hwlib::target::pins::d46);
+    auto dirZ = hwlib::target::pin_out(hwlib::target::pins::d48);
+
+    auto xLimitSwitch = hwlib::target::pin_in(hwlib::target::pins::d3);
+    auto yLimitSwitch = hwlib::target::pin_in(hwlib::target::pins::d2);
+
+    Ky101 ky101(ky101Pin);
+    Stepper x(dirX, stepX, ENX);
+    Stepper y(dirY, stepY, ENY);
+    Stepper z(dirZ, stepZ, ENZ);
+    RoboArm::RobotArmController r(x, y, z, xLimitSwitch, yLimitSwitch, ky101);
+
+    robotarmtester tester(r);
+
+    tester.run();
+
+    return 0;
+}
 ```
-1. On boot of the machine we expect the robotic arm to reset it's start y position based on the micro switch.
-
+1. On boot of the machine we expect the robotic arm to reset it's start x and y position based on the micro switch.
 2. After 2 seconds the sequence will start and Z axis will turn 90 degrees and back with 2 seconds of wait time in between
-3. after 2 seconds the Z Axis will turn 180 degrees and back with 2 seconds wait time in between
-4. after 2 seconds the Y axis will turn 90 degrees and back with 2 seconds wait time in between
-5. after 2 seconds the Y axis will turn 180 degrees and back with 2 seconds wait time in between
-6. after 2 seconds the X axis will turn 90 degrees and back with 2 seconds wait time in between
-7. after 2 seconds the X axis will turn 180 degrees and back with 2 seconds wait time in between
-8. after the sequence has been completed it will return it's Y position back to where it started 
+3. after 2 seconds the Y axis will turn 90 degrees and back 45 degrees with 2 seconds wait time in between
+4. after 2 seconds the X axis will turn 45 degrees and back with 2 seconds wait time in between
+5. after the sequence has been completed it will return it's x and Y position back to where it started 
 
 *[Test sequence result](https://www.youtube.com/watch?v=pghwUvsY8FM&feature=youtu.be)*
 
