@@ -125,9 +125,12 @@ Speaker: We made this class, because we needed a sound to be produced. When the 
 
 ** Monkeytest
 - Connect every wire as shown below.
-[[https://i.imgur.com/8YmI8mn.jpg]]
+[[https://i.imgur.com/LqBQy7V.jpg]]
 [[https://i.imgur.com/7hcnEpw.jpg]]
-[[https://i.imgur.com/gdnpelW.jpg]]
+[[https://i.imgur.com/uruzPAk.jpg]]
+[[https://i.imgur.com/xchqaN5.jpg]]
+[[https://i.imgur.com/LqBQy7V.jpg]]
+[[https://i.imgur.com/ZjvhLf4.jpg]]
 - The resistors used are 10ohm(speaker) and 20komh(MQ5)
 - Connect the Arduino due to your pc via USB.
 - Make sure there is at least 1 character written in the data.txt file on the sd card.
