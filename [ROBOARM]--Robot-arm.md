@@ -1,7 +1,6 @@
 # *Robot arm*
 
-![Ramps shield](http://imgur.com/tA40GPK)
-![Arm](http://imgur.com/nrGOAAI)
+
 
 ## Table of contents
 1. [Description](#description)
@@ -196,6 +195,9 @@ The wifi module can setup an access point that can be connected to. Opening a TC
 
 2 of the 3 stop-switches are bad. Of the 2 switches connected to the pink T-piece, the lower one works as for signalling, but the white button is misaligned by a few mm and should be moved more to the middle. The top switch simply doesn't work, probably because of bad soldering. The 3th switch which is supposedly to be used on the rotating platform is otherwise undocumented. Suspected to be a KY-010 broken[sic?] optical sensor. It doesn't seem to work however.
 
+**WIRING OF CURRENT STATE**
+![Ramps shield](http://i.imgur.com/tA40GPK.jpg)
+![Arm](http://i.imgur.com/nrGOAAI.jpg)
 **08-06-2017**
 
 The project has been passed on to the next group. The first task will be the cleaning and ordering of the available hardware, this list wasn't complete. During this sprint the group will focus on optimisation and functionality. Adding wireless communication to control the robot, fixing the microswitches to optimize positioning and adding a modulair socket. 
