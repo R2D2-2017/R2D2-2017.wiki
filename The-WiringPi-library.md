@@ -53,7 +53,7 @@ That should give you some confidence that it’s working OK.
 
 ## Pinout
 
-WiringPi uses a different numbering than the board and GPIO numbering. For conversion, you can check the following table.
+WiringPi uses a different numbering than the board and GPIO numbering. For conversion for the Raspberry Pi 1, you can check the following table.
 
 ![WiringPi Pinout](http://wiringpi.com/wp-content/uploads/2013/03/gpio1.png)
 
