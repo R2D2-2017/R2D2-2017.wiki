@@ -6,7 +6,7 @@ The current state of the development of this module:
 - The Database connection can be established
 - Led blinks for 5 sec when RFID card detected
 - Database can send an echo
-- Program can read single inputs from the keypad and display the pressed key on screen
+- Program can read single inputs and strings from the keypad and display the pressed keys on screen
 
 Things this modules can't do (yet):
 - Read ID's from tags
