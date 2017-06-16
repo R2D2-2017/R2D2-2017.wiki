@@ -51,6 +51,12 @@ If you want to test your installation you can run the following commands:
 
 That should give you some confidence that it’s working OK.
 
+## Pinout
+
+WiringPi uses a different numbering than the board and GPIO numbering. For conversion, you can check the following table.
+
+![WiringPi Pinout](http://wiringpi.com/wp-content/uploads/2013/03/gpio1.png)
+
 ## Example code
 
 Blink is the “Hello World” of the GPIO interfacing world. It’s the simplest program and circuit that lets you see something happening. Consider the following C code:
