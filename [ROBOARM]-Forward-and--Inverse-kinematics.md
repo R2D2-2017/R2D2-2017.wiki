@@ -1,20 +1,34 @@
-Deze pagina gaat over de aansturing van de robotarm met coördinaten, in
-tegenstelling tot directe aansturing van de motoren.
+This page documents the method for translating coordinates in 3D space
+to motor movements for the
+[robot arm](https://github.com/R2D2-2017/R2D2-2017/wiki/%5BROBOARM%5D--Robot-arm).
 
-Ik raad aan de coördinaten als (Xpos, Ypos, Yrot) te geven. Dwz. een positie op
-een XY vlak met een bepaalde rotatie om de Y-as. De Y-as is de as die vanaf de
-grond recht naar boven steekt -> de bijbehorende motor draait de gehele arm.
-Op deze manier kan je de Y-rotatie compleet buiten beschouwing laten voor
-berekeningen met de andere twee XY motoren.
+The input for the conversion will be as follows:
 
-De arm bestaat uit twee delen. het stuk van de basis tot halverwege de arm
-noemen we `arm1`. Het stuk van halverwege de arm tot de hand noemen we `arm2`.
+- X:    The horizontal position of the hand
+- Y:    The vertical position of the hand
+- Yrot: The rotation of the base of the robot, on the Y-axis
 
-De arm heeft twee draaibare gewrichten die van de XY motoren afhankelijk zijn:
-- joint1, op de basis, bepaalt de helling van arm1
-- joint2, tussen arm1 en arm2, bepaalt de helling van arm2
+```
+        Y
 
-Schema'tje:
+        ^
+        |
+        |
+        |
+        |
+        |
+        o----------> X
+        >
+      ^ | v
+  Yrot  <
+
+```
+
+- Yrot is controlled by rotation of motor 3.
+- X and Y are controlled by the rotation of motors 1 and 2 together.
+
+The arm has two arm parts and two joints that are individually
+controlled by motors 1 and, see the schematic below:
 
 ```
                arm2
@@ -26,92 +40,93 @@ Schema'tje:
             /  <-- arm1
            /
           O   <-- joint1
-        |00 | <-- motoren joint1/joint2 (voor XY positie)
-        |<0>| <-- motor Y-rotatie
+        |00 | <-- motors 1 and 2, controlling joint1/joint2 (for XY positioning)
+        |<0>| <-- motor 3, controlling Yrot, the rotation of the XY plane on axis Y
        ___^___
 ```
 
-Draaiing van de motor van joint1 (dwz. de motor op de basis die arm1 beïnvloedt)
-verandert de helling van arm1 ten opzichte van de grond.
+- Turning motor1 changes the angle of arm1 towards the ground.
+- Turning motor2 changes the angle of arm1 towards the ground.
+- The angle of arm2 towards the ground is entirely independent from
+  rotation of motor1.
 
-Draaing van de motor van joint2 (dwz. de motor op de basis die arm2 beïnvloedt)
-verandert de helling van arm2 ten opzichte van de grond.
-
-De helling van arm2 ten opzichte van de grond is compleet onafhankelijk van de draaiing van de eerste motor + de helling van arm1.
-
-Voor de duidelijkheid: Dit is het effect van een beweging van motor 1:
+For example, rotation motor1 has the following effect:
 
 ```
-        O-------<             
-       /                        
+        O-------<
+       /
       /                         _-O-------<
-     /              -->      _--       
-    O                      O-           
-  |00 |                  |00 |          
-  |<0>|                  |<0>|          
+     /              -->      _--
+    O                      O-
+  |00 |                  |00 |
+  |<0>|                  |<0>|
  ___^___                ___^___
 ```
 
-Dit is het effect van een beweging van motor 2:
+Rotating motor2 has the following effect:
 
 ```
         O-------<              O
-       /                      / \       
-      /                      /   \      
-     /              -->     /     \     
-    O                      O       <    
-  |00 |                  |00 |          
-  |<0>|                  |<0>|          
+       /                      / \
+      /                      /   \
+     /              -->     /     \
+    O                      O       <
+  |00 |                  |00 |
+  |<0>|                  |<0>|
  ___^___                ___^___
 ```
 
-De draaiingen van joint1 en joint2 (welke rechtstreeks naar rotaties van motor1
-en motor2 kunnen worden vertaald) kunnen als volgt bepaald worden met een
-gegeven positie op het XY-vlak:
+Positioning with Yrot is straightforward: Motor3 directly controls
+this rotation. Positioning on the XY plane is slightly more
+complicated. The rest of this page documents how XY coordinates can be
+translated to rotations of motor1 and motor2.
 
-We maken een driehoek met arm1, arm2 en de rechtstreekse lijn van de basis naar
-de bestemming als zijden. De 3 zijden zijn bekend, daarmee kunnen we de hoeken
-van de driehoek berekenen. Uit de hoek in de basis haal je de rotatie van joint1, uit de hoek tussen arm1 en arm2 haal je de rotatie van joint2.
+Required rotations of joint1 and joint2 (which can be directly mapped
+to rotations of motor1 and motor2, respectively) can be determined
+based on a given XY position as follows:
 
-Zie het perl script `coordinates-prototype.pl` op de `feat-roboarm-coordinates`
-branch voor referentie (subroutine `arm_move`).
+Create a triangle with arm1, arm2 and the direct line from joint1 to
+the desired location as the edges. Then determine the angles of this
+triangle. You can get the rotation of joint1 and joint2 from the
+angles between arm1 and arm2, and the angle between arm2 and the
+direct line to the destination, respectively.
 
-Hier een uitgewerkt voorbeeld:
+The Perl script `coordinates-prototype.pl` on branch
+`feat-roboarm-coordinates` can be used as a reference. Additionally, I
+provide a python example further down in this document.
 
-Lengte arm1:
- `A1 = 18.5`  (schattingen)
+Example formulas:
 
-Lengte arm2:
- `A2 = 20`
+Length of arm1:
+ `A1 = 18`
 
-Gewenste positie hand:
+Length of arm2:
+ `A2 = 21`
+
+Hand destination:
  `P = (10,20)`
 
-Afstand gewenste positie hand tot basis:
+Distance to destination from base:
  `D = sqrt(Px^2 + Py^2) = 22.36`
 
-Helling gewenste positie t.o.v. grond: (NB: Let op radialen / graden)
+Slope of destination towards the ground:
  `H = atan(Py / Px) = 1.11 (63°)`
 
-Rotatie joint1:
+Rotation of joint1:
  `R1 = acos((A1^2 + D^2 - A2^2) / (2 * A1 * D)) + H = 121.1°`
 
-Rotatie joint2:
+Rotation of joint2:
  `R2 = R1 - pi + acos((A1^2 + A2^2 - D^2 ) / (2 * A1 * A2)) = 15.8°`
 
+When R1 and R2 are known, you can get the XY position back as follows:
 
-Los daarvan: De positie van joint2 kan bepaald worden als volgt:
-
-Positie joint2:
+Position of joint2:
  `J2 = (A1 * cos(R1), A1 * sin(R1)) = (-9.6, 15.8)`
 
-De positie van de hand kan bepaald worden als volgt:
-
-Positie hand:
+Position of the hand:
  `P = (J2x + A2 * cos(R2), J2y + A2 * sin(R2)) = (10.0, 20.0)`
 
-
-Voorbeeldsessie in python3:
+Python example:
 
 ```python
 # Inverse kinematics.
@@ -129,6 +144,6 @@ R2 = R1 - pi + acos((A1**2 + A2**2 - D**2) / ( 2 * A1 * A2 ))
 
 J2 = (A1 * cos(R1), A1 * sin(R1))
 P = (J2[0] + A2 * cos(R2), J2[1] + A2 * sin(R2))
-```
 
--> P is nu gelijk aan de P die in het begin was ingesteld.
+# P now equals the value that was initially set to it (10,20)
+```
