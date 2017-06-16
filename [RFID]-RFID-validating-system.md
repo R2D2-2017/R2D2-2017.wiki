@@ -61,6 +61,8 @@ Once the installation has finished, we have a few more things to do. We need to 
     echo 'Include /etc/phpmyadmin/apache.conf' >> /etc/apache2/apache2.conf
     exit
 
+We also need to edit the file /etc/mysql/my.cnf and remove or comment out the line “bind-address = '127.0.0.1'”.
+
 ### Adding a new user
 
 Due to the fact we disabled remote root access to the database we will have to create a user to use in the c++ code. Do this by typing the following commands in the terminal window.
