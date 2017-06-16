@@ -28,7 +28,7 @@ The input for the conversion will be as follows:
 - X and Y are controlled by the rotation of motors 1 and 2 together.
 
 The arm has two arm parts and two joints that are individually
-controlled by motors 1 and, see the schematic below:
+controlled by motors 1 and 2. See the schematic below:
 
 ```
                arm2
@@ -46,11 +46,11 @@ controlled by motors 1 and, see the schematic below:
 ```
 
 - Turning motor1 changes the angle of arm1 towards the ground.
-- Turning motor2 changes the angle of arm1 towards the ground.
+- Turning motor2 changes the angle of arm2 towards the ground.
 - The angle of arm2 towards the ground is entirely independent from
   rotation of motor1.
 
-For example, rotation motor1 has the following effect:
+For example, rotating motor1 has the following effect:
 
 ```
         O-------<
