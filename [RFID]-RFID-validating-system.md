@@ -61,7 +61,11 @@ Once the installation has finished, we have a few more things to do. We need to 
     echo 'Include /etc/phpmyadmin/apache.conf' >> /etc/apache2/apache2.conf
     exit
 
-We also need to edit the file /etc/mysql/my.cnf and remove or comment out the line “bind-address = '127.0.0.1'”.
+We also need to edit the file /etc/mysql/my.cnf and remove or comment out the following line:
+
+    bind-address = '127.0.0.1'
+
+You can comment it out by putting a '#' in front of it.
 
 ### Adding a new user
 
