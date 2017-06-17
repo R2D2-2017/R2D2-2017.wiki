@@ -1,10 +1,10 @@
 For setting up a wifi network or connecting to one the ESP8266 is a cheap easy to use module. The chip itself can be programmed like an arduino or the default firmware with AT commands can be used. A list of AT commands can be found [[https://www.espressif.com/sites/default/files/documentation/4a-esp8266_at_instruction_set_en.pdf][here]]. The communication from the arduino to the ESP8266 is through uart. In R2D2 the 9600 baudrate version is used as hwlib has issues keeping up with the 115200 baudrate version.
 
 ** Connecting
-To connect the ESP8266 to the arduino the ~VCC~ is connected to the ~3.3v~ on the arduino and ~GND~ on the Ground of the arduino. The ~TXD~ is connected to the ~RX1~ pin on the arduino and ~RXD~ to the ~TX1~ pin on the arduino. ~CH_PD~ is also connected to the ~3.3v~ on the arduino as selector pin that makes the ESP8266 active. The reset can be connected through a button to Ground on the arduino incase a manual reset button is required.
+To connect the ESP8266 to the arduino the ~VCC~ is connected to the ~3.3v~ or ~5v~ on the arduino and ~GND~ on the Ground of the arduino. The ~TXD~ is connected to the ~RX1~ pin on the arduino and ~RXD~ to the ~TX1~ pin on the arduino. ~CH_PD~ is also connected to the ~3.3v~ or ~5v~ on the arduino as selector pin that makes the ESP8266 active. The reset can be connected through a button to Ground on the arduino incase a manual reset is required.
 
 ** Flashing
-To flash firmware onto the ESP8266 you need to connect ~GPIO0~. The firmware flashed for R2D2 was v0.9.5.2 at 9600 baudrate which can be obtained [[http://wiki.aprbrother.com/wiki/Firmware_For_ESP8266][here]]. After flashing is done the flash pin should be disconnected again.
+To flash firmware onto the ESP8266, you need to connect ~GPIO0~ to ground. The firmware flashed for R2D2 was v0.9.5.2 at 9600 baudrate which can be obtained [[http://wiki.aprbrother.com/wiki/Firmware_For_ESP8266][here]]. After flashing is done the flash pin should be disconnected again.
 
 ** AT Commands
 AT commands are send in ascii and always end with a carriage return and line end.
@@ -32,3 +32,4 @@ AT+CWSAP="ROBOARM","123454321",5,3
 
 OK
 #+END_SRC
+
