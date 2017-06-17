@@ -26,11 +26,10 @@ By using bluetooth serial as a communication
 - minimum platform size  1m x 0,5m.
 
 ## Functionalities
-* Can determine how much it is required to turn when given an input in degrees.
-* Each motor is controlled with an input of a percentage with a whole number.
 * The platform can return at what percentage the motors are going.
 * It uses 2 motor-controlled wheels and four Swivel wheels.
 * Can be controlled using bluetooth
+* Can avoid obstacles in multiple situations
 
 ## Required hardware
 * [Platform that can carry up to 500 kg](http://www.directindustry.com/prod/zallys-srl/product-39519-1814678.html)
@@ -106,18 +105,55 @@ The serial port for the raspberry pi zero w is `/dev/ttyS0`
 The motor runs on a baudrate of 38400 and the bluetooth serial runs on a baudrate of 9600
 
 To control the motors the motorController class can be used. An example of how to use this class can be found below. The last send command will be repeated until another command is added.
-```
-controller = motorController("/dev/ttyS0", 38400);
+``` c++=1
+int main(void) {
+    // Wiringpi pin setup
+    wiringPiSetup();
 
-controller.forward(100);
-delay(500);
-controller.left(100);
-delay(1000);
-controller.right(100);
-delay(1000);
-controller.backward(100);
-delay(500);
-controller.stop();
+    // Pin configuration - https://pinout.xyz/pinout/wiringpi
+    int statusLed = 29;
+    int trigger   =  4;
+    int echo      =  5;
+
+    //Declaration of the system classes
+    MotorController controller("/dev/ttyS0", 38400);
+    SerialCom       serialCom("/dev/rfcomm0", 9600);
+    HcSr04          sonarSensor(trigger,echo);
+    Carrier::CarrierController stateMachine(controller, sonarSensor, 50, 50);
+
+    // Quick bluetooth status led
+    pinMode(statusLed, OUTPUT);
+
+    //If not connected to bluetooth serial blink and poll to connect
+    while (serialCom.init() == 0) {
+        digitalWrite(statusLed, 1); // On
+        delay(1000);
+        digitalWrite(statusLed, 0); // off
+    }
+    digitalWrite(statusLed, 1); // On
+
+    //When connected go into the carrier state loop
+    while (true) {
+        //Read command from the bluetooth serial com
+        std::string command = serialCom.readCommand();
+        if (command != "-1") {
+            if (command.find("FORWARD") != std::string::npos) {
+                serialCom.write("GOING FORWARD");
+                stateMachine.setState(Carrier::CarrierState::Forward);
+            } else if (command.find("BACKWARD") != std::string::npos) {
+                serialCom.write("GOING BACKWARD");
+                stateMachine.setState(Carrier::CarrierState::Backward);
+            } else if (command.find("STOP") != std::string::npos) {
+                serialCom.write("STOPPING");
+                stateMachine.setState(Carrier::CarrierState::Idle);
+            }
+            printf("%s", command.c_str());
+        }
+        stateMachine.update();
+        delay(100);
+    }
+}
+
 ```
 
 ## Classes
@@ -211,7 +247,7 @@ This returns the state of the hallsensor. 1 means magnetic field is detected and
 
 ### Usage guide
 #### SerialCom
-```
+``` c++=1
 #include <iostream>
 #include <string>
 #include <stdio.h>
@@ -245,7 +281,6 @@ int main() {
 ```
 
 ### Software Decisions
-(TODO: Write the choices we made in the code and why)
 
 
 #### SerialCom
@@ -255,7 +290,12 @@ We chose to use a class for serial communication instead of only using the metho
 For these classes is decided to use wiringSerial. After research this seemed to be the only way to open a serial port on the Raspberry Pi zero W with gpio support. 
 
 #### CarrierController
-CarrierController was created as a state machine given that it always will be in one state, and so that additional functionality could easily be added. It transitions into a different state with public functions.
+CarrierController was created as a state machine given that it always will be in one state, and so that additional functionality could easily be added. It follows the state interface pattern by having a stateInterface on which the states inherit from as for now we have the states [Forward, Backward, Idle] these are seperate classes with their own update method and fully customizeable 
+
+#### ICarrierState and the Forward, Backward, Idle States
+
+![diagram](http://i.imgur.com/jZVLUCJ.png)
+These states inherit from their interface ICarrierState which consists of 2 virtual methods `void update()` and `CarrierState getState()` I decided that every state that inhertis the interface should have a update and a getState method so the developer can easily figure out what state is active. Before we used a simple switch statement with different logic but it decided to get more complicated as the project grew we now have the ability to extract all state specific logic into their own classes and scope. Giving use a clear view of what each state does and how it should act
 
 #### Hc-sr04 
 For this class it was decided to return the distance in centimeters, after all it's probably going to be used in a collision detection kinda way, so centimeters makes more sense. 
