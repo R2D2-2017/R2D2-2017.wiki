@@ -33,9 +33,16 @@ AT+CWSAP="ROBOARM","123454321",5,3
 OK
 #+END_SRC
 
-To setup a server that a client can communicate
+To setup a server that a client can communicate with
 #+NAME: Setup Server Example
 #+BEGIN_SRC
-AT+
+AT+CIPMODE=0
+
+OK
+AT+CIPMUX=1
+
+OK
+AT+CIPSERVER=1
+
 OK
 #+END_SRC
