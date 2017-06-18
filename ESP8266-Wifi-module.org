@@ -4,7 +4,7 @@ For setting up a wifi network or connecting to one the ESP8266 is a cheap easy t
 To connect the ESP8266 to the arduino the ~VCC~ is connected to the ~3.3v~ or ~5v~ on the arduino and ~GND~ on the Ground of the arduino. The ~TXD~ is connected to the ~RX1~ pin on the arduino and ~RXD~ to the ~TX1~ pin on the arduino. ~CH_PD~ is also connected to the ~3.3v~ or ~5v~ on the arduino as selector pin that makes the ESP8266 active. The reset can be connected through a button to Ground on the arduino incase a manual reset is required.
 
 ** Flashing
-To flash firmware onto the ESP8266, you need to connect ~GPIO0~ to ground. The firmware flashed for R2D2 was v0.9.5.2 at 9600 baudrate which can be obtained [[http://wiki.aprbrother.com/wiki/Firmware_For_ESP8266][here]]. After flashing is done the flash pin should be disconnected again.
+To flash firmware onto the ESP8266, you need to connect ~GPIO0~ to ground. The firmware flashed for R2D2 was v0.9.5.2 at 9600 baudrate which can be obtained [[http://wiki.aprbrother.com/wiki/Firmware_For_ESP8266][here]]. To flash the firmware on the esp, you need to install the [[https://github.com/espressif/esptool][esptool]]. After flashing is done the flash pin should be disconnected again.
 
 ** AT Commands
 AT commands are send in ascii and always end with a carriage return and line end.
@@ -33,3 +33,9 @@ AT+CWSAP="ROBOARM","123454321",5,3
 OK
 #+END_SRC
 
+To setup a server that a client can communicate
+#+NAME: Setup Server Example
+#+BEGIN_SRC
+AT+
+OK
+#+END_SRC
