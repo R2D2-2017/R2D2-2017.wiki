@@ -19,7 +19,6 @@ The following variables are used to tune the Gas module:
 
 ## firstNote
 This sets the frequency of the first node played by the alarm speaker.
-
 It has a minimum value of X and a maximum value of Y.
 
 Example:
