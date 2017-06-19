@@ -182,7 +182,7 @@ System is waiting for a pincode and a number key was pressed:
 - The system reads the pressed key, prints a message that a key was pressed. Adds the pressed key to a stored variable. - SUCCEEDED
 
 System is waiting for a pincode and the '#' key was pressed:
-- The system reads the key, ends the user input and writes the pincode to the RFID. - SUCCEEDED
+- The system reads the key, ends the user input and writes the pincode to the RFID.
 
 ID checking:
 - If there is a match the system sends debug output to the terminal to signify that it's recognized. The system waits for another RFID card
