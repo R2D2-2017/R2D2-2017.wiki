@@ -83,7 +83,10 @@ The following software is used:
 
 ## Touch screen
 
-The on-screen graph can be moved around using the touch capabilities of the touch screen or using the mouse, though using touch is not yet working as intended. When touch is used and a finger is put on the touch screen, the touch screen will first detect a click and only then move the mouse around. This is a problem for how the view port works at the moment. This could be fixed by using the Touch library provided in the SFML library, but this has not been tested yet. Also the package manager of Raspbian only supports SFML version 2.1.0 which does not support touch yet. So to acquire the latest version of SFML it will have to be manually downloaded and built from the official SFML website.
+The on-screen graph can be moved around using the touch capabilities of the touch screen or using the mouse, though using touch is not yet working as intended. 
+When touch is used and a finger is put on the touch screen, the touch screen will first detect a click and only then move the mouse around. This is a problem for how the view port works at the moment. 
+This could be fixed by using the Touch library provided in the SFML library, but this has not been tested yet. Also the package manager of Raspbian only supports SFML version 2.1.0 which does not support touch yet. So to acquire the latest version of SFML it will have to be manually downloaded and built from the official SFML website. After testing this is would seem that the touch library provided in SFML 2.4 only works whit android and IOS devises. This would mean that the touch input cannot be fixed in the current SFML library. However in order to make the button presses function properly a one second delay was added before the view starts moving.
+
 
 ## Raspberry Pi
 
