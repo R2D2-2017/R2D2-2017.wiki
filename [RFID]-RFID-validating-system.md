@@ -4,17 +4,12 @@ Reviewed by Matthijs on 14-06-2017
 The current state of the development of this module:
 - The RFID card can be detected
 - The Database connection can be established
-- Led blinks for 5 sec when RFID card detected
+- All the different blocks on the RFID for writing and reading purposes.
+- When detected, the user will be asked to input a pin, which is then written to a block on the RFID and read again to show the user the input.
 - Database can send an echo
 - Program can read single inputs and strings from the keypad and display the pressed keys on screen
 
-Things this modules can't do (yet):
-- Read ID's from tags
-- Send data to tags for storage
-- Authenticate tags
-- A correct implementation of CRC
-
-_Last updated on 15/06/2017_
+_Last updated on 19/06/2017_
 
 ## Required hardware  
 - RFID Reader [MFRC522](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor)
@@ -136,12 +131,30 @@ The choice for the keypad was an easy one: It is the most common keypad for micr
 ## Card detection
 In this module a MFRC522 RFID reader is used. More information about this RFID sensor can be found in [this wiki page](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor). 
 
-For this RFID sensor a library has been written. This library contains a number of functions which can be used to detect cards, read data from or send data to the card. A couple of those functions are elaborated in the [wiki page of the sensor](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor). So far, it has not been made to work yet. We can detect tags, but it has not been able to communicate with them yet. The work on this can be viewed at the [feat-rfid-pincode branch](https://github.com/R2D2-2017/R2D2-2017/tree/feat-rfid-rsa).
+To control the RFID reader we use [this](https://github.com/paguz/RPi-RFID) library. Using this library connecting to the RFID, reading it and writing to it is fairly easy. To install this library follow these steps:
 
-A RFID library, [available here](https://github.com/miguelbalboa/rfid), has been tried to be implemented. Unfortunately, this library is written to support implementation on the Arduino Due, so in order to use it on the RPI, it has been modified. All print and lineprints have been wrapped and the WiringPi and WiringPiSpi libraries have been included instead of the Arduino and SpiClass libraries. With the inclusion of this library, this module should be able to connect with tags and send and receive data from selected blocks on the tags. Unfortunately after porting the library it gave back a segfault and due to time constraints, we couldn't fix it. The work on this is viewable on the [feat-rfid-rsa branch](https://github.com/R2D2-2017/R2D2-2017/tree/feat-rfid-rsa).
+>wget http://www.airspayce.com/mikem/bcm2835/bcm2835-1.50.tar.gz
+
+>tar zxvf bcm2835-1.xx.tar.gz
+
+>cd bcm2835-1.xx
+
+>./configure
+
+>make
+
+>sudo make check
+
+>sudo make install
+
+To build:
+
+>g++ MFRC522.cpp Read.cpp -std=+c11 -lbcm2835
+
+All print and lineprints have been wrapped and the WiringPi and WiringPiSpi libraries have been included. With the inclusion of this library, this module should be able to connect with tags and send and receive data from selected blocks on the tags. 
 
 ## Card encryption
-For the encryption on the server side, we will trust that the PHPMyAdmin stuff will handle that itself. 
+For the encryption on the server side, we will trust that the PHPMyAdmin will handle that itself. 
 For the encryption for the data on the RFID cards, please see the [encryption paragraph](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor#encryption) on the MRFC522 page.
 
 ## ConfigFileParse
@@ -155,7 +168,7 @@ The main goal of this feature is to give a signal when a RFID card is presented 
 
 ## Keypad
 
-The Keypad is used on this module as an extra security meassure. Normally with a RFID reader when a card is presented to the reader, and the card is correct, access is granted. But in situations where more security is requested the keypad can be included. On each card a PIN-code needs to be put, so that when a card is presented, the PIN can be read from the card. If the PIN matches the value put in by the user, access will be granted.
+The Keypad is used on this module as an extra security meassure. Normally with a RFID reader when a card is presented to the reader, and the card is correct, access is granted. But in situations where more security is requested the keypad can be included. On each card a PIN-code needs to be put, so that when a card is presented, the PIN can be read from the card. If the PIN matches the value put in by the user, access will be granted. The PIN is currently written to block adress 0x03. When a RFID is presented the user is asked for a keypad input. It will receive a string of input ended with a #. The PIN can't be longer than a long. Once written, it immediately reads the value from that same adress and puts it on the console to confirm with the user. After that the block is released so it can be used with other communication devices.
 
 ## E2E Tests
 RFID Card is presented:
