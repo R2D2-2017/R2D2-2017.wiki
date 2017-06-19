@@ -27,7 +27,7 @@ _Last updated on 15/06/2017_
 The following sections explain how to install and use the required hardware and software that has been set up for this module.
 
 ### Settings up the hardware 
-The instructions for connecting the RFID sensor are listed [here](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor). To connect the keypad, you have to connect the 8 pins from the keypad to 8 pins on the Raspberry. These pins are, from RIGHT to LEFT looking at the front of the keypad, WiringPI pin 2, 7, 9, 8, 4, 1, 16, 15. A diagram showcasing the connections on the Raspberry Pi will be added at a later date, as WiringPi uses a different numbering than the normal GPIO.
+The instructions for connecting the RFID sensor are listed [here](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor). To connect the keypad, you have to connect the 8 pins from the keypad to 8 pins on the Raspberry. These pins are, from RIGHT to LEFT looking at the front of the keypad, WiringPI pin 8, 9, 7, 2, 15, 16, 1, 4, which corresponds to GPIO pins 3, 5, 7, 13, 8, 10, 12, 16. A diagram showcasing the connections on the Raspberry Pi will be added at a later date.
 
 ### Installation of the database
 
