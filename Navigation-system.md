@@ -37,13 +37,15 @@ _Last updated on 15/06/2017_
 
 The following checks/error handles are yet to be implemented.
 
-| Check/error handles| Implemented?  |
-| ------------------ |:-------------:|
-| 1                  |no             |
-| 2                  |no             |
-| 3                  |no             |
-| 4                  |no             |
-| 5                  |no             |
+| Check/error handles                                      | Implemented?  |
+| -------------------------------------------------------- |:-------------:|
+| 1  Start and end node cannot bet the same                | no            |
+| 2  path between nodes not possible.                      | no            |
+| 3  no communication with server                          | no            |
+| 4  No internet connection                                | no            |
+| 5  Something went wrong on the server side               | no            |
+| 6 Something went wrong on the client side                | no            |
+
 
 
 ## Requirements
@@ -186,19 +188,22 @@ A node can be selected by using the touch screen or the mouse. When a node is se
 
 To deselect the node, the user can select another node (this will make this the new selected node and deselect the previous node) or you can press a empty space on the screen to have nothing selected. When nothing is selected the buttons to select the start or end node will be transparent (invisible). When a node is selected the buttons will move to be under this selected node and they will turn visible again. When the button is invisible they will not work.
 
-### User input:
+##Error handeling
+here a small overview of the possible errors and the messages  they can generate.
+
+#### User input:
 
 1. Check: Start and end node cannot bet the same. 
 
 Possible error message: Start node cannot be the same as the end node. Please select a different end node.
 
-### Server input:
+#### Server input:
 
 2. Check: path between nodes not possible.
 
 Possible error message: Path is not possible because end node is outside grit of start node.
 
-### Communication error:
+#### Communication error:
 
 3. Check: no communication with server
 
@@ -208,7 +213,7 @@ Possible error message: Cannot connect to server.
 
 Possible error message: No internet available.
 
-### Generic errors/checks
+#### Generic errors/checks
 
 5. Check: Something went wrong on the server side
 Possible error message: Something went wrong please re-enter your path.
