@@ -172,12 +172,17 @@ The Keypad is used on this module as an extra security meassure. Normally with a
 
 ## E2E Tests
 RFID Card is presented:
-- If the system is waiting for an ID card: System detects the RFID Card and outputs ID to console
-- If the system is not waiting for an ID card: card is ignored, system does not react to it
+- If the system is waiting for an ID card: System detects the RFID Card and outputs its ID to console.- SUCCEEDED
+- If the system is not waiting for an ID card: card is ignored, system does not react to it. - SUCCEEDED
 
 Key is pressed on the keypad:
-- If the system is not waiting for a keypress: keypress is ignored, system does not react to it
-- If the system is waiting for a keypress: The system reads the key pressed, shows the pressed key in the console, the system encrypts the ID using RSA, the system makes a connection to the database, the database is checked for the ID
+- If the system is not waiting for a keypress: keypress is ignored, system does not react to it. - SUCCEEDED
+
+System is waiting for a pincode and a number key was pressed:
+- The system reads the pressed key, prints a message that a key was pressed. Adds the pressed key to a stored variable. - SUCCEEDED
+
+System is waiting for a pincode and the '#' key was pressed:
+- The system reads the key, ends the user input and writes the pincode to the RFID. - SUCCEEDED
 
 ID checking:
 - If there is a match the system sends debug output to the terminal to signify that it's recognized. The system waits for another RFID card
