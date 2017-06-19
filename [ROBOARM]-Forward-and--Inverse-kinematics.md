@@ -116,7 +116,7 @@ Rotation of joint1:
  `R1 = acos((A1^2 + D^2 - A2^2) / (2 * A1 * D)) + H = 121.1°`
 
 Rotation of joint2:
- `R2 = R1 - pi + acos((A1^2 + A2^2 - D^2 ) / (2 * A1 * A2)) = 15.8°`
+ `R2 = R1 - pi + acos((A1^2 + A2^2 - D^2 ) / (2 * A1 * A2)) = 12.0°`
 
 When R1 and R2 are known, you can get the XY position back as follows:
 
