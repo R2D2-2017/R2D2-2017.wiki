@@ -132,21 +132,15 @@ The choice for the keypad was an easy one: It is the most common keypad for micr
 In this module a MFRC522 RFID reader is used. More information about this RFID sensor can be found in [this wiki page](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor). 
 
 To control the RFID reader we use [this](https://github.com/paguz/RPi-RFID) library. Using this library connecting to the RFID, reading it and writing to it is fairly easy. To install this library follow these steps:
-
->wget http://www.airspayce.com/mikem/bcm2835/bcm2835-1.50.tar.gz
-
->tar zxvf bcm2835-1.xx.tar.gz
-
->cd bcm2835-1.xx
-
->./configure
-
->make
-
->sudo make check
-
->sudo make install
-
+>
+wget http://www.airspayce.com/mikem/bcm2835/bcm2835-1.50.tar.gz
+tar zxvf bcm2835-1.xx.tar.gz
+cd bcm2835-1.xx
+./configure
+make
+sudo make check
+sudo make install
+>
 To build:
 
 >g++ MFRC522.cpp Read.cpp -std=+c11 -lbcm2835
