@@ -98,10 +98,10 @@ provide a python example further down in this document.
 Example formulas:
 
 Length of arm1:
- `A1 = 18`
+ `A1 = 18.5`
 
 Length of arm2:
- `A2 = 21`
+ `A2 = 20`
 
 Hand destination:
  `P = (10,20)`
