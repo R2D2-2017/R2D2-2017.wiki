@@ -188,7 +188,7 @@ A node can be selected by using the touch screen or the mouse. When a node is se
 
 To deselect the node, the user can select another node (this will make this the new selected node and deselect the previous node) or you can press a empty space on the screen to have nothing selected. When nothing is selected the buttons to select the start or end node will be transparent (invisible). When a node is selected the buttons will move to be under this selected node and they will turn visible again. When the button is invisible they will not work.
 
-##Error handeling
+## Error handeling
 here a small overview of the possible errors and the messages  they can generate.
 
 #### User input:
