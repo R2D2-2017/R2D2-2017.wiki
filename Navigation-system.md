@@ -3,6 +3,7 @@
 # *Navigation System*
 
 ## Description
+
 System that has a database containing locations. Using a touch screen device it allows a user to select destinations that they want to visit.
 Using a path finding algorithm, this module tries to calculate the optimal route from node to node and displays it on the touch screen. The system itself does not move, in fact system itself is a node. [A* is the algorithm](https://github.com/R2D2-2017/R2D2-2017/wiki/A-star-algorithm) of choice for this module.
 The route is calculated based on node's connections and distances to other nodes.
@@ -49,11 +50,13 @@ The following checks/error handles are yet to be implemented.
 
 
 ## Requirements
+
 - Maximum route calculation time: 2s
 - Minimum screen resolution: 320x240
 - Minimum screen diagonal: 5"
 
 ## Functionalities
+
 ### External functionalities
 - Plans a route between nodes
 - Take user input from a touch screen (a list of nodes to visit)
@@ -63,20 +66,23 @@ The following checks/error handles are yet to be implemented.
 - Consults a local graph database for node connection info
 
 ## Hardware
+
 - [HDMI 7 inch 800x480 display](https://www.kiwi-electronics.nl/7-inch-raspberry-pi-dsi-touchscreen-display)
 - [Raspberry Pi 3](https://www.kiwi-electronics.nl/raspberry-pi/raspberry-pi-3-model-b)
 - [Raspberry Pi adapter](https://www.kiwi-electronics.nl/rpi-psu-5-1v-2-5a--eu-uk)
 - [MicroSD card](https://tweakers.net/pricewatch/450789/samsung-evo-plus-32gb-microsdhc-card-+-sd-adapter.html)
 
 ## Software
-For the creation of this module we needed a couple software tools, 
+
+For the creation of this module we need some software tools, 
 next to the standard software tools that are used in all modules of R2D2. 
-On the given download pages the install notes are given for the specific software.
+The download pages give install notes for the specific software.
 The following software is used:
-- pthread (https://www.sourceware.org/pthreads-win32/index.html)
-- SFML-2.1 (https://www.sfml-dev.org/download/sfml/2.1/)
+- [pthread](https://www.sourceware.org/pthreads-win32/index.html)(only needed on windows)
+- [SFML-2.1](https://www.sfml-dev.org/download/sfml/2.1/)
 
 ## Touch screen
+
 The on-screen graph can be moved around using the touch capabilities of the touch screen or using the mouse, though using touch is not yet working as intended. When touch is used and a finger is put on the touch screen, the touch screen will first detect a click and only then move the mouse around. This is a problem for how the view port works at the moment. This could be fixed by using the Touch library provided in the SFML library, but this has not been tested yet. Also the package manager of Raspbian only supports SFML version 2.1.0 which does not support touch yet. So to acquire the latest version of SFML it will have to be manually downloaded and built from the official SFML website.
 
 ## Raspberry Pi
