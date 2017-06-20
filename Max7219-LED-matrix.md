@@ -1,5 +1,6 @@
 # General description
-The max7219 8x8 led matrix has a 5 wire interface to control each LED on the matrix individual. The LED matrix can be used for displaying characters, numbers symbols etc. The max7219 has 
+The max7219 8x8 led matrix has a 5 wire interface to control each LED on the matrix individual. The LED matrix can be used for displaying characters, numbers symbols etc.
+
 ![](http://tronixstuff.com/wp-content/uploads/2013/09/MAX7219_LED_matrix_modules1.jpg)
 
 # Key Features
