@@ -283,7 +283,7 @@ Returns distance in centimeter.
 ### HallSensor
 This class is used to implement a hall sensor. It's not very exciting
 
-####get()
+#### get()
 This returns the state of the hallsensor. 1 means magnetic field is detected and 0 means nothing is happening. 
 
 
