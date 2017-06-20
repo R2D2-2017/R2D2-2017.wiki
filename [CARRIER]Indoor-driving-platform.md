@@ -212,35 +212,29 @@ Sends command to Qik in startbit-deviceId-hexCommand-speed order.
 ### CarrierController
 This class is used to control autonomous and non-autonomous motion.
 
-#### forward(float distance)
-Starts moving the robot forwards.
-
-#### backward(float distance)
-Starts moving the robot backwards.
-
-#### left(float degrees)
-Starts rotating around its axis counter-clockwise.
-
-#### right(float degrees)
-Starts rotating around its axis clockwise.
-
-#### stop()
-Stops the motors.
-
-#### setSpeed(float speed)
-Sets the speed.
-
-#### update()
-Update tick for the controller. Allows the controller to perform the actions for the current state, during which the controller may change state.
-
 #### currentState()
 Returns the current state
 
-#### timeUntilDestination(float dist)
-Calculates the time needed to travel the given distance (meters) in nanoseconds
+#### getMotorController()
+Returns a reference of the motorController
 
-#### distanceTraveled(time_point elapsedTime)
-Calculates the traveled distance based on the elapsed time
+#### getSerialCom()
+Returns a reference of the serialCom
+
+#### getSonarValue(SonarDirections direction)
+Returns selected sensor reading in cm
+
+#### getSpeed()
+Returns the current speed
+
+#### setSpeed(int speed)
+Sets the speed.
+
+#### setState(CarrierState state)
+Returns the current state the carrier is in
+
+#### update()
+Update tick for the controller. Allows the controller to perform the actions for the current state, during which the controller may change state.
 
 (TODO: Write the classes and what they do/why they are there (doxygen))
 
