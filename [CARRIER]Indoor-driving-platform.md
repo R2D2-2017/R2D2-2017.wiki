@@ -323,7 +323,8 @@ int main() {
 ```
 
 ### Software Decisions
-
+#### Class diagram
+![image](http://i.imgur.com/oWQIcXp.png)
 
 #### SerialCom
 We chose to use a class for serial communication instead of only using the methods WiringSerial.h gives us. The reason why we made a class is to scope the wiringSerial methods to our needs like reading commands and writing strings.
