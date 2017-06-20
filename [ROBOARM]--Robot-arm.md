@@ -23,12 +23,14 @@ The robot will have a modulair I/O extender with pwm pins for different servo's 
 ## Current State List
 For a more detailed explanation look further on the page for the [Current State](#current-state).
 - IO Extender functionality with I2C-bus
-- Wifi module sets up access point and detects connections
+- Commands can be sent through wifi which the robot executes
+- Robot can move to a set of coordinates
+- M1 and M2 move untill they hit their start position buttons at startup
+- Gripper can open and close with a pwm over i2c.
 
 **TODO:**
-- Get an extender with pwm like [this one](https://www.adafruit.com/product/815) and add servo movement.
-- Proper TCP connection handling to receive commands.
-- Making the end-stops work.
+- Making the end stop work for rotating
+- Put the gripper on the robot arm
 
 ## Hardware
 - [3 Stepper motors](https://www.hobbyelectronica.nl/product/nema-17-stappen-motor-wt42byghw811/?gclid=CjwKEAjw3pTJBRChgZ3e7s_YhAkSJAASG9VrX_Rxfr1OJ5I6H160vzOV55bamqj2N2P8ucvUACA-thoCdRDw_wcB)
@@ -40,7 +42,7 @@ For a more detailed explanation look further on the page for the [Current State]
 - 3 [A4983 motor drivers](http://reprap.org/wiki/Stepstick#Where_to_buy.3F)
 - [Power Supply](https://www.tinytronics.nl/shop/nl/voedingen/12v/12v-2a-adapter-met-dc-jack)
 - [ESP8266](https://www.tinytronics.nl/shop/nl/communicatie/rf(id)-wifi-bt/esp8266-wifi-module-esp-12f-4mb) (Currently property of David D, can be used but should be replaced with one for the project)
-- [MCP23017](http://www.microchip.com/wwwproducts/en/mcp23017) **this is a temporary solution (provided by Matthijs, will be replaced with an [adafruit with pwn](https://www.adafruit.com/product/815)
+- [PCA9685](https://www.adafruit.com/product/815) (Provided by Matthijs)
 
 ## Setup
 ##### With RAMPS shield
@@ -272,3 +274,8 @@ The project has been passed on to the next group. The first task will be the cle
 The movement will be updated to move in a 3D space with servo's working together instead of seperate commands to each servo. 
 The whole circuit will be rewired to avoid further disconnection problems.
 (Any further information will be available on the Trello board : (link) )
+
+### Sprint 3
+**20-06-2017**
+
+The robot arm responds to commands sent through wifi and can move to given coordinates which it translates to rotations for it's stepper motors. The gripper can open and close through the i2c pwm extender it still needs to be connected to the end of the robot arm however.
