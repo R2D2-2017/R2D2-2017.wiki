@@ -190,7 +190,7 @@ ID checking:
 
 # Class and activity diagrams
 
-[Class diagram](https://trello-attachments.s3.amazonaws.com/58f47d07622e3d38cc87d555/58f865ece9c2eed13490b3aa/87314bb36aa0d5baca4ceef1ba607553/class_diagram.pdf)  
+[Class diagram](https://trello-attachments.s3.amazonaws.com/58f47d07622e3d38cc87d555/58f865ece9c2eed13490b3aa/200ffcf8dc67fb2b4ef1935b6cbea22b/class_diagram_rfid_final.pdf)  
 [Activity-diagram main loop](https://trello-attachments.s3.amazonaws.com/58f47d07622e3d38cc87d555/58f865ece9c2eed13490b3aa/b2f646019d9d8354791a0ab97c4e6a08/activity_D_main_loop.pdf)  
 [Activity-diagram communicateWithTag()](https://trello-attachments.s3.amazonaws.com/58f47d07622e3d38cc87d555/58f865ece9c2eed13490b3aa/c0f6fa57a8435c2bd6806c3b9e28606f/activity_diagram_Communicate_with_tag.pdf)  
 [Activity-diagram isTagPresent()](https://trello-attachments.s3.amazonaws.com/58f47d07622e3d38cc87d555/58f865ece9c2eed13490b3aa/3161a3aee923163d3c4b92480f1f063e/activity_diagram_isTagPresent.pdf)  
