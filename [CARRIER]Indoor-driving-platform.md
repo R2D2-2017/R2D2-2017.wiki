@@ -43,6 +43,23 @@ By using bluetooth serial as a communication
 * [Magnets](https://www.amazon.co.uk/d/6en/Adhesive-Magnetic-Magnets-12-5mm-Sticky-FRIDGE-MAGNET/B00Q54JJNY/ref=sr_1_1/259-1037664-5141433?s=kitchen&ie=UTF8&qid=1494242174&sr=1-1)
 
 ## Current state
+Update 20-6-2017
+Good day ladies and gentleman,
+
+We, from the mighty sprint team The-Unicorn-longest-Part-Ain't-It's-Horn, deliver this update from the depths of hell otherwise known as the TI Lab. When we took up this project, our spirits high and libido even higher, we could not have foreseen what would occur. Actually we could have because most of our trouble is caused by HU logistics. However, we persevered, taking up the daunting task of resurrecting the mangled body of a Rosbee( TM, patent refused I hope ) to make sure we have some sort of prove of concept. Follow the adventures of this sprint team in the upcoming listing of things that are done and things that are not done. EDIT: You know what, skip that listing order. From this point out it will be just things that happened. I don't even know anymore. One moment you have a plan, the next moment you cant unfasten a motor because the screw had no more screw-head.
+
+#THINGS THAT HAPPENED
+- Rotation measuring
+The hall sensor code was first translated from Python to C++ by our team. After that it was completely rewritten in this sprint to have it's own thread. The main application for the hall sensor was to measure the wheel rotations. Question marks were placed by this method at the beginning of the sprint by some of the engineers. After some testing it was determined that the hall sensor would not work to measure rotations. The magnetic field was either to large or to small and proved to not be reliable. The code itself however could easily be refactored to work for another chip. The [slotted optical switch](https://www.voti.nl/winkel/catalog.html) works just fine with the code written. A bit of refactoring was needed to accommodate for the extra pins, but overall it shows a lot of promise. The chip works together with slotted discs, not only can we use these to measure rotations but the direction of the wheel as well. 
+
+So that's the plan. We printed two discs, we have two sensors. We have some code. We have a Rosbee. Surely, this can only go great? Wrong. The Rosbee decided to make one last hurrah by not letting go of some sort of hubcap thing that makes the wheels stay on. Half hour of our lives out the window. So we found another Rosbee, apparently they have been mating. This one was offered to the gods in return of a motor that works. Some cursing and building followed. It did not work. For the motor mount was different and we couldn't take two motors because ONE OF THEM WAS STUCK. 
+
+#Things to be done about rotations measuring: 
+- Actually mount the bloody solution to something. 
+
+
+
+
 
 ## The platform
 This is a Rosbee platform controlled with a Raspberry Pi zero w. We have made it possible to communicate to the Rosbee's motor controller via a raspberry pi. Now we can have a multitasking processor that controles the platform, can revise and process sensor data. Later in this project we can power the Raspberry Pi with the battery from the Rosbee. So it can drive without any cables attached to it. This is a proof of concept hopefully we can use bigger, stronger and preciser motors in the future. 
