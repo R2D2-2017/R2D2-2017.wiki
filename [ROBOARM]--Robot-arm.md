@@ -14,23 +14,21 @@
 8. [Current State](#current-state)
 
 ## Description
-A robotic arm that consists of 3d printed materials.
-The design is based on the [ustepper](https://www.thingiverse.com/thing:1774473).
-The robot arm uses 3 servo motors to rotate on the x,y,z axis.
-It will be controlled via commands send to a parser via wireless communication.
-The robot will have a modulair I/O extender with pwm pins for different servo's at the end of it's arm, this can be used for multiple purposes such as different grippers.
+This is wiki page for a Robot arm. This Arm will be constructed using instructions from an existing project 'UStepper'. The robot arm uses three stepper motors [link] for the movement of the arm itself. This gripper uses a single servo [link] controlled by a Servo driver[name and link] with the possibility of adding more servo's. These motors are controlled by an Arduino Due. To be able to reach the required voltage for the stepper motors a shield[name and link] is used combined with a 12 volt source[name and link]. An ESP[name and link] is added for possible control through Wifi.
+
 
 ## Current State List
-For a more detailed explanation look further on the page for the [Current State](#current-state).
+The current state describes the current functionalities in a TL:DR format ( For a more detailed explanation look further on the page for the [Current State](#current-state).), different groups have worked through several sprints, requirements and functionalities might have been changed or removed. Another list will describe possiblilities for further progressions, of course these aren't set, but might give future generations some insight. 
+
 - IO Extender functionality with I2C-bus
-- Commands can be sent through wifi which the robot executes
+- Commands can be sent through WIFI which the robot executes
 - Robot can move to a set of coordinates
 - M1 and M2 move untill they hit their start position buttons at startup
 - Gripper can open and close with a pwm over i2c.
 
 **TODO:**
-- Making the end stop work for rotating
-- Put the gripper on the robot arm
+- Purchase new materials ( pipes) for the arms.
+- Fix the beep within the stepper motors
 
 ## Hardware
 - [3 Stepper motors](https://www.hobbyelectronica.nl/product/nema-17-stappen-motor-wt42byghw811/?gclid=CjwKEAjw3pTJBRChgZ3e7s_YhAkSJAASG9VrX_Rxfr1OJ5I6H160vzOV55bamqj2N2P8ucvUACA-thoCdRDw_wcB)
@@ -45,14 +43,35 @@ For a more detailed explanation look further on the page for the [Current State]
 - [PCA9685](https://www.adafruit.com/product/815) (Provided by Matthijs)
 
 ## Setup
+If you have gathered the required hardware you can start with setting
+up the project. The photo's below will provide insight on circuitry.
+
+!!Dit met beschrijvingen!!
+[Foto van shield met aangesloten motors , welke servo welke pins zijn]
+[Foto van de stepper motors, welke pinnen bij welke servo moet]
+
+[Foto van shield met aangesloten i2c wires, gemarkeerd welke pin wat is]
+[Foto van de servo driver met aangesloten pinnen en welke pin wat is]
+
+[Foto van shield met switches aangesloten met welke switch/kleur draad wat is]
+[Foto's van de switches met de kleur wires]
+
+[Foto van shield met ESP aangesloten, welke pins in het shield moeten en wat welke pin is]
+[Foto van de ESP met pins en wat welke pin is]
+
+[Foto van hele project]
+
+
 ### With RAMPS shield
+
 Connect the RAMPS shield to the arduino due.
 Connect the 3 A4983 motor drivers to the bottom 3 slots
-Connect the motor labeled "motor-X" to the pins labeled "X" in the orientation with the openings in the header towards the A4983 motor driver. Do the same with Y and Z.
+Connect the motor labeled "motor-X" to the pins labeled "X" in the
+orientation with the openings in the header towards the A4983 motor
+driver. Do the same with Y and Z.
 
-
-The motors, labeled X, Y and Z, will be referred to as M2, M1, M3 (in
-that order) from here on and in the code.
+The motors, labeled X, Y and Z, will be referred to as M2, M1 and M3
+(in that order) from here on and in the code.
 In this configuration, M1 controls the slope of the first half of the
 arm, M2 controls the slope of the second half leading to the hand, and
 M3 controls the rotation of the base.
@@ -60,139 +79,20 @@ M3 controls the rotation of the base.
 See [this page]([ROBOARM]-Forward-and--Inverse-kinematics) for a more
 in-depth description of how the robot arm is mapped in code.
 
-
 ## Current Usage example
-
-```c++
-#include "ky101.hh"
-#include "parser.hh"
-#include "robot-arm.hh"
-#include "stepper.hh"
-#include "wrap-hwlib.hh"
-#include "robotarmtester.hh"
-
-int main() {
-    WDT->WDT_MR = WDT_MR_WDDIS;
-    hwlib::string<12> commandList[] = {
-            // Reset
-            "RESET 1",
-
-            // Z axis test
-            "WAIT_S 2", "Z 90", "WAIT_S 2", "Z -90", "WAIT_S 2",
-
-            // Y axis test
-            "Y 90", "WAIT_S 2", "Y -45", "WAIT_S 2",
-
-            // X axis test
-            "X 45", "WAIT_S 2", "X -45", "WAIT_S 2",
-
-            // Reset
-            "RESET 1",
-    };
-
-    auto ky101Pin = hwlib::target::pin_in(hwlib::target::pins::d14);
-
-    auto ENX = hwlib::target::pin_out(2, 6); //d38
-    auto stepX = hwlib::target::pin_out(hwlib::target::pins::a0);
-    auto dirX = hwlib::target::pin_out(hwlib::target::pins::a1);
-    auto ENY = hwlib::target::pin_out(hwlib::target::pins::a2);
-    auto stepY = hwlib::target::pin_out(hwlib::target::pins::a6);
-    auto dirY = hwlib::target::pin_out(hwlib::target::pins::a7);
-
-    auto ENZ = hwlib::target::pin_out(hwlib::target::pins::a8);
-    auto stepZ = hwlib::target::pin_out(hwlib::target::pins::d46);
-    auto dirZ = hwlib::target::pin_out(hwlib::target::pins::d48);
-
-    auto xLimitSwitch = hwlib::target::pin_in(hwlib::target::pins::d3);
-    auto yLimitSwitch = hwlib::target::pin_in(hwlib::target::pins::d2);
-
-    Ky101 ky101(ky101Pin);
-    Stepper x(dirX, stepX, ENX);
-    Stepper y(dirY, stepY, ENY);
-    Stepper z(dirZ, stepZ, ENZ);
-    RoboArm::RobotArmController robotarm(x, y, z, xLimitSwitch, yLimitSwitch, ky101);
-
-
-    hwlib::cout << "START SEQUENCE" << "\r\n";
-    robotarm.enable();
-
-    robotarm.startup(); // resets the robot position
-    hwlib::cout << "Position has been reset" << "\r\n";
-
-    using namespace RoboArm::Parser;
-    for (const auto &command : commandList) {
-        Status result = parseCommand(command, robotarm);
-
-        switch (result) {
-            case Status::SyntaxError:
-                hwlib::cout << "Syntax error" << "\r\n";
-                break;
-            case Status::Successful:
-                break;
-        }
-    }
-
-    robotarm.disable();
-    hwlib::cout << "END SEQUENCE" << "\r\n";
-
-    return 0;
-}
-```
+The current project contains a robot-arm-tester class, containing a usage example [link naar class of code]
 
 ## E2E tests 
+Main test -> Pick up box of matches, lift it and put it down on a location. Show the commands in the terminal
 
-```c++
-#include "ky101.hh"
-#include "parser.hh"
-#include "robot-arm.hh"
-#include "stepper.hh"
-#include "wrap-hwlib.hh"
-#include "robotarmtester.hh"
+Stepper motor test -> Command all motors seperately , m1 move n, m2 move n, m3 move n.
 
-int main() {
-    WDT->WDT_MR = WDT_MR_WDDIS;
+Servo driver test -> Open and close gripper with command
 
-    auto ky101Pin = hwlib::target::pin_in(hwlib::target::pins::d14);
+Wifi test -> Connect to wifi, send ping
 
-    auto ENX = hwlib::target::pin_out(2, 6); //d38
-    auto stepX = hwlib::target::pin_out(hwlib::target::pins::a0);
-    auto dirX = hwlib::target::pin_out(hwlib::target::pins::a1);
-    auto ENY = hwlib::target::pin_out(hwlib::target::pins::a2);
-    auto stepY = hwlib::target::pin_out(hwlib::target::pins::a6);
-    auto dirY = hwlib::target::pin_out(hwlib::target::pins::a7);
-
-    auto ENZ = hwlib::target::pin_out(hwlib::target::pins::a8);
-    auto stepZ = hwlib::target::pin_out(hwlib::target::pins::d46);
-    auto dirZ = hwlib::target::pin_out(hwlib::target::pins::d48);
-
-    auto xLimitSwitch = hwlib::target::pin_in(hwlib::target::pins::d3);
-    auto yLimitSwitch = hwlib::target::pin_in(hwlib::target::pins::d2);
-
-    Ky101 ky101(ky101Pin);
-    Stepper x(dirX, stepX, ENX);
-    Stepper y(dirY, stepY, ENY);
-    Stepper z(dirZ, stepZ, ENZ);
-    RoboArm::RobotArmController r(x, y, z, xLimitSwitch, yLimitSwitch, ky101);
-
-    robotarmtester tester(r);
-
-    tester.run(1);
-
-    return 0;
-}
-```
-1. On boot of the machine we expect the robotic arm to reset it's start x and y position based on the micro switch.
-2. After 2 seconds the sequence will start and Z axis will turn 90 degrees and back with 2 seconds of wait time in between
-3. after 2 seconds the Y axis will turn 90 degrees and back 45 degrees with 2 seconds wait time in between
-4. after 2 seconds the X axis will turn 45 degrees and back with 2 seconds wait time in between
-5. after the sequence has been completed it will return it's x and Y position back to where it started 
-
-*[Test sequence result](https://www.youtube.com/watch?v=pghwUvsY8FM&feature=youtu.be)*
-
-*[Test sequence result sprint 2](https://www.youtube.com/watch?v=UrEbW9myI1Y)*
-
-## Coordinate input test
-
+## Spacial positioning test
+ 
 The coordinate conversion system can be tested as follows:
 
 1. Flash the current robot arm code.
@@ -214,12 +114,29 @@ For a visualization, you can run the prototype script
 `coordinates-prototype.pl` with the X and Y values as parameters.
 You can compare the positioning of the virtual arm drawn by the script
 with the real arm's position. Note that this prototype works in 2D
-only, only M1 and M2 are taken into account.
+only, only motors M1 and M2 are taken into account.
+
+## Reset position test (?)
+
+
+## Monkeytest
+- Connect the circout according to the setup pictures/inscructions
+- Turn on the power supply
+- The Robotarm will find his boundaries
+- (Wifi magic on linux)
+- Type this command [Coordinates to be defined]
+- Type close and the the gripper will close
+- Type open and the gripper will open
+- press CTRL-C to leave netcat
+
+
 
 ## Module and Backlog-items
+Trello was used to plan and track activities during the sprints, the module card is a description of the fist vision of the project. The first backlog is a vertical slice of this vision, the other backlogs build upon the first, enhancing functionalities.
 - [MODULE](https://trello.com/c/IqMnRQfb/11-roboarm-robot-arm)
 - [ROBOARM-01&2](https://trello.com/c/xN5thA7W)
 - [ROBOARM-03](https://trello.com/b/pnpv0yJl) 
+
 
 ## Current State
 
@@ -233,7 +150,10 @@ The motor controller interface has been made and can be used to control 3 differ
 The robot is almost ready to be assembled we're waiting on some ball bearings to make the design complete.
 Command parser for the robot arm is still under construction but almost ready to be implemented with the arm controller
 
+
 The end of the sprint marks the end of an era. An era of frustration 
+
+
 
 **03-06-2017**
 
@@ -241,6 +161,7 @@ Below one may a slightly smaller list with things that are still being worked on
 - Intergration of the parser in the roboarm-controller branch. 
 - Intergration of microswitch code in the roboarm-controller branch.
 - Code writing for smoothing of the steps taken buy the stepper motor.
+
 
 **02-06-2017**
 
@@ -250,6 +171,7 @@ The robot is now fully assembled with the actual bearings in place. In the meant
 - Implementation of KY-010 + funtion to find start-position using the KY-010 and microswitches. 
 - Intergration of microswitch code in the roboarm-controller branch.
 - Code writing for smoothing of the steps taken buy the stepper motor.
+
 
 **29-5-2017**
 
@@ -270,6 +192,9 @@ We are still working on limiting the motors so they don't spin into the arm it's
 ![Wiring](http://i.imgur.com/x0CKy42.png)
 ![MicroSwitches](http://i.imgur.com/aDbvs34.png)
 ![Current robotic arm](http://i.imgur.com/b5iVYaZ.png)
+*[Test sequence result](https://www.youtube.com/watch?v=pghwUvsY8FM&feature=youtu.be)*
+
+*[Test sequence result sprint 2](https://www.youtube.com/watch?v=UrEbW9myI1Y)*
 
 ### SPRINT 2
 **14-06-2017**
@@ -289,6 +214,7 @@ To acuire a modular arm socket we applied an i/o extender, research is available
 
 --Moving robot arm in 3d space coordinates--
 A research report is available for Moving robot arm in 3d space coordinates. Inverse and forward kinematics methods used to determine to determene degrees of freedom parameters for desired end effectors coordinates and to determene end effectors coordinates from joint parameters with the help of inverse and forward kenimetics. We never got the oppurtunity to test it on the robot itself because robot was occupied and used in circuit clean up task. Also because of the large scope of this task. However intead there is a prototype written in perl that animates the movement in space in 2D.
+
 Anas' research report can be found [here]([ROBOARM]-Moving-robot-arm-in-3d-space-coordinates).
 Chris' algorithm description can be found [here]([ROBOARM]-Forward-and--Inverse-kinematics).
 
@@ -305,6 +231,7 @@ The whole circuit will be rewired to avoid further disconnection problems.
 
 ### Sprint 3
 **20-06-2017**
+Functionality was the main subject of this sprint. Adding wifi, space projection and a socket for multiple servo's. There three things have been succesfull. Though the state of the project is debatable. The construction was sub-par. Measurements taken weren't precise, because of these deviations the performance of the arm is lacking. The current performance might be good enough to run a few set movements that wont show these malfunctions. Thus our recommendation is to thouroughly go through the materials and it's sizes and measurements. 
 
 The robot arm responds to commands sent through wifi and can move to given coordinates which it translates to rotations for it's stepper motors. The gripper can open and close through the i2c pwm extender it still needs to be connected to the end of the robot arm however.
 
