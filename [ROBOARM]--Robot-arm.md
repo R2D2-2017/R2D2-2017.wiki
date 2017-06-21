@@ -184,15 +184,40 @@ int main() {
 
 *[Test sequence result sprint 2](https://www.youtube.com/watch?v=UrEbW9myI1Y)*
 
+## Coordinate input test
+
+The coordinate conversion system can be tested as follows:
+
+1. Flash the current robot arm code.
+2. Connect the robot to the power supply.
+3. Wait for the startup to complete (Arms will reset to initial position against their microswitches)
+4. Connect to the robot's access point: ROBOARM
+5. Connect to TCP address 192.168.4.1 port 333 with netcat or similar (`nc 192.168.4.1 333`)
+6. Send `MOVETO `, followed by X, Y (in cm), and Yrot (in degrees)
+   numbers, separated by spaces. (e.g. `MOVETO 20 20 0`)
+7. Check that the robot moves to the given X,Y,Yrot coordinates, approximately.
+
+You can repeat step 6 and 7 with any coordinate you like. If you give
+out-of-range coordinates (e.g. `40 40 0`), the robot should refuse to
+move.
+The arm should move in range of all valid coordinates that are within
+reach, taking the gear limits into consideration.
+
+For a visualization, you can run the prototype script
+`coordinates-prototype.pl` with the X and Y values as parameters.
+You can compare the positioning of the virtual arm drawn by the script
+with the real arm's position. Note that this prototype works in 2D
+only, only M1 and M2 are taken into account.
+
 ## Module and Backlog-items
 - [MODULE](https://trello.com/c/IqMnRQfb/11-roboarm-robot-arm)
 - [ROBOARM-01&2](https://trello.com/c/xN5thA7W)
 - [ROBOARM-03](https://trello.com/b/pnpv0yJl) 
 
-
 ## Current State
 
-
+These state descriptions are in chronological order.
+See [sprint 3](#sprint-3) for the current state
 
 ### SPRINT 1
 **06-06-2017**
@@ -201,10 +226,7 @@ The motor controller interface has been made and can be used to control 3 differ
 The robot is almost ready to be assembled we're waiting on some ball bearings to make the design complete.
 Command parser for the robot arm is still under construction but almost ready to be implemented with the arm controller
 
-
 The end of the sprint marks the end of an era. An era of frustration 
-
-
 
 **03-06-2017**
 
@@ -212,7 +234,6 @@ Below one may a slightly smaller list with things that are still being worked on
 - Intergration of the parser in the roboarm-controller branch. 
 - Intergration of microswitch code in the roboarm-controller branch.
 - Code writing for smoothing of the steps taken buy the stepper motor.
-
 
 **02-06-2017**
 
@@ -222,7 +243,6 @@ The robot is now fully assembled with the actual bearings in place. In the meant
 - Implementation of KY-010 + funtion to find start-position using the KY-010 and microswitches. 
 - Intergration of microswitch code in the roboarm-controller branch.
 - Code writing for smoothing of the steps taken buy the stepper motor.
-
 
 **29-5-2017**
 
@@ -244,7 +264,6 @@ We are still working on limiting the motors so they don't spin into the arm it's
 ![MicroSwitches](http://i.imgur.com/aDbvs34.png)
 ![Current robotic arm](http://i.imgur.com/b5iVYaZ.png)
 
-
 ### SPRINT 2
 **14-06-2017**
 TODO, Paul -> wifi, David arm, Matthijs i2c ,Chris/Anas 3dmap,jeroen switches(?)
@@ -263,6 +282,8 @@ To acuire a modular arm socket we applied an i/o extender, research is available
 
 --Moving robot arm in 3d space coordinates--
 A research report is available for Moving robot arm in 3d space coordinates. Inverse and forward kinematics methods used to determine to determene degrees of freedom parameters for desired end effectors coordinates and to determene end effectors coordinates from joint parameters with the help of inverse and forward kenimetics. We never got the oppurtunity to test it on the robot itself because robot was occupied and used in circuit clean up task. Also because of the large scope of this task. However intead there is a prototype written in perl that animates the movement in space in 2D.
+Anas' research report can be found [here]([ROBOARM]-Moving-robot-arm-in-3d-space-coordinates).
+Chris' algorithm description can be found [here]([ROBOARM]-Forward-and--Inverse-kinematics).
 
 --WIRING OF CURRENT STATE--
 ![Ramps shield](http://i.imgur.com/tA40GPK.jpg)
@@ -279,3 +300,4 @@ The whole circuit will be rewired to avoid further disconnection problems.
 **20-06-2017**
 
 The robot arm responds to commands sent through wifi and can move to given coordinates which it translates to rotations for it's stepper motors. The gripper can open and close through the i2c pwm extender it still needs to be connected to the end of the robot arm however.
+
