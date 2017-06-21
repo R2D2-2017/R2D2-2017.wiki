@@ -46,8 +46,11 @@ The current state describes the current functionalities in a TL:DR format ( For 
 ## Setup
 If you have gathered the required hardware you can start with setting
 up the project. The photo's below will provide insight on circuitry.
-
-!(The stepper motors are connected like this)[http://imgur.com/990UziP]
+![](http://i.imgur.com/990UziP.jpg)
+![](http://i.imgur.com/mJq7F4W.jpg)
+![](http://i.imgur.com/gGZk9AJ.jpg)
+![](http://i.imgur.com/Av74yrU.jpg)
+![](http://i.imgur.com/160Jgec.jpg)
 [Foto van shield met aangesloten motors , welke servo welke pins zijn]
 [Foto van de stepper motors, welke pinnen bij welke servo moet]
 
