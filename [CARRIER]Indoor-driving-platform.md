@@ -66,7 +66,7 @@ On to next chapter of this epic tale. When we started on the avoidance procedure
 ## The platform
 This is a Rosbee platform controlled with a Raspberry Pi zero w. We have made it possible to communicate to the Rosbee's motor controller via a raspberry pi. Now we can have a multitasking processor that controles the platform, can revise and process sensor data. Later in this project we can power the Raspberry Pi with the battery from the Rosbee. So it can drive without any cables attached to it. This is a proof of concept hopefully we can use bigger, stronger and preciser motors in the future. 
 
-The platform can be controlled by pairing your phone or any other bluetooth serial capable device. And using a bluetooth serial app to send commands like `FORWARD`, `BACKWARDS`, `LEFT`, `RIGHT`
+The platform can be controlled by pairing your phone or any other bluetooth serial capable device. And using a bluetooth serial app to send commands like `FORWARD`, `BACKWARDS`, `LEFT`, `RIGHT`, `AUTO`
 
 ## Current state of the platform
 ![platform front](http://i.imgur.com/ZsMeeFH.png)
@@ -116,7 +116,8 @@ class MotorControl:
 The raspberry pi zero is being used in the implementation.
 The serial port for the raspberry pi zero w is `/dev/ttyS0`
 The motor runs on a baudrate of 38400 and the bluetooth serial runs on a baudrate of 9600
-
+To configure the rpi zero to use rfcommm0 as bluetooth you need to use this [guide](https://pirobotblog.wordpress.com/2016/12/22/serial-bluetooth-communication/)
+and pair your phone or any other bluetooth capable device with it.
 To control the motors the motorController class can be used. An example of how to use this class can be found below. The last send command will be repeated until another command is added.
 ``` c++=1
 #include <wiringPi.h>
