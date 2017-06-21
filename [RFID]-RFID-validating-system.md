@@ -190,8 +190,8 @@ System tries to write the pincode to the RFID card
 - If the RFID card is not held in front of the RFID sensor, the system tries to write the code to the card, but fails and continues the program as normal.- SUCCEEDED
 
 ID checking:
-- If there is a match the system sends debug output to the terminal to signify that it's recognized and lights up the green led. The system waits for another RFID card. - SUCCEEDED
-- If there is no match the system sends debug output to the terminal to signify that it's not in the database and lights up the red led. The system waits for another RFID card. - SUCCEEDED
+- If there is a match the system sends debug output to the terminal to signify that it's recognized and lights up the green led for 3 seconds. The system waits for another RFID card. - SUCCEEDED
+- If there is no match the system sends debug output to the terminal to signify that it's not in the database and lights up the red led for 3 seconds. The system waits for another RFID card. - SUCCEEDED
 
 # Class and activity diagrams
 
