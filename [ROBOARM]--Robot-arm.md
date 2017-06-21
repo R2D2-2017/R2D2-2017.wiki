@@ -45,13 +45,20 @@ For a more detailed explanation look further on the page for the [Current State]
 - [PCA9685](https://www.adafruit.com/product/815) (Provided by Matthijs)
 
 ## Setup
-##### With RAMPS shield
+### With RAMPS shield
 Connect the RAMPS shield to the arduino due.
 Connect the 3 A4983 motor drivers to the bottom 3 slots
 Connect the motor labeled "motor-X" to the pins labeled "X" in the orientation with the openings in the header towards the A4983 motor driver. Do the same with Y and Z.
 
 
+The motors, labeled X, Y and Z, will be referred to as M2, M1, M3 (in
+that order) from here on and in the code.
+In this configuration, M1 controls the slope of the first half of the
+arm, M2 controls the slope of the second half leading to the hand, and
+M3 controls the rotation of the base.
 
+See [this page]([ROBOARM]-Forward-and--Inverse-kinematics) for a more
+in-depth description of how the robot arm is mapped in code.
 
 
 ## Current Usage example
