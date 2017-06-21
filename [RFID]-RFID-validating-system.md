@@ -16,6 +16,7 @@ _Last updated on 21/06/2017_
 - Mifare Tag
 - [Raspberry Pi](https://github.com/R2D2-2017/R2D2-2017/wiki/Raspberry-Pi)
 - Keypad [Parallax 4x4 Matrix Membrane Keypad](https://github.com/R2D2-2017/R2D2-2017/wiki/Parallax-4x4-Matrix-Membrane-Keypad)
+- 2 LEDs
 
 ## Mysql Database & Setup
 
