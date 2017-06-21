@@ -79,13 +79,33 @@ in-depth description of how the robot arm is mapped in code.
 The current project contains a robot-arm-tester class, containing a usage example [link naar class of code]
 
 ## E2E tests 
-Main test -> Pick up box of matches, lift it and put it down on a location. Show the commands in the terminal
+Connect the roboarm like described in the [Setup](#setup).
+Connect to the wifi network of the roboarm: `ROBOARM` with password `123454321`.
+Connect to the roboarm server with a telnet like program to ip `192.168.4.1` with port `333`. For example on Linux with netcat run `nc 192.168.4.1 333`.
 
-Stepper motor test -> Command all motors seperately , m1 move n, m2 move n, m3 move n.
+After a command is done executing the roboarm response with `done`.
 
-Servo driver test -> Open and close gripper with command
+### Test sequence:
+Run the command `TEST 2` to run the second test. There are 2 tests and with 0 the roboarm runs the tests one after the other.
 
-Wifi test -> Connect to wifi, send ping
+### Wi-Fi test:
+Run the command `ping` and the roboarm will respond with `pong`.
+
+### Individual motor test:
+Run the command `M1 -50` and the roboarm will turn motor 1 50 degrees forward.
+Run the command `M2 -20` and the roboarm will turn motor 2 30 degrees forward.
+Run the command `M3 -90` and the roboarm will turn motor 3(the base) 90 degrees left.
+Run the command `M3 90` and the roboarm will turn motor 3(the base) 90 degrees right.
+
+### Gripper test:
+Run the command `OPEN` and the roboarm will open the gripper.
+Run the command `CLOSE` and the roboarm will close the gripper.
+
+### Reset test:
+Run the command `RESET` and the roboarm will 
+
+### Arm test with coordinates:
+Run command `MOVETO 20 0 0` and the roboarm will go to the specified (x,y,z) coordinates relative to the roboarm.
 
 ## Spacial positioning test
  
@@ -111,9 +131,6 @@ For a visualization, you can run the prototype script
 You can compare the positioning of the virtual arm drawn by the script
 with the real arm's position. Note that this prototype works in 2D
 only, only motors M1 and M2 are taken into account.
-
-## Reset position test (?)
-
 
 ## Monkeytest
 - Connect the circout according to the setup pictures/inscructions
