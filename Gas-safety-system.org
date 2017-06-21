@@ -153,12 +153,14 @@ Mq5: We made this class, because the amount of methodes used for reading and con
 - [[https://youtu.be/clth4OVmBYg?t=1m15s][Do a rain dance]]
 If the speaker produces sound and the led flashes the test is a succes.
 
-
 * Backlog Item 3
 ** Implementation details
-
+Using multiple LED's and M-LSP-12 are used in the project to show the current scale of the gas measurement. Also a LED matrix is added to show the current gas measurement value from the MQ5 sensor. Parser class is programmed to read config variables from the SD.
+ 
 ** Classes
-
+- MatrixDisplayParser : Parse a given string to the LED matrix.
+- Setup : Configuration for the LED matrix. Will make calls to the MatrixDisplayParser.
+- parser : Used for reading and setting the config variables from an given array with these variables.
 
 ** Monkeytest
 - Connect every wire as shown in the Hardware setup
