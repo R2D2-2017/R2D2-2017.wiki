@@ -42,10 +42,10 @@ The following checks/error handles are yet to be implemented.
 | -------------------------------------------------------- |:-------------:|
 | 1  Start and end node cannot bet the same                | Yes           |
 | 2  path between nodes not possible.                      | Yes           |
-| 3  no communication with server                          | yes           |
+| 3  no communication with server                          | Yes           |
 | 4  No internet connection                                | no            |
 | 5  Something went wrong on the server side               | no            |
-| 6 Something went wrong on the client side                | yes           |
+| 6 Something went wrong on the client side                | Yes           |
 
 
 
