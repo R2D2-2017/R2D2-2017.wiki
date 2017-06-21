@@ -100,7 +100,7 @@ List of e2e tests needed to complete the GAS safety system.
   Expectation: The LED does not turn on.
 
 ** Monkeytest
-- Connect the circuit according to the setup located here : [ wiki link ]
+- Connect the circuit according to the setup
 - Insert the SD-card on a linux device ( make sure it’s the only SD-card inserted)
 - Clear the SD-card with the command:
 
