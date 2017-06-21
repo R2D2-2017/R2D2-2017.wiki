@@ -1,4 +1,4 @@
-Reviewed by Matthijs on 14-06-2017
+Reviewed by Matthijs on 14-06-2017 and on 21-06-2017
 ## Current state
 
 The current state of the development of this module:
