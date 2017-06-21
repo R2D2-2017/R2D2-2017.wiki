@@ -14,7 +14,7 @@
 8. [Current State](#current-state)
 
 ## Description
-This is wiki page for a Robot arm. This Arm will be constructed using instructions from an existing project 'UStepper'. The robot arm uses three stepper motors [link] for the movement of the arm itself. This gripper uses a single servo [link] controlled by a Servo driver[name and link] with the possibility of adding more servo's. These motors are controlled by an Arduino Due. To be able to reach the required voltage for the stepper motors a shield[name and link] is used combined with a 12 volt source[name and link]. An ESP[name and link] is added for possible control through Wifi.
+This is wiki page for a Robot arm. This Arm will be constructed using instructions from an existing project 'UStepper'. The robot arm uses three stepper motors for the movement of the arm itself. This gripper uses a single servo controlled by a Servo driver through I2C with the possibility of adding more servo's. These motors are controlled by an Arduino Due. To be able to reach the required voltage for the stepper motors a shield[name and link] is used combined with a 12 volt source. An ESP is added for possible control through Wifi.
 
 
 ## Current State List
