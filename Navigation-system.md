@@ -40,12 +40,12 @@ The following checks/error handles are yet to be implemented.
 
 | Check/error handles                                      | Implemented?  |
 | -------------------------------------------------------- |:-------------:|
-| 1  Start and end node cannot bet the same                | no            |
-| 2  path between nodes not possible.                      | no            |
-| 3  no communication with server                          | no            |
+| 1  Start and end node cannot bet the same                | Yes           |
+| 2  path between nodes not possible.                      | Yes           |
+| 3  no communication with server                          | yes           |
 | 4  No internet connection                                | no            |
 | 5  Something went wrong on the server side               | no            |
-| 6 Something went wrong on the client side                | no            |
+| 6 Something went wrong on the client side                | yes           |
 
 
 
