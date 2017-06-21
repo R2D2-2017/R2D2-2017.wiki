@@ -173,25 +173,25 @@ The keypad is used on this module as an extra security measure. Normally with a 
 
 ## E2E Tests
 RFID Card is presented:
-- If the system is waiting for an ID card: System detects the RFID Card and outputs its ID to console.- SUCCEEDED
-- If the system is not waiting for an ID card: card is ignored, system does not react to it. - SUCCEEDED
+- If the system is waiting for an ID card: System detects the RFID Card and outputs its ID to console.- PASSED
+- If the system is not waiting for an ID card: card is ignored, system does not react to it. - PASSED
 
 Key is pressed on the keypad:
-- If the system is not waiting for a keypress: keypress is ignored, system does not react to it. - SUCCEEDED
+- If the system is not waiting for a keypress: keypress is ignored, system does not react to it. - PASSED
 
 System is waiting for a pincode and a number key was pressed:
-- The system reads the pressed key, prints a message that a key was pressed. Adds the pressed key to a stored variable. - SUCCEEDED
+- The system reads the pressed key, prints a message that a key was pressed. Adds the pressed key to a stored variable. - PASSED
 
 System is waiting for a pincode and the '#' key was pressed:
-- The system reads the key, ends the user input and tries to write the input into block 5 of the RFID card. - SUCCEEDED
+- The system reads the key, ends the user input and tries to write the input into block 5 of the RFID card. - PASSED
 
 System tries to write the pincode to the RFID card
-- If the RFID card is held in front of the RFID sensor, the pin code will be written to the card. - SUCCEEDED
-- If the RFID card is not held in front of the RFID sensor, the system tries to write the code to the card, but fails and continues the program as normal.- SUCCEEDED
+- If the RFID card is held in front of the RFID sensor, the pin code will be written to the card. - PASSED
+- If the RFID card is not held in front of the RFID sensor, the system tries to write the code to the card, but fails and continues the program as normal.- PASSED
 
 ID checking:
-- If there is a match the system sends debug output to the terminal to signify that it's recognized and lights up the green led for 3 seconds. The system waits for another RFID card. - SUCCEEDED
-- If there is no match the system sends debug output to the terminal to signify that it's not in the database and lights up the red led for 3 seconds. The system waits for another RFID card. - SUCCEEDED
+- If there is a match the system sends debug output to the terminal to signify that it's recognized and lights up the green led for 3 seconds. The system waits for another RFID card. - PASSED
+- If there is no match the system sends debug output to the terminal to signify that it's not in the database and lights up the red led for 3 seconds. The system waits for another RFID card. - PASSED
 
 # Class and activity diagrams
 
