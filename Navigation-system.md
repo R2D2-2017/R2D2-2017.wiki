@@ -342,52 +342,52 @@ These tests use the same graph as specified in the e2e tests for NAVSYS-01. Make
 Following will be the E2E tests for the 3rd backlog-item of the navsys module.
 
 1. If the server is starting up:
-    - The server command promt should say "Starting server..".
+ - The server command promt should say "Starting server..".
 
 2. If the client is starting up:
-	- On the SFML-window the text "Succefully started up" wil appear in the top left corner
-	- The graph will appear together with the shutdown button.
-	- The command prompt of the server should print out the following messages "Adding new client", "The server has started succesfully", "You have received a package" and lastly it should say "You have received a package" again
+ - On the SFML-window the text "Succefully started up" wil appear in the top left corner
+ - The graph will appear together with the shutdown button.
+ - The command prompt of the server should print out the following messages "Adding new client", "The server has started succesfully", "You have received a package" and lastly it should say "You have received a package" again
 
 3. If the client is started up before the server is started:
-    - An error wil appear in the top left corner saying "Error occured: Something went wrong with sending your message"
-	- The system will try to reconnect every 5 seconds
+ - An error wil appear in the top left corner saying "Error occured: Something went wrong with sending your message"
+ - The system will try to reconnect every 5 seconds
 	
 5. If you select a node on the touch screen:
-    - A option window will appear asking if the node should be the begin or end node of a path
+ - A option window will appear asking if the node should be the begin or end node of a path
 
 6. If you deselect a node:
-    - The option menu should dissapear.
+ - The option menu should dissapear.
 
 7. If you select that the node has to be a start destination:
-    - The option menu should dissapear.
-    - The message box on the top right should say "Selected: <nodename> as start." for five seconds.
+ - The option menu should dissapear.
+ - The message box on the top right should say "Selected: <nodename> as start." for five seconds.
 
 8. If you select that the node has to be a end destination before you selected a start node:
-    - The message box on the top right should say "Selected: <nodename> as end." for five seconds.
+ - The message box on the top right should say "Selected: <nodename> as end." for five seconds.
 
 9. If you selected a start and end node:
-    - The path between the two nodes will turn blue.
-	- The start node should turn green.
-	- The end node should turn red.
-	- Vertices in the path should turn blue.
-	- The message box on the top right should say "Calculating path: <startnode> to <endnode>" for five seconds.
-	- The server command promt should say "You have recieved a package.".
+ - The path between the two nodes will turn blue.
+ - The start node should turn green.
+ - The end node should turn red.
+ - Vertices in the path should turn blue.
+ - The message box on the top right should say "Calculating path: <startnode> to <endnode>" for five seconds.
+ - The server command promt should say "You have recieved a package.".
 
 10. If you select a node after a path is already calculated:
-	- The nodes and vertices of the old path will turn to their original color
+ - The nodes and vertices of the old path will turn to their original color
 
 11. If you click on the screen with your finger:
-	- The view should be centered to the place you pressed.
+ - The view should be centered to the place you pressed.
 	
 12. If you click and hold on the screen and move your finger on the window:
-    - The view of the window should move in the direction your finger is moving.
+ - The view of the window should move in the direction your finger is moving.
 
 13. If you press the shutdown button:
-	- The graph should disappear.
-	- The shutdown button should disappear.
-    - A message should appear saying "Shutting Down" for one seconds.
-    - The program will close.
+ - The graph should disappear.
+ - The shutdown button should disappear.
+ - A message should appear saying "Shutting Down" for one seconds.
+ - The program will close.
 
 ## Backlog-items
 - [NAVSYS-01](https://trello.com/c/SAQKFB9a)
