@@ -19,7 +19,7 @@ four columns (pins 1-4) either low or high one at a time, and then poll the stat
 ### Example code
 The program loops through all columns and sets their value to 0. It also loops through all rows to check which row outputs a low signal. This row is set as the activeRow.
 
-    ```for (int currentCol = 0; currentCol < colSize; currentCol++) {
+    for (int currentCol = 0; currentCol < colSize; currentCol++) {
         pinMode(column[currentCol], OUTPUT);
         digitalWrite(column[currentCol], 0);
         for (int currentRow = 0; currentRow < rowSize; currentRow++) {
@@ -29,11 +29,11 @@ The program loops through all columns and sets their value to 0. It also loops t
                 activeRow = currentRow;
             }
         }
-    }```
+    }
 
 Knowing which row is the active one, it doesn't have to loop through all of them. It just loops through the columns, but instead of just setting the activeColumn, it immediately returns the given key by calling keypad with the activeRow and the currentRow in the loop. With this return statement it jumps out of the loop to avoid unnecessary loops.
 
-    ```pinMode(row[activeRow], OUTPUT);
+    pinMode(row[activeRow], OUTPUT);
     digitalWrite(row[activeRow], 0);
     for (int currentCol = 0; currentCol < colSize; currentCol++) {
         pinMode(column[currentCol], INPUT);
@@ -41,7 +41,7 @@ Knowing which row is the active one, it doesn't have to loop through all of them
         if (digitalRead(column[currentCol]) == 0) {
             return keypad[activeRow][currentCol];
         }
-    }```
+    }
 
 If no key was found, the program will return the char 'h' instead to signify no key was pressed.
 
