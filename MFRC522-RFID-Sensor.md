@@ -80,7 +80,7 @@ You can also call ```MFRC522:MIFARE_Write(byte blockAddr, byte *buffer, byte buf
 Once you're done communicating with the tag, be sure to call ```MFRC522::PCD_StopCrypto1()```. This opens the block to be addressed for new communications.
 
 ### Example code
-As of right now (21-0-2017) the tag can be recognized from the database and we can write and read from the tags, allowing us to write the pin code to the tag and check if the correct pin was entered.
+As of right now (21-6-2017) the tag can be recognized from the database and we can write and read from the tags, allowing us to write the pin code to the tag and check if the correct pin was entered.
 ```c++
 #define USING_PIN
     std::string ip;
