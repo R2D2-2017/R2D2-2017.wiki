@@ -339,7 +339,8 @@ CarrierController was created as a state machine given that it always will be in
 
 #### ICarrierState and the Forward, Backward, Idle States
 
-![diagram](http://i.imgur.com/jZVLUCJ.png)
+![diagram](http://i.imgur.com/vs96Qhl.png)
+
 These states inherit from their interface ICarrierState which consists of 2 virtual methods `void update()` and `CarrierState getState()` I decided that every state that inhertis the interface should have a update and a getState method so the developer can easily figure out what state is active. Before we used a simple switch statement with different logic but it decided to get more complicated as the project grew we now have the ability to extract all state specific logic into their own classes and scope. Giving use a clear view of what each state does and how it should act
 
 #### Hc-sr04 
