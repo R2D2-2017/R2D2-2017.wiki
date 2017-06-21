@@ -160,7 +160,7 @@ Using multiple LED's and M-LSP-12 are used in the project to show the current sc
 ** Classes
 - MatrixDisplayParser : Parse a given string to the LED matrix.
 - Setup : Configuration for the LED matrix. Will make calls to the MatrixDisplayParser.
-- parser : Used for reading and setting the config variables from an given array with these variables.
+- Parser : Used for reading and setting the config variables from an given array with these variables.
 
 ** Monkeytest
 - Connect every wire as shown in the Hardware setup
