@@ -35,7 +35,7 @@ The current state describes the current functionalities in a TL:DR format ( For 
 - 3D printed parts based on the [ustepper](https://www.thingiverse.com/thing:1774473)
 - [Arduino Due] (Currently using the arduino of David D, next group will have to provide itś own)
 - [Microswitches]
-- [KY-010 Optical broken module **templink**](https://tkkrlab.nl/wiki/Arduino_KY-010_Optical_broken_module)
+
 - [RAMPS shield 1.4](http://reprap.org/wiki/RAMPS_1.4#Where_to_buy_RAMPS_1.4.2)
 - 3 [A4983 motor drivers](http://reprap.org/wiki/Stepstick#Where_to_buy.3F)
 - [Power Supply](https://www.tinytronics.nl/shop/nl/voedingen/12v/12v-2a-adapter-met-dc-jack)
