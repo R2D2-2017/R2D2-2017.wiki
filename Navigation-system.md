@@ -44,7 +44,7 @@ The following checks/error handles are yet to be implemented.
 | 2  path between nodes not possible.                      | Yes           |
 | 3  no communication with server                          | Yes           |
 | 4  No internet connection                                | no            |
-| 5  Something went wrong on the server side               | no            |
+| 5  Something went wrong on the server side               | Yes            |
 | 6 Something went wrong on the client side                | Yes           |
 
 
