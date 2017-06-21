@@ -161,15 +161,7 @@ If the speaker produces sound and the led flashes the test is a succes.
 
 
 ** Monkeytest
-- Connect every wire as shown below.
-[[https://i.imgur.com/LqBQy7V.jpg]]
-[[https://i.imgur.com/7hcnEpw.jpg]]
-[[https://i.imgur.com/LqBQy7V.jpg]]
-[[https://i.imgur.com/ZjvhLf4.jpg]]
-[[https://i.imgur.com/xchqaN5.jpg]]
-[[https://i.imgur.com/uruzPAk.jpg]]
-
-
+- Connect every wire as shown in the Hardware setup
 - The resistors used are 10ohm(speaker) and 20komh(MQ5)
 - Connect the Arduino due to your pc via USB.
 - Make sure there is at least 1 character written in the data.txt file on the sd card.
