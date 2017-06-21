@@ -150,7 +150,6 @@ Mq5: We made this class, because the amount of methodes used for reading and con
 - Run the executable or run make flash to upload to the Arduino Due.
 - Wait 10 seconds so the sensor can warm up.
 - Blow into the MQ5 sensor.
-- [[https://youtu.be/clth4OVmBYg?t=1m15s][Do a rain dance]]
 If the speaker produces sound and the led flashes the test is a succes.
 
 * Backlog Item 3
@@ -174,7 +173,6 @@ Using multiple LED's and M-LSP-12 are used in the project to show the current sc
 - The green led will be turn on. No sound is produced. The LED matrix will show a value below 100.
 - Wait 10 seconds so the sensor can warm up.
 - Blow into the MQ5 sensor till the LED matrix will show a value between 101 and 110
-- [[https://youtu.be/clth4OVmBYg?t=1m15s][Do a rain dance]]
 - Only yellow light will turn on. There will be a sound produced from a speaker.
 - Blow into the MQ5 sensor till the LED matrix will show a value above 110.
 - Only the red light will turn on and the other speaker will produce more sound then previous speaker.
