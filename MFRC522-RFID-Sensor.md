@@ -64,178 +64,132 @@ The following table will give an overview of how to connect the different pins. 
 
 ## Code
 
-All the code that is presented comes from our self-made MRFC522 library. We would like to refer to the doxygen documentation for more information on this library. The most basic functions are presented here.
-
-### Reading a register
-The size of the answer array is 2 because of the way the MRFC522 returns messages via SPI.
-
-(Table 6 of section 8.1.2.1 on the [datasheet](https://www.nxp.com/documents/data_sheet/MFRC522.pdf))
-
-When the request to read is sent, the SPI function first returns an empty result and only on the second SPI
-clock it gives its answer. This results in the data that has been read from the register being stored in the second slot of the answer.
-```c++
-unsigned char Mfrc522::readRegister(unsigned char address){
-    unsigned char data[2];
-    data[0] = 0x80 | (address<<1); //Setting address byte for reading
-    wiringPiSPIDataRW(0, data, 2);
-    return data[1];
-}
-```
-
-### Writing to a register
-
-Two bytes of data are sent to comply with the write protocol of the MFRC522.
-
-(Table 7 of section 8.1.2.2 on the [datasheet](https://www.nxp.com/documents/data_sheet/MFRC522.pdf))
-
-The first byte being the address of the register that is being written to, the second the value of bits you want to configure the register as. Keep in mind this overwrites all bits currently in the register.
-
-```c++
-void Mfrc522::writeRegister(unsigned char address, unsigned char value){
-    address <<= 1;
-    unsigned char data[2] = {address, value}; // clearing address byte for writing
-    wiringPiSPIDataRW (0, data, 2);
-}
-
-void Mfrc522::writeRegister(unsigned char address, unsigned char * value, unsigned int len){
-    for(unsigned int i = 0;i<len; i++){
-      writeRegister(address, value[i]);
-    }
-}
-```
-
-### Setting and clearing register masks
-```c++
-//for setting bits
-void Mfrc522::setRegisterBitMask(unsigned char address, unsigned char mask){
-    unsigned char buffer = readRegister(address);
-    writeRegister(address, buffer|mask);
-}
-
-//for resetting bits
-void Mfrc522::clearRegisterBitMask(unsigned char address, unsigned char mask){
-    unsigned char buffer = readRegister(address);
-    buffer &= (~mask);
-    writeRegister(address, buffer);
-}
-```
+We use a (library)[https://github.com/paguz/RPi-RFID] to control the device. In the main we call various functions to interact with a detected RFID tag.
 
 ### Communication with the tag
-Communication with the tag is done by using the function that is presented further down this paragraph. This function can read and write data to the tag, however you can also just write to the tag without reading it. To write to the tag nullptr can be passed as the receiveData parameter.
-For only sending data you can use the following code.
-```c++
-communicateWithTag(command, sendData, lenOfSendData, nullptr, 0)
-```
-If one wishes to read and write to the tag:
-```c++
-communicateWithTag(command, sendData, lenOfSendData, receiveData, lenOfReceiveData);
-```
-The first element of sendData should be the command that will be executed by the rfid tag.
-A list of all commands for mifare classic tags can be found at page 16 in [this](http://www.nxp.com/documents/user_manual/066330.pdf) document.
+Communicating with the tag requires a couple of steps, as many commands require the tag to be readied with prefacing commands.
 
-```c++
-unsigned char Mfrc522::communicateWithTag(unsigned char command,
-                            unsigned char * sendData, 
-                            unsigned int sendDataLen,
-                            unsigned char * receiveData,
-                            unsigned int receiveDataLen){
-    
-    writeRegister(commandReg, idle);		// Stop any active command.
-    writeRegister(comIrqReg, 0x7F);			// Clear all seven interrupt request bits
-    setRegisterBitMask(FIFOLevelReg, 0x80);     // flush the buffer
-    writeRegister(FIFODataReg, sendData, sendDataLen);	// Write sendData to the FIFO
-    writeRegister(commandReg, command); 
-    
-    if(command == transceive){
-        setRegisterBitMask(bitFramingReg, 0x80);
-    }
-    int i = 100000;
-    while(1){
-        unsigned char n = readRegister(comIrqReg);	
-        if(n & 0x30){
-            break; // Tag found
-        }
-        else if(n & 0x01){	
-            return statusTimeout; // no Tag found
-        }
-        if(--i == 0){	
-            return statusError; // something went wrong. Is the mfrc522 connected properly?
-        }
-    }
-    if(receiveData){ // if receiveData is not NULL
-        unsigned int recievedLen = readRegister(FIFOLevelReg);
-        if(receiveDataLen >= recievedLen){ // does the data fit in the given container?
-            for(unsigned int i = 0;i < recievedLen;i++){
-                receiveData[i] = readRegister(FIFODataReg); // copy data
-            }
-        }
-    }
-    return statusOk;   
-}
-```
+First you always need to use the ```MFRC522::PICC_IsNewCardPresent()``` function to check if there's a new card present and preprare it for the follow up command ```MFRC52::PICC_ReadCardSerial()```. This sets the uidByte of the MFRC object which can now be read to see the RFIDs uid.
 
-### Tag detection
-This function checks whether a tag is present based on an idle call. The idle call is sent using the 'communicateWithTag' function. Based on what the 'communicateWithTag' function returns, the 'isTagPresent' returns a 1 or a 0 . With 1 meaning that a tag is present, and 0 meaning that there is no idle tag.
+Once the uid has been received, the block you want to read or write needs to be authenticated using the ```MFRC522::PCD_Authenticate(byte command, byte blockAddr, MIFARE_Key *key, Uid *uid``` function. command is an authentication key provided in the header, blockAddr the block you want to read or write, *key is a pointer to the first element of a byte array of 6 items, on default the tags have 0xFF 6 times as the key. The *uid is a pointer to the MFRC522 objects uid variable.
 
-```c++
-bool Mfrc522::isTagPresent(){
-    writeRegister(bitFramingReg, 0x07);
-    
-    unsigned char data[1];
-    data[0] = mifareReqIdle; // first element is the command to send to the tag. Here we request every tag that is in idle
-    
-    unsigned char status = communicateWithTag(transceive, data, 1, nullptr, 0);
+After authentication you can call ```MFRC522::MIFARE_Read(byte blockAddr, byte *buffer, byte *bufferSize)``` with the blockaddress you want to call, a pointer to the first element of an array of bytes with at least 18 elements and a pointer to a byte containing the bufferSize. The function, just like the others mentioned before returns a status_code to determine if the function worked correctly or what error happened if one happened. Other than that, the function will write the value from the block to the buffer with the last two bytes functioning as CRC.
 
-    if(status == statusOk){
-        return 1;
-    }
-    return 0;
-}
-```
-### Encryption
-The MRFC522 has a built in encryption tool. To use this tool, one needs to shift the fourth (bit #3) bit of the Status2Register to 1. This can only be done after a card has been authenticated by the so called MFAuthent command. To do this, you need to shift the 1110 half-byte into the command register, after you have made sure to have put 12 bytes into the FIFO of the chip, consisting of:
-* Authentication command code (60h, 61h)
-* Block address
-* Sector key byte 0
-* Sector key byte 1
-* Sector key byte 2
-* Sector key byte 3
-* Sector key byte 4
-* Sector key byte 5
-* Card serial number byte 0
-* Card serial number byte 1
-* Card serial number byte 2
-* Card serial number byte 3
+You can also call ```MFRC522:MIFARE_Write(byte blockAddr, byte *buffer, byte bufferSize)``` which for some reason requires a regular byte for the buffersize rather than a pointer and the buffer needs to be at least 16 elements rather than 18. Besides that the two functions can be called identically. This will write the buffer to the blockAddr.
 
-If anything has gone wrong in the process, the ProtocolErr bit is set to 1 in the ErrorRegister.
-
-For further reference, please check paragraph 9.3.1.9 and 10.3.1.9.
+Once you're done communicating with the tag, be sure to call ```MFRC522::PCD_StopCrypto1()```. This opens the block to be addressed for new communications.
 
 ### Example code
-As of right now (29-05-2017) the main program is pretty bare. It can successfully notice when a tag is present using our own made library. This is how the main is setup:
+As of right now (21-0-2017) the tag can be recognized from the database and we can write and read from the tags, allowing us to write the pin code to the tag and check if the correct pin was entered.
 ```c++
-#include <iostream>
+#define USING_PIN
+    std::string ip;
+    std::string username;
+    std::string password;
 
-#include <wiringPi.h>
-#include <wiringPiSPI.h>
+    ConfigFileParser factory("database-config.txt");
+    factory.loadDatabaseSettings(ip, username, password);
 
-#include "mfrc522.hh"
+    MySql connection;
 
-int main(int argc, char **argv) {
+    std::cout << "Made connection to the database\n";
     wiringPiSetup();
-    wiringPiSPISetup(0, 10000000);//max speed for mfrc522 is 10Mhz
-    Mfrc522 rfid;
-    rfid.init();
-    while(true){
-        if(rfid.isTagPresent()){
-	    std::cout<<"hello tag"<<std::endl;
-	}
-    }
-  return 0;
-}
+    wiringPiSPISetup(0, 10000000); // max speed for mfrc522 is 10Mhz
+    MFRC522 rfid;
+    rfid.PCD_Init();
 
+    // Keypad pinSetup
+    const int keypadRow[] = {15, 16, 1, 4};
+    const int keypadColumn[] = {8, 9, 7, 2};
+
+    // Keypad objects
+    MatrixKeypad keypad(keypadRow, keypadColumn, 4);
+
+    LedController redLed(0);
+    LedController greenLed(11);
+    DatabaseManager information;
+    information.connectTo(ip, username, password);
+    information.selectDatabase("R2D2");
+    while (true) {
+        delay(1000);
+        std::cout << "\n\nWaiting for rfid tag: \n";
+
+        if (!rfid.PICC_IsNewCardPresent())
+            continue;
+
+        if (!rfid.PICC_ReadCardSerial())
+            continue;
+
+        std::string id;
+        for (byte i = 0; i < rfid.uid.size; ++i) {
+            std::stringstream ss;
+            ss << std::hex << (int)rfid.uid.uidByte[i];
+            std::string res(ss.str());
+            id += res;
+            if (i != rfid.uid.size - 1) {
+                id += ' ';
+            }
+        }
+
+        bool inDatabase;
+        std::cout << id << " is the presented ID\n";
+        if (!information.isCardInDatabase(id)) {
+            std::cout << "This ID is in the database\n";
+            inDatabase = 1;
+        } else {
+            std::cout << "This ID is NOT in the database\n";
+            inDatabase = 0;
+        }
+
+#ifdef USING_PIN
+        MFRC522::MIFARE_Key key = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
+        if (1 !=
+            rfid.PCD_Authenticate(MFRC522::PICC_CMD_MF_AUTH_KEY_A,
+                                  (byte)0x05, &key, &rfid.uid))
+            continue;
+
+        // read pincode
+        byte bufferSize = (byte)18;
+        byte readArray[18] = {0, 0, 0, 0, 0, 0, 0, 0, 0,
+                              0, 0, 0, 0, 0, 0, 0, 0, 0};
+        rfid.MIFARE_Read((byte)0x05, readArray, &bufferSize);
+        std::cout << "Readarray contains: \n";
+        for (int i = 0; i < 18; i++) {
+            std::cout << (int)readArray[i] << ' ';
+        }
+
+        // enter pincode
+        std::cout << "\nInput PIN and finish with #\n";
+        std::string value = keypad.getString();
+
+        // write pincode
+        byte writeArray[16] = {0, 0, 0, 0, 0, 0, 0, 0,
+                               0, 0, 0, 0, 0, 0, 0, 0};
+        int index = 0;
+        for (auto c : value) {
+            if (c > 47 && c < 58) {
+                int number = c - 48;
+                writeArray[index++] = (byte)number;
+            }
+        }
+        rfid.MIFARE_Write((byte)0x05, writeArray, (byte)16);
+        std::cout << "Writearray contains: \n";
+        for (int i = 0; i < 16; i++) {
+            std::cout << (int)writeArray[i] << ' ';
+        }
+
+#endif
+        rfid.PCD_StopCrypto1();
+        if (inDatabase){
+            greenLed.blinkLed(3000);
+        }
+        else{
+            redLed.blinkLed(3000);
+        }
+    }
 ```
 
 ### References
 [Datasheet MFRC522](https://www.nxp.com/documents/data_sheet/MFRC522.pdf)
+
 [Datasheet Mifare](http://www.nxp.com/documents/user_manual/066330.pdf)
