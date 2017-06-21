@@ -63,4 +63,4 @@
 4. [A-star algorithm](https://github.com/R2D2-2017/R2D2-2017/wiki/A-star-algorithm)
 5. [WiringPi](https://github.com/R2D2-2017/R2D2-2017/wiki/The-WiringPi-library)
 6. [ROBOARM - Forward and inverse kinematics](https://github.com/R2D2-2017/R2D2-2017/wiki/%5BROBOARM%5D-Forward-and--Inverse-kinematics)
-7. [configuration](https://github.com/R2D2-2017/R2D2-2017/wiki/Gas-config)
+7. [Config.txt](https://github.com/R2D2-2017/R2D2-2017/wiki/Gas-config)
