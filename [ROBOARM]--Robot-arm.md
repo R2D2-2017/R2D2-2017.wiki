@@ -132,17 +132,6 @@ You can compare the positioning of the virtual arm drawn by the script
 with the real arm's position. Note that this prototype works in 2D
 only, only motors M1 and M2 are taken into account.
 
-## Monkeytest
-- Connect the circout according to the setup pictures/inscructions
-- Turn on the power supply
-- The Robotarm will find his boundaries
-- (Wifi magic on linux)
-- Type this command [Coordinates to be defined]
-- Type close and the the gripper will close
-- Type open and the gripper will open
-- press CTRL-C to leave netcat
-
-
 
 ## Module and Backlog-items
 Trello was used to plan and track activities during the sprints, the module card is a description of the fist vision of the project. The first backlog is a vertical slice of this vision, the other backlogs build upon the first, enhancing functionalities.
