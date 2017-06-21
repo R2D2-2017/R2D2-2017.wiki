@@ -41,6 +41,7 @@ The current state describes the current functionalities in a TL:DR format ( For 
 - [Power Supply](https://www.tinytronics.nl/shop/nl/voedingen/12v/12v-2a-adapter-met-dc-jack)
 - [ESP8266](https://www.tinytronics.nl/shop/nl/communicatie/rf(id)-wifi-bt/esp8266-wifi-module-esp-12f-4mb) (Currently property of David D, can be used but should be replaced with one for the project)
 - [PCA9685](https://www.adafruit.com/product/815) (Provided by Matthijs)
+- [Servo SG90 motor](https://www.tinytronics.nl/shop/nl/robotica/motoren/motor/sg90-mini-servo) (Currently property of David D, can be used but should be replaced with one for the project)
 
 ## Setup
 If you have gathered the required hardware you can start with setting
