@@ -1,4 +1,31 @@
-Reviewed by Matthijs on 14-06-2017 and on 21-06-2017
+Reviewed by Matthijs on 21/06/2017
+
+[Link](https://trello.com/c/YOeVnb3G/207-rfid-rfid-validating-system) to trello board.
+
+## Table of contents
+1. [Description](#description)
+2. [Required Hardware](#required-hardware)
+3. [Setting up the hardware](#setting-up-the-hardware)
+4. [Mysql Database and setup](#mysql-database-and-setup)
+5. [Decisions made](#decisions-made)
+6. [Card detection](#card-detection)
+7. [Card encryption]([#card-encryption)
+8. [configfileparse](#configfileparse)
+9. [Led controller](#led-controller)
+10. [Keypad](#keypad)
+11. [E2E test](#e2e-test)
+12. [Class and activity diagrams](#class-and-activity-diagrams)
+
+## Description
+A module that validates a RFID tag ( ISO/IEC 14443 A/MIFARE or NTAG), when held against the reader of a system.
+The RFID tag will be compared with known tags in a database hosted in the same network.
+As security RSA encryption is used. The primary key is the key on the RFID tag and the secondary key is the key on the database. On a keypad the shared divider is pressed with what the validation can be verified.
+If the given tag has a match in the database the system will blink a green LED. In other situations a red LED will be light on.
+
+![Picture of system](https://i.imgur.com/DUhiEkp.jpg)
+
+
+The system can be used by other systems by calling a function that waits for a RFID card for a certain amount of time. This function returns true or false depending on if the read RFID card has the rights to authorize the request. There is a timeout to make sure you are not waiting infinitely.
 ## Current state
 
 The current state of the development of this module:
@@ -18,12 +45,13 @@ _Last updated on 21/06/2017_
 - Keypad [Parallax 4x4 Matrix Membrane Keypad](https://github.com/R2D2-2017/R2D2-2017/wiki/Parallax-4x4-Matrix-Membrane-Keypad)
 - 2 LEDs
 
-## Mysql Database & Setup
+## Setting up the hardware 
+The instructions for connecting the RFID sensor are listed [here](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor). To connect the keypad, you have to connect the 8 pins from the keypad to 8 pins on the Raspberry. These pins are, from RIGHT to LEFT looking at the front of the keypad, WiringPI pin 8, 9, 7, 2, 15, 16, 1, 4, which corresponds to GPIO pins 3, 5, 7, 13, 8, 10, 12, 16. A diagram showcasing the connections on the Raspberry Pi will be added at a later date.
+
+
+## Mysql Database and Setup
 
 The following sections explain how to install and use the required hardware and software that has been set up for this module.
-
-### Settings up the hardware 
-The instructions for connecting the RFID sensor are listed [here](https://github.com/R2D2-2017/R2D2-2017/wiki/MFRC522-RFID-Sensor). To connect the keypad, you have to connect the 8 pins from the keypad to 8 pins on the Raspberry. These pins are, from RIGHT to LEFT looking at the front of the keypad, WiringPI pin 8, 9, 7, 2, 15, 16, 1, 4, which corresponds to GPIO pins 3, 5, 7, 13, 8, 10, 12, 16. A diagram showcasing the connections on the Raspberry Pi will be added at a later date.
 
 ### Installation of the database
 
