@@ -19,7 +19,7 @@ The current state of the development of this module:
 - Graph class available
 - Vertices class available
 - Coordinates class available
-- Implementation A* algorithm is done
+- Implementation A* algorithm is done (A* is not stable and somethimes gives the wrong path)
 - Implementation graph storage is done
 - Implementation graph factory is done
 - Touch screen is functioning
