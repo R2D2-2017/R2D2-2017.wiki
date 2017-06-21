@@ -46,24 +46,16 @@ The current state describes the current functionalities in a TL:DR format ( For 
 ## Setup
 If you have gathered the required hardware you can start with setting
 up the project. The photo's below will provide insight on circuitry.
+
+The stepper motors are tagged corresponding with the axis noted on the shield. These shouldn't be hard to connect
 ![](http://i.imgur.com/990UziP.jpg)
 ![](http://i.imgur.com/mJq7F4W.jpg)
+connect these pins corresponding to the picture. [ Pin description to be added]
 ![](http://i.imgur.com/gGZk9AJ.jpg)
+Below are the wires for the microswitches, Orange for X,Yellow for Y, Green for Z and White for ground.
 ![](http://i.imgur.com/Av74yrU.jpg)
+The picture below shows the connection to the Servodriver.the Red Wire powers the microcontroller. Green powers the servo's ( might need to be upped when more are added) Yellow is the SLC pin and Blue is SLA
 ![](http://i.imgur.com/160Jgec.jpg)
-[Foto van shield met aangesloten motors , welke servo welke pins zijn]
-[Foto van de stepper motors, welke pinnen bij welke servo moet]
-
-[Foto van shield met aangesloten i2c wires, gemarkeerd welke pin wat is]
-[Foto van de servo driver met aangesloten pinnen en welke pin wat is]
-
-[Foto van shield met switches aangesloten met welke switch/kleur draad wat is]
-[Foto's van de switches met de kleur wires]
-
-[Foto van shield met ESP aangesloten, welke pins in het shield moeten en wat welke pin is]
-[Foto van de ESP met pins en wat welke pin is]
-
-[Foto van hele project]
 
 
 ### With RAMPS shield
