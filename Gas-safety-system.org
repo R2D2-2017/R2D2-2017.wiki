@@ -44,7 +44,7 @@ A LED matrix is added to the project. The LED matrix will display the current va
 
 ** Hardware setup
 *** Hardware Schematic
-[[http://i.imgur.com/t6E4a7w.png]]
+[[http://i.imgur.com/Uqt4Osc.png]]
 
 *** SD card reader
 
