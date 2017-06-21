@@ -162,9 +162,9 @@ Using multiple LED's and M-LSP-12 are used in the project to show the current sc
 
 ** Monkeytest
 - Connect every wire as shown in the Hardware setup
-- The resistors used are 10ohm(speaker) and 20komh(MQ5)
+- The resistors used are 22 ohm(speaker) other 10ohm(speaker) and 20komh(MQ5)
 - Connect the Arduino due to your pc via USB.
-- Make sure there is at least 1 character written in the data.txt file on the sd card.
+- Make sure the conf.txt file is on the sd card.
 - Insert sd card in the sd card reader connected to the Arduino due.
 - Open a terminal in the build folder.
 - Run make to build the project.
