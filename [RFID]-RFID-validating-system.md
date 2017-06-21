@@ -51,14 +51,14 @@ These settings should make the database a little more secure.
 
 Once the installation has finished, we have a few more things to do. We need to tell apache2 where the phpmyadmin configuration file is by typing the following commands in the terminal window.
 
-    ```sudo -i
+    sudo -i
     echo '#phpmyadmin configuration file' >> /etc/apache2/apache2.conf
     echo 'Include /etc/phpmyadmin/apache.conf' >> /etc/apache2/apache2.conf
-    exit```
+    exit
 
 We also need to edit the file /etc/mysql/my.cnf and remove or comment out the following line:
 
-    ```bind-address = '127.0.0.1'```
+    bind-address = '127.0.0.1'
 
 You can comment it out by putting a '#' in front of it.
 
@@ -66,11 +66,11 @@ You can comment it out by putting a '#' in front of it.
 
 Due to the fact we disabled remote root access to the database we will have to create a user to use in the c++ code. Do this by typing the following commands in the terminal window.
 
-    ```mysql -u root -p
+    mysql -u root -p
     CREATE USER 'username'@'%' IDENTIFIED BY 'password';
     GRANT ALL PRIVILEGES ON *.* To 'username'@'%';
     FLUSH PRIVILEGES;
-    EXIT```
+    EXIT
 
 At this point you should be able to login in to phpMyAdmin and change tables and databases. You should also be able to communicate with the database using the c++ code that has been created. You will have to type the root password for the MySQL database again.
 
