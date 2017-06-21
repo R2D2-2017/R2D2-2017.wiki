@@ -167,7 +167,7 @@ If the speaker produces sound and the led flashes the test is a succes.
 
 * Backlog Item 3
 ** Implementation details
-Using multiple LED's and M-LSP-12 are used in the project to show the current scale of the gas measurement. Also a LED matrix is added to show the current gas measurement value from the MQ5 sensor. Parser class is programmed to read config variables from the SD.
+Using multiple LED's and M-LSP-12 are used in the project to show the current scale of the gas measurement. Also a LED matrix is added to show the current gas measurement value from the MQ5 sensor. Parser class is programmed to [[https://github.com/R2D2-2017/R2D2-2017/wiki/Gas-config][read config]] from the SD.
  
 ** Classes
 - MatrixDisplayParser : Parse a given string to the LED matrix.
