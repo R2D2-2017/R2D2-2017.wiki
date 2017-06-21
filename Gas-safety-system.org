@@ -33,10 +33,10 @@ For every 3 m3 there has to be a gas sensor.
 
 * Current state
 
-** Sprint 1
+** Sprint 1/2
 Due to the delayed delivery of the MQ3,4,5 sensors we used a potentiometer as a replacement for the actual sensor, this will deliver the same analog value and will simulate the sensor. When we received the sensors a final test was recorded for the MQ5 Sensor with the use of an alcoholic beverage. [[https://www.youtube.com/watch?v=spk11DO-e80&feature=youtu.be]]
 
-** Sprint 2
+** Sprint 3
 The mq-5 gas sensor can read, returning a value in percentage, this percentage shows if the gas value has increased or decreased compared to the first calibration measured value on start-up. 100% means the (last) read value is equal to the start-up calibrated value. The Alarm can turn on the speaker and led when the current gas measurement value is higher then the threshold gas value. All the values will be saved on the SD card. Before every measurement there is a line that separates it from the last measurement.
 [[https://i.imgur.com/LqBQy7V.jpg]]
 
@@ -44,10 +44,8 @@ This is a representation of all the classes in this module:
 
 [[https://www.draw.io/#HR2D2-2017%2FR2D2-2017%2Ffeat-gas%2Fmodules%2FGAS%2Fdocs%2FClassDiagram.xml][Class diagram]]
 
-** Sprint 3
-Alarm will contain a green, yellow and red LED and 2 speakers. If the current value of the gas measurement is between the warning and danger threshold, only the yellow LED will be turned on and the speaker with minimum sound will play some sound. When the current gas value of the measurement is higher then the danger threshold, only the red LED wil be on and the speaker will play with the higher volume. Only the green LED is turned on when the current gas value measurement is below the warning threshold.
-
-A LED matrix is added to the project. The LED matrix will display the current value of the mq5 sensor measurement in numbers.
+** Sprint 4
+Alarm will contain a green, yellow and red LED and 2 speakers. If the current value of the gas measurement is between the warning and danger threshold, only the yellow LED will be turned on and the speaker with minimum sound will play some sound. When the current gas value of the measurement is higher then the danger threshold, only the red LED wil be on and the speaker will play with the higher volume. Only the green LED is turned on when the current gas value measurement is below the warning threshold. The SD-card now contains a configure.txt with variables with which you can configure the module. A LED matrix is added to the project. The LED matrix will display the current value of the mq5 sensor measurement in numbers.
 
 ** Hardware setup
 *** Hardware Schematic
