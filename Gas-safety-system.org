@@ -20,7 +20,7 @@ For every 3 m3 there has to be a gas sensor.
 - USB to micro USB
 - MQ-5 (LPG or propane and butane)
 - SD card module (for saving the log file)
-- Sd card : (Owner Paul)
+- Sd card
 - LED's (1 x green, 1 x yellow, 1 x red) 3.3V
 - M-LSP-12 (2 x speaker)
 - LED matrix max7219 controller chip: (Owner Mike)
