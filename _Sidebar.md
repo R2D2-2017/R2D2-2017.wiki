@@ -64,4 +64,4 @@
 5. [WiringPi](https://github.com/R2D2-2017/R2D2-2017/wiki/The-WiringPi-library)
 6. [ROBOARM - Forward and inverse kinematics](https://github.com/R2D2-2017/R2D2-2017/wiki/%5BROBOARM%5D-Forward-and--Inverse-kinematics)
 7. [Config.txt](https://github.com/R2D2-2017/R2D2-2017/wiki/Gas-config)
-8. [ROBOARM - Moving robot arm in 3d space theoretics)](https://github.com/R2D2-2017/R2D2-2017/wiki/%5BROBOARM%5D-Moving-robot-arm-in-3d-space-coordinates-theoretics)
+8. [ROBOARM - Moving robot arm in 3d space theoretics)](https://github.com/R2D2-2017/R2D2-2017/wiki/%5BROBOARM%5D-Moving-robot-arm-in-3d-space-coordinates-theoretics
