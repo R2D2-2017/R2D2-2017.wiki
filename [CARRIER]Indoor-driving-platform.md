@@ -43,6 +43,11 @@ By using bluetooth serial as a communication
 * [Magnets](https://www.amazon.co.uk/d/6en/Adhesive-Magnetic-Magnets-12-5mm-Sticky-FRIDGE-MAGNET/B00Q54JJNY/ref=sr_1_1/259-1037664-5141433?s=kitchen&ie=UTF8&qid=1494242174&sr=1-1)
 
 ## Current state
+#End of sprint
+Every goal set was met this sprint. That does not mean everything works, as mentioned below the Hall sensor didn’t. There are at this moment a few issues left with the new implementation. One of which is the wiring, there might be some oversights in the code because we couldn’t test it. The chip itself should be fine, it was fully tested before gluing it to Robby the Rosbee. 
+
+
+
 Update 21-6-2017
 Good day ladies and gentleman,
 
