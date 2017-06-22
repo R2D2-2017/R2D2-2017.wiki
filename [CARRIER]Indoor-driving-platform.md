@@ -7,6 +7,7 @@ _codename: INDRPLTF_
 * [Required Hardware](#required-hardware)
 * [Current state](#current-state)
 * [Videos](#video)
+* [Images](#images)
 * [Available hardware](#available-hardware)
 * [Code](#code)
 * [Classes](#classes)
