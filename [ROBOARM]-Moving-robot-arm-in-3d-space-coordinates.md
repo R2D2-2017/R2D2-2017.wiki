@@ -24,9 +24,13 @@ The required parameters have been determined. The robot’s parameters were meas
 ## Inverse Kinematics 
 To determine the joint’s parameters to get the desired position of the robot’s gripper, the inverse kinematics is used. Same parameters from the picture [free body diagram with added parms + forward kinematics method](free body diagram/ forward kinematics) have been used to use inverse Kinematics. 
 Inverse kinematics calculations: 
+
 Ψ = arccos((x^2 + y^2 - L1^2 - L2^2) / (2 * L1 * L2)) 
+
 Θ = arcsin((y * (L1 + L2 * c2) - x * L2 * s2) / (x^2 + y^2)) 
+
 where j1 rotation = (x^2 + y^2 - L1^2 - L2^2) / (2 * L1 * L2); 
+
 and j2 = sqrt(1 - c2^2);
 
 
