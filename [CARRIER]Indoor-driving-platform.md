@@ -46,7 +46,10 @@ By using bluetooth serial as a communication
 #End of sprint
 Every goal set was met this sprint. That does not mean everything works, as mentioned below the Hall sensor didn’t. There are at this moment a few issues left with the new implementation. One of which is the wiring, there might be some oversights in the code because we couldn’t test it. The chip itself should be fine, it was fully tested before gluing it to Robby the Rosbee. 
 
-
+Current Functionalities: 
+- Rosbee can be controlled by bluetooth: Rosbee can be paired to your phone to send movement commands. 
+- Rosbee can ride around: Rosbee can ride around randomly on it's own.
+- Rosbee has sonar that can detect object in front of it: The Rosbee can detect objects in front of it, stop and turn around. 
 
 Update 21-6-2017
 Good day ladies and gentleman,
