@@ -83,6 +83,9 @@ The platform can be controlled by pairing your phone or any other bluetooth seri
 ## Video
 [Link](https://www.youtube.com/watch?v=0I-G7ZGYIOo&feature=youtu.be), [second test](https://www.youtube.com/watch?v=Pdj00al9pRo&feature=youtu.be)
 
+## Images
+[Album](http://imgur.com/a/0lvgM)
+
 ## Code
 ### Old python implementation
 This is Python code that is used to control the motors.
