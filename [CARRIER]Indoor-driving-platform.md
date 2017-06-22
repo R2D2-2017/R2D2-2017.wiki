@@ -56,7 +56,7 @@ Current state:
 
 The Rosbee currently has several problems. One of which is that the wheels are mounted on a bit of plastic/metal that are then attached to the axle. However, by adding the slotted discs they are only mounted to the axle by one very tiny screw that can’t be fastened properly, resulting in the wheel falling off. The Bluetooth is also unreliable at times, the specifics of this are unknown. 
 
-During development we changed the hall sensor for a slotted optical sensor. These are mounted to the Rosbee at one side, but do not work. The code is there but there is a problem with the wiring. We choose this sensor over the hall sensor because this way we can measure more precise and find out which way the wheel is turning. 
+During development we changed the hall sensor for a slotted optical sensor. These are mounted to the Rosbee at one side, but do not work. The code is there but there is a problem with the wiring. We choose this sensor over the hall sensor because this way we can measure the rotations more precise and find out which way the wheel is turning. 
 Cable management was added together with a state machine. There is a bit of a code that can be expanded for more complex avoidance procedures.
 
 
