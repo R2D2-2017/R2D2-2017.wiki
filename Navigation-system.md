@@ -392,3 +392,31 @@ Following will be the E2E tests for the 3rd backlog-item of the navsys module.
 - [NAVSYS-01](https://trello.com/c/SAQKFB9a)
 - [NAVSYS-02](https://trello.com/c/Txmw31te)
 - [NAVSYS-03](https://trello.com/c/7QfknBCj)
+
+## NAVSYS choices that we made and problems that we had.
+
+before starting, I would like to clarify that the group I worked white was given this project from a other team. This means that the first steps like the A* algorithm for pathfinding and the basic drawing of the graph was already done. The choices made when creating this are not known to me. Therefore, the main focus here will be the mouse and touch interaction and SFML’s roll in it.
+
+### the client.
+
+when we took over this project we quickly learned that everything ran from the clien.cc to the server the server only did the A* calculation. The only way to interact wit the server was by using command lines. We decided that our fist priority was to make this all a bit more user-friendly. Drawing of the graph was already in so all we needed to create was the ability to select what node was the end and witch the start. 
+
+By using the command line one could already do this so all we needed to do was to add the mouse support. This meant all we really needed to was to get the mouse position and convert the vector2i to a verctor2f. than see if the vector2f falls whit in the bounds of a node if so return that node and place “the selection buttons” under it.
+
+These buttons would enable the user to set the selected node as a start or a end point in the graph. Detecting what button is pressed is done in the same was as for the node’s. when both a end or start node is set the server calculates the best path to take this is than returned to the client and the given path is highlighted so the user can see what rout to take.  
+
+### Mouse click and touch.
+
+In most if not all touch devises a mouse click and a touch action are the same thing. Now when I say touch action I am talking about a single touch action (one finger) not multitouch (more than one finger). Although this will not always work as one would expect. Here I will try to explain what we ran in to when trying to integrate the raspberry pi touch screen with sfml. 
+ 
+when we started to work on navsys there was no user interaction. In order to select a start or end node one world need to use the command line’s. so the first thing we decided to do was make user interaction possible on the drawn graph. This meant we needed to add a couple of things, for starters we needed a quick way to select nodes, when nodes where selected as a start or end node the user needed to see this and when both start and end node are selected the path between these nodes needed to drawn.
+
+the decision was made to have selecting nodes using the SFML mouse clicks and then using the mouse position and bounding box of the button to detect what button was pressed. This was knowing that smfl touch could be interpreted as a mouse click. The way it would work was you click on a node and two buttons would appear underneath the node. One to set the node as a start point and the other to set it as the end node. After this the node would change colour and when both end and start node selected the A* algorithm would draw the path in the graph. The drawing of the path was already in so all we did was change the way of selecting the start and end node.
+
+After a fair bit of work we had in all working and added in together. The first tests on the touch screen even seemed to work as intended. After all this we added in the functions to move the view port so that the user could freely look around the graph. As before we made it on mouse control for easy testing thinking it would work fine when switching to touch input. However when we did this sfml started behaving oddly.
+
+Moving the screen was supposed to work as follows: press the mouse key and move the mouse when you would release the mouse key we take the moved direction and distance and move the screen accordingly. To not interrupt a node selection we gave it a bit of a waiting time before it was detected as a “move the screen action”. When trying this on the touch screen the screen would move way more than we wanted. After a bit of testing and trying we discovered that sfml would first handle the touch before moving the mouse curser accordingly. This made the calculation we did to get the moved distance and direction off by whatever distance/direction the mouse curser was moved to match the fingers position. 
+
+The only way to properly fix this was to switch out the mouse events for the sfml touch events. After some investigating we learned that Raspbian only supports sfml version 2.1.0 which does not support touch yet. Only 2.4.0 seemed to support touch. By building the library on the pi we where able to get the latest vision running. This is where things became interesting. The touch support sfml has is not touch support for all devises its to support the ios and andriod touch library. This made it useless for the Raspbian touch screen.
+
+Unfortunately this is where we ran out of time on the project and the moving of the screen by touch still remains unresolved it however will work using the mouse. 
